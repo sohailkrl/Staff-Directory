@@ -3,37 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f172a">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%2322d3ee'/%3E%3Crect x='12' y='27' width='40' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%2322d3ee'/%3E%3Crect x='12' y='27' width='40' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#18181b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%2322d3ee'/%3E%3Crect x='12' y='27' width='40' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%2322d3ee'/%3E%3Crect x='12' y='27' width='40' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
 <title>Staff Directory</title>
 <style>
 :root{
-  --navy:#0f172a;
-  --indigo:#4338ca;
-  --blue:#0284c7;
-  --teal:#0d9488;
-  --amber:#d97706;
-  --amber-bg:#fef3c7;
-  --emerald:#16a34a;
-  --rose:#e11d48;
-  --ink:#0f172a;
-  --muted:#475569;
-  --line:#cbd5e1;
-  --bg:#e0f2fe;
-  --white:#ffffff;
+  --zinc-950:#09090b;
+  --zinc-900:#18181b;
+  --zinc-800:#27272a;
+  --ink:#18181b;
+  --muted:#52525b;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:linear-gradient(180deg,#e0f2fe 0%,#f0fdf4 48%,#fef3c7 100%);
+  background:linear-gradient(180deg,#e4e4e7 0%,#f4f4f5 52%,#ededf0 100%);
   color:var(--ink);
   font:14px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   min-height:100vh;
 }
 
 header{
-  background:linear-gradient(120deg,#0f172a 0%,#312e81 45%,#0284c7 82%,#0d9488 100%);
+  background:linear-gradient(120deg,#18181b 0%,#27272a 55%,#09090b 100%);
   color:#fff;
   padding:18px 28px;
   display:flex;
@@ -41,78 +33,68 @@ header{
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  box-shadow:0 8px 24px rgba(15,23,42,0.18);
+  border-bottom:1px solid #3f3f46;
+  box-shadow:0 8px 24px rgba(9,9,11,0.16);
 }
 .brand{display:flex;align-items:center;gap:14px}
 .logo{
   width:48px;height:48px;
-  border:2px solid rgba(255,255,255,0.45);
+  border:2px solid rgba(255,255,255,0.25);
   border-radius:14px;
   display:grid;place-items:center;
   background:linear-gradient(135deg,#22d3ee,#34d399);
-  color:#0f172a;
-  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  color:#09090b;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
 }
 .brand h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-0.2px}
 
 main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 
 .topline{
-  display:flex;
-  justify-content:space-between;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
   align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
+  gap:4px;
+  margin-bottom:12px;
 }
-.top-left,.top-right{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.backup-pair{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:nowrap;
+.topline > button,
+.topline > span{
+  width:100%;
+  height:36px;
+  padding:0 12px;
+  font-size:12px;
+  border-radius:10px;
 }
 .role{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   height:36px;
-  border-radius:999px;
-  background:#fde68a;
-  color:#78350f;
-  padding:0 14px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#fef08a,#facc15);
+  color:#713f12;
+  padding:0 12px;
   font-size:11px;
   font-weight:800;
-  letter-spacing:.04em;
-  border:1px solid #fbbf24;
+  letter-spacing:.05em;
+  border:1px solid #eab308;
   white-space:nowrap;
+  box-shadow:0 2px 6px rgba(9,9,11,0.08);
 }
-
-.admin-sync-tools{
-  display:none;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
-}
-.is-admin .admin-sync-tools{display:flex}
 
 .sync-toast{
   display:none;
   align-items:center;
-  height:34px;
+  justify-content:center;
+  height:36px;
   padding:0 12px;
-  border-radius:999px;
+  border-radius:10px;
   font-size:12px;
   font-weight:800;
   background:#fef3c7;
   color:#78350f;
   border:1px solid #fbbf24;
+  white-space:nowrap;
 }
 .sync-toast.show{display:inline-flex}
 .sync-toast.done{
@@ -121,71 +103,32 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
   border-color:#86efac;
 }
 
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-  margin:12px 0 14px;
-}
-.stat{
-  min-width:0;
-  border-radius:10px;
-  padding:8px 10px;
-  display:flex;
-  align-items:center;
-  justify-content:flex-start;
-  gap:6px;
-  color:#fff;
-  box-shadow:0 4px 12px rgba(15,23,42,0.12);
-  overflow:hidden;
-}
-.stat:nth-child(1){background:linear-gradient(135deg,#1d4ed8,#4338ca)}
-.stat:nth-child(2){background:linear-gradient(135deg,#0d9488,#059669)}
-.stat:nth-child(3){background:linear-gradient(135deg,#d97706,#ea580c)}
-.stat:nth-child(4){background:linear-gradient(135deg,#7c3aed,#6d28d9)}
-.stat span{
-  color:rgba(255,255,255,0.92);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.02em;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.stat strong{
-  font-size:15px;
-  color:#fff;
-  font-weight:800;
-  line-height:1.1;
-  flex-shrink:0;
-}
-
 .card{
-  background:rgba(255,255,255,0.96);
-  border:1px solid #bfdbfe;
+  background:rgba(255,255,255,0.94);
+  border:1px solid #d4d4d8;
   border-radius:16px;
   margin-bottom:20px;
   overflow:hidden;
-  box-shadow:0 8px 24px rgba(15,23,42,0.08);
+  box-shadow:0 8px 24px rgba(9,9,11,0.07);
 }
 .card-head{
-  background:linear-gradient(90deg,#eff6ff 0%,#ecfeff 50%,#fef3c7 100%);
+  background:linear-gradient(90deg,#f4f4f5 0%,#e4e4e7 100%);
   padding:14px 20px;
-  border-bottom:1px solid #cbd5e1;
+  border-bottom:1px solid #d4d4d8;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
   flex-wrap:wrap;
 }
-.card-head h2{font-size:15px;margin:0;color:var(--navy);font-weight:800}
+.card-head h2{font-size:15px;margin:0;color:var(--zinc-900);font-weight:800}
 .card-body{padding:20px}
 
 button{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:4px;
   height:36px;
   border:1px solid transparent;
   border-radius:10px;
@@ -197,28 +140,32 @@ button{
   cursor:pointer;
   font-family:inherit;
   white-space:nowrap;
-  box-shadow:0 2px 6px rgba(15,23,42,0.08);
+  box-shadow:0 3px 8px rgba(9,9,11,0.1);
   transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease,filter .15s ease;
 }
 button:hover{
   filter:brightness(0.97);
-  box-shadow:0 4px 10px rgba(15,23,42,0.13);
+  box-shadow:0 5px 12px rgba(9,9,11,0.15);
 }
 button:active{transform:translateY(1px)}
 button:focus-visible{
   outline:none;
   box-shadow:0 0 0 3px rgba(37,99,235,0.28);
 }
-.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}
-.dark{background:var(--navy);color:#fff}
-.green{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
-.teal{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff}
-.gray{background:#e2e8f0;color:#1e293b;border-color:#cbd5e1}
-.red{background:#ffe4e6;color:#be123c;border-color:#fecdd3}
-.danger{background:linear-gradient(135deg,#e11d48,#be123c);color:#fff}
-.gold{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.outline{background:#ffffff;border-color:#93c5fd;color:#1e3a8a}
-.small{height:34px;padding:0 13px;font-size:12px}
+
+.primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:#1e40af}
+.indigo{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;border-color:#3730a3}
+.cyan{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;border-color:#0e7490}
+.teal{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border-color:#115e59}
+.green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:#047857}
+.violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:#5b21b6}
+.amber{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:#b45309}
+.slate{background:linear-gradient(135deg,#3f3f46,#18181b);color:#fff;border-color:#09090b}
+.gray{background:linear-gradient(135deg,#e4e4e7,#d4d4d8);color:#18181b;border-color:#a1a1aa}
+.red{background:linear-gradient(135deg,#ffe4e6,#fecdd3);color:#be123c;border-color:#fda4af}
+.danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;border-color:#9f1239}
+.gold{background:linear-gradient(135deg,#fde047,#eab308);color:#713f12;border-color:#ca8a04}
+.small{height:34px;padding:0 12px;font-size:12px}
 #clearSearch,#saveBtn,#updateBtn,#cancelBtn{height:42px;padding:0 16px}
 
 #micBtn{
@@ -239,31 +186,57 @@ button:focus-visible{
   50%{box-shadow:0 0 0 7px rgba(225,29,72,0)}
 }
 
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tab{
-  height:34px;
-  padding:0 17px;
-  background:#e0e7ff;
-  color:#1e1b4b;
-  border-radius:999px;
-  border-color:#c7d2fe;
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  margin-bottom:12px;
 }
-.tab.active{background:linear-gradient(135deg,#1d4ed8,#4338ca);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(37,99,235,0.25)}
-.tab[data-list="Tech"]{background:#ccfbf1;color:#115e59;border-color:#99f6e4}
-.tab[data-list="Tech"].active{background:linear-gradient(135deg,#0d9488,#059669);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(13,148,136,0.25)}
-.tab[data-list="GA"]{background:#fef3c7;color:#92400e;border-color:#fde68a}
-.tab[data-list="GA"].active{background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(217,119,6,0.25)}
-.tab[data-list="Others"]{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe}
-.tab[data-list="Others"].active{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(124,58,237,0.25)}
+.tab{
+  width:100%;
+  height:38px;
+  padding:0 12px;
+  justify-content:space-between;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:800;
+}
+.tab strong{
+  font-weight:900;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:12px;
+  line-height:1.2;
+}
+
+.tab[data-list="ALL"]{background:#eef2ff;color:#1e1b4b;border-color:#c7d2fe}
+.tab[data-list="ALL"] strong{background:#1e3a8a;color:#ffffff}
+.tab[data-list="ALL"].active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-color:#1e40af;box-shadow:0 4px 12px rgba(37,99,235,0.28)}
+.tab[data-list="ALL"].active strong{background:#ffffff;color:#1e3a8a}
+
+.tab[data-list="Tech"]{background:#ecfdf5;color:#064e3b;border-color:#6ee7b7}
+.tab[data-list="Tech"] strong{background:#065f46;color:#ffffff}
+.tab[data-list="Tech"].active{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:#047857;box-shadow:0 4px 12px rgba(16,185,129,0.28)}
+.tab[data-list="Tech"].active strong{background:#ffffff;color:#065f46}
+
+.tab[data-list="GA"]{background:#fffbeb;color:#78350f;border-color:#fcd34d}
+.tab[data-list="GA"] strong{background:#92400e;color:#ffffff}
+.tab[data-list="GA"].active{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:#b45309;box-shadow:0 4px 12px rgba(245,158,11,0.28)}
+.tab[data-list="GA"].active strong{background:#ffffff;color:#92400e}
+
+.tab[data-list="Others"]{background:#f5f3ff;color:#4c1d95;border-color:#c4b5fd}
+.tab[data-list="Others"] strong{background:#5b21b6;color:#ffffff}
+.tab[data-list="Others"].active{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:#5b21b6;box-shadow:0 4px 12px rgba(139,92,246,0.28)}
+.tab[data-list="Others"].active strong{background:#ffffff;color:#5b21b6}
 
 .searchrow{
   display:grid;
   grid-template-columns:minmax(220px,1fr) auto auto;
-  gap:10px;
+  gap:6px;
   margin-bottom:12px;
-  padding:14px;
-  background:linear-gradient(90deg,#f0f9ff 0%,#f0fdf4 50%,#fffbeb 100%);
-  border:1px solid #93c5fd;
+  padding:12px;
+  background:linear-gradient(90deg,#f4f4f5 0%,#e4e4e7 100%);
+  border:1px solid #d4d4d8;
   border-radius:14px;
   align-items:center;
 }
@@ -275,7 +248,7 @@ button:focus-visible{
   height:42px;
   font-size:15px;
   background:#fff;
-  border-color:#60a5fa;
+  border-color:#a1a1aa;
 }
 .searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .searchbox:before{
@@ -284,14 +257,14 @@ button:focus-visible{
   left:13px;
   top:6px;
   font-size:23px;
-  color:#1d4ed8;
+  color:#27272a;
   pointer-events:none;
 }
 
 input,select{
   width:100%;
   padding:10px 12px;
-  border:1px solid #cbd5e1;
+  border:1px solid #a1a1aa;
   border-radius:10px;
   background:#fff;
   color:var(--ink);
@@ -308,32 +281,85 @@ input:focus,select:focus{
   text-security:disc;
 }
 
-.tablewrap{overflow:auto;border:1px solid #bfdbfe;border-radius:14px}
-table{width:100%;border-collapse:collapse;min-width:820px}
+.tablewrap{
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  border:1px solid #94a3b8;
+  border-radius:14px;
+  background:#e2e8f0;
+  padding:6px;
+  box-shadow:0 4px 14px rgba(9,9,11,0.05);
+}
+table{
+  width:max-content;
+  min-width:100%;
+  border-collapse:separate;
+  border-spacing:0 2px;
+}
 th{
-  background:linear-gradient(90deg,#1e3a8a 0%,#1d4ed8 55%,#0f766e 100%);
-  color:#fff;
+  background:linear-gradient(90deg,#0f172a 0%,#1e3a5f 55%,#0f4c5c 100%);
+  color:#ffffff;
   text-align:left;
-  font-size:11px;
-  letter-spacing:.05em;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.06em;
   text-transform:uppercase;
-  padding:12px 14px;
+  padding:11px 14px;
+  white-space:nowrap;
+  border-top:1px solid #0f172a;
+  border-bottom:2px solid #0f172a;
+  border-right:1px solid rgba(255,255,255,0.2);
+}
+th:first-child{border-left:1px solid #0f172a;border-top-left-radius:7px;border-bottom-left-radius:7px;text-align:center}
+th:nth-child(4){text-align:center}
+th:last-child{border-right:1px solid #0f172a;border-top-right-radius:7px;border-bottom-right-radius:7px}
+
+td{
+  padding:10px 14px;
+  border-top:1px solid #94a3b8;
+  border-bottom:1px solid #94a3b8;
+  border-right:1px solid #cbd5e1;
+  font-size:14.5px;
+  color:#18181b;
+  vertical-align:middle;
   white-space:nowrap;
 }
-td{padding:11px 14px;border-top:1px solid #e2e8f0;font-size:13px;vertical-align:middle}
-tbody tr:nth-child(odd){background:#ffffff}
-tbody tr:nth-child(even){background:#f0f9ff}
-tbody tr:hover{background:#fef3c7}
-.name{font-weight:700;color:#0f172a}
-.phone{color:#0284c7;text-decoration:none;font-weight:700;white-space:nowrap}
-.phone:hover{text-decoration:underline}
+td:first-child{
+  border-left:1px solid #94a3b8;
+  border-top-left-radius:7px;
+  border-bottom-left-radius:7px;
+  text-align:center;
+  color:#3f3f46;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+td:last-child{
+  border-right:1px solid #94a3b8;
+  border-top-right-radius:7px;
+  border-bottom-right-radius:7px;
+}
+td.admin-only .small{font-size:12px}
+
+tbody tr:nth-child(odd) td{background:#ffffff}
+tbody tr:nth-child(even) td{background:#f1f5f9}
+tbody tr:hover td{background:#dbeafe}
+tbody tr:hover td.name{color:#0f172a}
+
+td:nth-child(2){color:#09090b;font-weight:700;font-variant-numeric:tabular-nums}
+.name{font-weight:800;color:#09090b}
+td:nth-child(4){text-align:center;color:#18181b;font-weight:600}
+td:nth-child(5){color:#09090b;font-weight:700}
+.phone{color:#0284c7;text-decoration:none;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phone:hover{color:#0369a1;text-decoration:underline}
+td:nth-child(7){color:#09090b;font-weight:700}
+
 .countline{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
-  color:var(--muted);
+  color:#3f3f46;
   font-size:12px;
   margin:0 0 10px;
   font-weight:700;
@@ -348,11 +374,11 @@ tbody tr:hover{background:#fef3c7}
   font-weight:700;
   text-align:center;
   border-radius:10px;
-  border:1px solid #93c5fd;
+  border:1px solid #a1a1aa;
   background:#fff;
-  color:#1e3a8a;
+  color:#18181b;
 }
-.empty{text-align:center;padding:34px;color:var(--muted)}
+.empty{text-align:center;padding:34px;color:var(--muted);background:#ffffff!important;border-radius:7px}
 
 .admin-panel{display:none!important}
 .is-admin:not(.all-tab) .admin-panel{display:block!important}
@@ -364,22 +390,11 @@ tbody tr:hover{background:#fef3c7}
 .is-admin.all-tab .row-actions,
 .is-admin.all-tab th.row-actions{display:none!important}
 
-.all-notice{
-  display:none;
-  margin:0 0 12px;
-  padding:9px 13px;
-  border-radius:10px;
-  background:#fef3c7;
-  border:1px solid #fbbf24;
-  color:#78350f;
-  font-size:12px;
-  font-weight:700;
-}
-.is-admin.all-tab .all-notice{display:block}
-
 .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.field label{display:block;font-size:12px;font-weight:700;color:#334155;margin:0 0 5px}
-.form-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.field label{display:block;font-size:12px;font-weight:700;color:#27272a;margin:0 0 5px}
+.field + .field{margin-top:0}
+.modalbox .field{margin-top:10px}
+.form-actions{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .form-toast{
   display:none;
   align-items:center;
@@ -394,19 +409,13 @@ tbody tr:hover{background:#fef3c7}
 }
 .form-toast.show{display:inline-flex}
 .hidden,.cat-hidden{display:none!important}
-.file-hidden{
-  position:fixed;
-  left:-9999px;
-  width:1px;
-  height:1px;
-  opacity:0;
-}
+.file-hidden{position:fixed;left:-9999px;width:1px;height:1px;opacity:0}
 
 .modal{
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(15,23,42,0.55);
+  background:rgba(9,9,11,0.6);
   z-index:20;
   align-items:center;
   justify-content:center;
@@ -418,83 +427,62 @@ tbody tr:hover{background:#fef3c7}
   border-radius:14px;
   padding:22px;
   width:min(440px,100%);
-  box-shadow:0 20px 50px rgba(0,0,0,0.25);
+  border:1px solid #d4d4d8;
+  box-shadow:0 20px 50px rgba(0,0,0,0.28);
 }
-.modalbox h3{margin:0 0 8px;color:var(--navy)}
+.modalbox h3{margin:0 0 8px;color:var(--zinc-900)}
 .modalbox p{font-size:13px;color:var(--muted);margin:0 0 12px}
-.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.error{color:var(--rose);min-height:18px;font-size:12px;margin-top:6px;font-weight:600}
+.modal-actions{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:14px;flex-wrap:wrap}
+.modal-actions button{height:36px;padding:0 14px;font-size:13px}
+.error{color:#e11d48;min-height:18px;font-size:12px;margin-top:6px;font-weight:600}
 
 @media(max-width:820px){
-  header,main{padding-left:14px;padding-right:14px}
-  header{padding-top:14px;padding-bottom:14px;gap:10px}
-  .brand h1{font-size:18px}
-  .topline button{height:34px;padding:0 11px;font-size:12px}
-  .role{height:34px;padding:0 11px}
-  #clearSearch,#saveBtn,#updateBtn,#cancelBtn{height:38px;padding:0 14px}
-  #micBtn{width:38px;height:38px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .stat{padding:7px 8px;gap:4px}
-  .stat span{font-size:10px}
-  .stat strong{font-size:13px}
-  .searchrow{grid-template-columns:1fr auto auto}
+  body{background:#f4f4f5}
+  header{padding:12px 10px;gap:10px;border-radius:0}
+  main{padding:8px 0 24px}
+  .brand h1{font-size:19px}
+  .topline{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:0 8px}
+  .topline > button,
+  .topline > span{height:38px;padding:0 8px;font-size:13px}
+  #clearSearch,#saveBtn,#updateBtn,#cancelBtn{height:42px;padding:0 14px;font-size:14px}
+  #micBtn{width:42px;height:42px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+  .tab{height:40px;padding:0 10px;font-size:13.5px}
+  .tab strong{font-size:13px}
+  .searchrow{grid-template-columns:1fr auto auto;gap:4px;padding:8px;border:0;border-radius:10px;background:transparent}
+  .card{border:0;border-radius:0;box-shadow:none;background:#ffffff;margin-bottom:10px}
+  .card-body{padding:10px 6px}
+  .countline{padding:0 4px;font-size:13px}
+  .sort-inline{font-size:13px;height:36px}
+  .tablewrap{border:0;border-radius:0;box-shadow:none;padding:4px;background:#cbd5e1}
+  table{border-spacing:0 2px}
   .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-actions{gap:4px}
+  .form-actions button{height:40px;font-size:13.5px}
+  .modal-actions{gap:4px}
+  .modalbox button{height:38px;font-size:13.5px}
 }
 @media(max-width:480px){
-  .searchrow{grid-template-columns:auto 1fr}
+  .searchrow{grid-template-columns:auto 1fr;gap:4px}
   .searchbox{grid-column:1/-1}
   .formgrid{grid-template-columns:1fr}
 }
 @media print{
   @page{margin:10mm}
-  html,body{
-    background:#fff!important;
-    min-height:0!important;
-    height:auto!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  header{
-    background:#fff!important;
-    color:#000!important;
-    padding:0 0 8px 0!important;
-    margin:0!important;
-    box-shadow:none!important;
-    border-bottom:2px solid #222;
-    break-after:avoid;
-    page-break-after:avoid;
-  }
-  .topline,.admin-sync-tools,.sync-toast,.form-toast,.admin-panel,.all-notice,.tabs,.searchrow,.stats,.sort-inline,.admin-only,.file-hidden,.modal{display:none!important}
-  main{
-    padding:8px 0 0 0!important;
-    margin:0!important;
-    height:auto!important;
-  }
-  .card{
-    border:0!important;
-    box-shadow:none!important;
-    margin:0!important;
-    padding:0!important;
-    overflow:visible!important;
-    height:auto!important;
-    break-inside:auto;
-    page-break-inside:auto;
-  }
+  html,body{background:#fff!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important}
+  header{background:#fff!important;color:#000!important;padding:0 0 8px 0!important;margin:0!important;box-shadow:none!important;border-bottom:2px solid #222;break-after:avoid}
+  .topline,.sync-toast,.form-toast,.admin-panel,.tabs,.searchrow,.sort-inline,.admin-only,.file-hidden,.modal{display:none!important}
+  main{padding:8px 0 0 0!important;margin:0!important;height:auto!important}
+  .card{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;overflow:visible!important;height:auto!important}
   .card-head{background:#fff!important;padding:4px 0!important;border:0!important}
   .card-body{padding:0!important;margin:0!important;height:auto!important}
   .countline{margin:0 0 6px 0!important}
-  .tablewrap{overflow:visible!important;border:0!important;height:auto!important}
-  table{
-    min-width:0!important;
-    width:100%!important;
-    margin:0!important;
-    break-after:auto;
-    page-break-after:auto;
-  }
+  .tablewrap{overflow:visible!important;border:0!important;height:auto!important;padding:0!important;background:#fff!important}
+  table{min-width:0!important;width:100%!important;margin:0!important;border-collapse:collapse!important;border-spacing:0!important}
   thead{display:table-header-group}
-  tr{break-inside:avoid;page-break-inside:avoid}
-  th{background:#e2e8f0!important;color:#000!important}
-  td,th{font-size:10px;padding:5px}
+  tr{break-inside:avoid}
+  th{background:#e4e4e7!important;color:#000!important;border-radius:0!important}
+  td,th{font-size:10px;padding:5px;white-space:normal;border-radius:0!important;background:#fff!important}
 }
 </style>
 </head>
@@ -503,8 +491,8 @@ tbody tr:hover{background:#fef3c7}
   <div class="brand">
     <div class="logo" aria-label="Plus Monogram">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#0f172a"/>
-        <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#0f172a"/>
+        <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#09090b"/>
+        <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#09090b"/>
       </svg>
     </div>
     <div><h1>Staff Directory</h1></div>
@@ -513,26 +501,18 @@ tbody tr:hover{background:#fef3c7}
 
 <main>
   <div class="topline">
-    <div class="top-left">
-      <button type="button" id="loginBtn" class="outline">Admin Login</button>
-      <span id="roleBadge" class="role admin-only">ADMIN MODE</span>
-      <button type="button" id="logoutBtn" class="gray hidden">Logout</button>
-    </div>
-    <div class="top-right">
-      <div class="backup-pair admin-only">
-        <button type="button" class="outline" id="backupBtn">Export Backup</button>
-        <button type="button" class="outline" id="restoreBtn">Import Backup</button>
-      </div>
-      <button type="button" class="outline" id="printBtn">Print Directory</button>
-      <button type="button" class="danger small admin-only" id="deleteAllBtn">Delete All</button>
-      <input type="file" id="jsonFile" class="file-hidden">
-    </div>
-  </div>
-
-  <div class="admin-sync-tools">
-    <button type="button" class="teal small" id="syncNowBtn">Refresh &amp; Save Sheet</button>
-    <button type="button" class="green small" id="sheetSetupBtn">Sheet URL</button>
+    <button type="button" id="loginBtn" class="indigo">Admin Login</button>
+    <span id="roleBadge" class="role admin-only">ADMIN MODE</span>
+    <button type="button" class="cyan admin-only" id="syncNowBtn">Refresh &amp; Save Sheet</button>
+    <button type="button" class="green admin-only" id="sheetSetupBtn">Sheet URL</button>
+    <button type="button" class="teal admin-only" id="changePinBtn">Change PIN</button>
+    <button type="button" class="primary admin-only" id="backupBtn">Export Backup</button>
+    <button type="button" class="violet admin-only" id="restoreBtn">Import Backup</button>
+    <button type="button" class="amber" id="printBtn">Print Directory</button>
+    <button type="button" class="danger admin-only" id="deleteAllBtn">Delete All</button>
+    <button type="button" class="slate hidden" id="logoutBtn">Logout</button>
     <span class="sync-toast" id="syncToast"></span>
+    <input type="file" id="jsonFile" class="file-hidden">
   </div>
 
   <section class="card admin-panel">
@@ -577,7 +557,7 @@ tbody tr:hover{background:#fef3c7}
         <div class="form-actions">
           <button type="button" class="green" id="saveBtn">Add Staff Record</button>
           <button type="button" class="primary hidden" id="updateBtn">Save Changes</button>
-          <button type="button" class="gray hidden" id="cancelBtn">Cancel</button>
+          <button type="button" class="slate hidden" id="cancelBtn">Cancel</button>
           <span class="form-toast" id="formToast"></span>
         </div>
       </div>
@@ -587,32 +567,23 @@ tbody tr:hover{background:#fef3c7}
   <section class="card">
     <div class="card-body">
       <div class="tabs" role="group" aria-label="Staff category">
-        <button type="button" class="tab active" data-list="ALL">All Staff</button>
-        <button type="button" class="tab" data-list="Tech">Tech</button>
-        <button type="button" class="tab" data-list="GA">GA</button>
-        <button type="button" class="tab" data-list="Others">Others</button>
+        <button type="button" class="tab active" data-list="ALL">All Staff <strong id="allCount">0</strong></button>
+        <button type="button" class="tab" data-list="Tech">Tech <strong id="techCount">0</strong></button>
+        <button type="button" class="tab" data-list="GA">GA <strong id="gaCount">0</strong></button>
+        <button type="button" class="tab" data-list="Others">Others <strong id="othersCount">0</strong></button>
       </div>
-
-      <div class="all-notice">All Staff shows Tech, GA, and Others together. Select Tech, GA, or Others tab to add or delete records.</div>
 
       <div class="searchrow">
         <div class="searchbox">
           <input id="search" name="staff-filter-query" type="search" placeholder="Search P.No., name, designation, duty place, cell or shift..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true">
         </div>
-        <button type="button" class="teal" id="micBtn" aria-label="Voice search" title="Voice search">
+        <button type="button" class="cyan" id="micBtn" aria-label="Voice search" title="Voice search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
           </svg>
         </button>
-        <button type="button" class="gray" id="clearSearch">Clear Search</button>
+        <button type="button" class="slate" id="clearSearch">Clear Search</button>
       </div>
-
-      <section class="stats" aria-label="Staff strength">
-        <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
-        <div class="stat"><span>Tech</span><strong id="techCount">0</strong></div>
-        <div class="stat"><span>GA</span><strong id="gaCount">0</strong></div>
-        <div class="stat"><span>Others</span><strong id="othersCount">0</strong></div>
-      </section>
 
       <div class="countline">
         <span id="countText">Showing 0 records</span>
@@ -651,11 +622,32 @@ tbody tr:hover{background:#fef3c7}
   <div class="modalbox">
     <h3 id="loginTitle">Administrator Login</h3>
     <p>Enter the administrator PIN to manage staff records.</p>
-    <input id="pin" class="pin-mask" name="admin-pin-code" type="text" inputmode="numeric" placeholder="Admin PIN" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
+    <input id="pin" class="pin-mask" name="admin-pin-code" type="text" inputmode="numeric" placeholder="Admin PIN" autocomplete="off" data-lpignore="true">
     <div class="error" id="pinError"></div>
     <div class="modal-actions">
       <button type="button" class="gray" id="closeLogin">Cancel</button>
       <button type="button" class="primary" id="unlock">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="modalbox">
+    <h3 id="pinModalTitle">Change Admin PIN (This Device)</h3>
+    <p>Set a new PIN for this device only. Default PIN is 1234.</p>
+    <div class="field">
+      <label for="newPinInput">New PIN</label>
+      <input id="newPinInput" class="pin-mask" type="text" inputmode="numeric" placeholder="Enter new PIN (min 4 digits)" autocomplete="off" data-lpignore="true">
+    </div>
+    <div class="field">
+      <label for="confirmPinInput">Confirm New PIN</label>
+      <input id="confirmPinInput" class="pin-mask" type="text" inputmode="numeric" placeholder="Re-enter new PIN" autocomplete="off" data-lpignore="true">
+    </div>
+    <div class="error" id="changePinError"></div>
+    <div class="modal-actions">
+      <button type="button" class="amber" id="resetDefaultPinBtn">Reset</button>
+      <button type="button" class="gray" id="closePinModal">Cancel</button>
+      <button type="button" class="green" id="saveNewPinBtn">Save PIN</button>
     </div>
   </div>
 </div>
@@ -674,609 +666,278 @@ tbody tr:hover{background:#fef3c7}
 </div>
 
 <script>
-(function(){
+(()=>{
 "use strict";
-const ADMIN_PIN="1234";
-const KEY="staffDirectoryRecords_v3";
+const DEFAULT_PIN="1234";
+const PIN_KEY="staffDirectoryAdminPin_v1";
+const DATA_KEY="staffDirectoryRecords_v3";
 const PENDING_KEY="staffDirectoryPendingSync_v1";
-const SHEET_URL_KEY="staffDirectorySheetUrl_v1";
-const DEFAULT_SHEET_URL="https://script.google.com/macros/s/AKfycbwyVOu-aK_EtX18NHDhPSz19j1xyohEL_m6WIkcjL1q9kHc9IQwfs_guhSWA3F57jtoHw/exec";
-
-let records=load(), hasPendingSync=loadPending(), isAdmin=false, filter="ALL", editKey=null, toastTimer=null, formToastTimer=null;
+const SHEET_KEY="staffDirectorySheetUrl_v1";
+const DEFAULT_SHEET="https://script.google.com/macros/s/AKfycbwyVOu-aK_EtX18NHDhPSz19j1xyohEL_m6WIkcjL1q9kHc9IQwfs_guhSWA3F57jtoHw/exec";
 
 const $=id=>document.getElementById(id);
-const $$=s=>[...document.querySelectorAll(s)];
+const clean=v=>v==null?"":String(v).replace(/^\uFEFF/,"").trim();
+const esc=s=>clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const catOf=v=>{const u=clean(v).toUpperCase();return u==="GA"?"GA":(u==="OTHERS"||u==="OTHER")?"Others":"Tech"};
+const norm=r=>({category:catOf(r.category),id:clean(r.id),name:clean(r.name),designation:clean(r.designation),dutyPlace:clean(r.dutyPlace),phone:clean(r.phone),shift:clean(r.shift)});
+const keyOf=r=>catOf(r.category)+"::"+clean(r.id).toLowerCase();
 
-function clean(v){return v==null?"":String(v).replace(/^\uFEFF/,"").trim()}
-function category(v){
-  const u=clean(v).toUpperCase();
-  if(u==="GA")return "GA";
-  if(u==="OTHERS"||u==="OTHER")return "Others";
-  return "Tech";
-}
-function keyOf(r){return category(r.category)+"::"+clean(r.id).toLowerCase()}
-function normalize(r){
-  return {
-    category:category(r.category),
-    id:clean(r.id),
-    name:clean(r.name),
-    designation:clean(r.designation),
-    dutyPlace:clean(r.dutyPlace),
-    phone:clean(r.phone),
-    shift:clean(r.shift)
-  };
-}
+let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null;
 
-function getSheetUrl(){
-  return clean(localStorage.getItem(SHEET_URL_KEY))||clean(DEFAULT_SHEET_URL);
-}
+function loadPin(){try{return clean(localStorage.getItem(PIN_KEY))||DEFAULT_PIN}catch{return DEFAULT_PIN}}
+function savePin(p){adminPin=clean(p)||DEFAULT_PIN;try{localStorage.setItem(PIN_KEY,adminPin)}catch{}}
+function sheetUrl(){return clean(localStorage.getItem(SHEET_KEY))||DEFAULT_SHEET}
+function loadPending(){try{return localStorage.getItem(PENDING_KEY)==="1"}catch{return false}}
+function setPending(f){pending=!!f;try{localStorage.setItem(PENDING_KEY,pending?"1":"0")}catch{}}
+function loadData(){try{const x=JSON.parse(localStorage.getItem(DATA_KEY)||"[]");return Array.isArray(x)?x.map(norm):[]}catch{return []}}
+function saveLocal(){try{localStorage.setItem(DATA_KEY,JSON.stringify(records))}catch{}}
 
-function loadPending(){
-  try{return localStorage.getItem(PENDING_KEY)==="1"}catch(e){return false}
-}
-
-function setPending(flag){
-  hasPendingSync=!!flag;
-  try{localStorage.setItem(PENDING_KEY,hasPendingSync?"1":"0")}catch(e){}
-}
-
-function showSyncToast(text,done=false,autoHideMs=0){
-  const el=$("syncToast");
-  if(!el)return;
-  if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
-  el.textContent=text;
-  el.classList.add("show");
-  el.classList.toggle("done",!!done);
-  if(autoHideMs>0){
-    toastTimer=setTimeout(()=>{
-      el.classList.remove("show","done");
-      el.textContent="";
-    },autoHideMs);
+function toast(elId,msg,done=false,ms=2200,timerRef="t1"){
+  const el=$(elId);if(!el)return;
+  if(timerRef==="t1"&&t1)clearTimeout(t1);
+  if(timerRef==="t2"&&t2)clearTimeout(t2);
+  el.textContent=msg;el.classList.add("show");el.classList.toggle("done",!!done);
+  if(ms>0){
+    const id=setTimeout(()=>{el.classList.remove("show","done");el.textContent=""},ms);
+    if(timerRef==="t1")t1=id;else t2=id;
   }
 }
-
-function hideSyncToast(){
-  const el=$("syncToast");
-  if(!el)return;
-  if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
-  el.classList.remove("show","done");
-  el.textContent="";
+function hideToasts(){
+  [t1,t2].forEach(x=>x&&clearTimeout(x));t1=t2=null;
+  ["syncToast","formToast"].forEach(id=>{const el=$(id);if(el){el.classList.remove("show","done");el.textContent=""}});
 }
+function markSaved(msg){saveLocal();setPending(true);toast("formToast",msg,false,2200,"t2")}
 
-function showFormToast(text,autoHideMs=2200){
-  const el=$("formToast");
-  if(!el)return;
-  if(formToastTimer){clearTimeout(formToastTimer);formToastTimer=null}
-  el.textContent=text;
-  el.classList.add("show");
-  if(autoHideMs>0){
-    formToastTimer=setTimeout(()=>{
-      el.classList.remove("show");
-      el.textContent="";
-    },autoHideMs);
-  }
-}
-
-function hideFormToast(){
-  const el=$("formToast");
-  if(!el)return;
-  if(formToastTimer){clearTimeout(formToastTimer);formToastTimer=null}
-  el.classList.remove("show");
-  el.textContent="";
-}
-
-function load(){
-  try{
-    const x=JSON.parse(localStorage.getItem(KEY)||"[]");
-    return Array.isArray(x)?x.map(normalize):[];
-  }catch(e){return []}
-}
-
-function saveLocalOnly(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(records));
-  }catch(e){}
-}
-
-function saveLocalChange(toastText="Saved ✓"){
-  saveLocalOnly();
-  setPending(true);
-  showFormToast(toastText,2200);
-}
-
-async function pushToGoogleSheet(){
-  const url=getSheetUrl();
-  if(!url)throw new Error("Missing URL");
-  const res=await fetch(url,{
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({records})
-  });
-  const data=await res.json();
-  if(!data||!data.ok)throw new Error((data&&data.error)||"Save failed");
-}
-
-async function pullFromGoogleSheet(){
-  const url=getSheetUrl();
-  if(!url)throw new Error("Missing URL");
-  const sep=url.includes("?")?"&":"?";
-  const res=await fetch(url+sep+"t="+Date.now(),{method:"GET",cache:"no-store"});
-  const data=await res.json();
-  if(!data||!data.ok||!Array.isArray(data.records))throw new Error((data&&data.error)||"Load failed");
-  records=data.records.map(normalize);
-  saveLocalOnly();
-  render();
-}
-
-async function adminRefreshAndSaveSheet(quietInitial=false){
-  if(!quietInitial&&!isAdmin)return;
-  const url=getSheetUrl();
+async function syncSheet(quiet=false){
+  if(!quiet&&!isAdmin)return;
+  const url=sheetUrl();
   if(!url||!navigator.onLine)return;
-
-  if(!quietInitial){
-    showSyncToast("Syncing...",false,0);
-  }
-
+  if(!quiet)toast("syncToast","Syncing...",false,0,"t1");
   try{
-    if(hasPendingSync){
-      await pushToGoogleSheet();
+    if(pending){
+      const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({records})});
+      const d=await r.json();if(!d||!d.ok)throw 0;
       setPending(false);
     }
-    await pullFromGoogleSheet();
-    if(!quietInitial){
-      showSyncToast("Loaded ✓",true,2200);
-    }
-  }catch(err){
-    if(!quietInitial){
-      hideSyncToast();
-    }
-  }
+    const sep=url.includes("?")?"&":"?";
+    const r=await fetch(url+sep+"t="+Date.now(),{cache:"no-store"});
+    const d=await r.json();if(!d||!d.ok||!Array.isArray(d.records))throw 0;
+    records=d.records.map(norm);saveLocal();render();
+    if(!quiet)toast("syncToast","Loaded ✓",true,2200,"t1");
+  }catch{if(!quiet)hideToasts()}
 }
 
-function esc(s){
-  return clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-function isManageableCategory(){
-  return filter==="Tech"||filter==="GA"||filter==="Others";
-}
-
-function syncDeleteAllLabel(){
-  const btn=$("deleteAllBtn");
-  if(!btn)return;
-  if(isManageableCategory())btn.textContent=`Delete All ${filter}`;
-  else btn.textContent="Delete All";
-}
-
-function syncTabState(){
+const isCatTab=()=>filter==="Tech"||filter==="GA"||filter==="Others";
+function syncUi(){
   $("app").classList.toggle("all-tab",filter==="ALL");
-  syncDeleteAllLabel();
-  if(filter==="ALL"&&editKey===null){
-    clearForm();
-  }
+  $("deleteAllBtn").textContent=isCatTab()?`Delete All ${filter}`:"Delete All";
+  if(filter==="ALL"&&editIdx===null)clearForm();
 }
-
 function setAdmin(v){
   isAdmin=v;
-  if(!v){hideSyncToast();hideFormToast();}
+  if(!v)hideToasts();
   $("app").classList.toggle("is-admin",v);
   $("loginBtn").classList.toggle("hidden",v);
   $("logoutBtn").classList.toggle("hidden",!v);
-  syncTabState();
-  render();
-}
-
-function deleteAllRecords(){
-  if(!isAdmin||!isManageableCategory())return;
-  const targetCount=records.filter(r=>r.category===filter).length;
-  if(!targetCount)return;
-  if(!confirm(`Delete ${targetCount} ${filter} record(s)?`))return;
-  if(!confirm(`Confirm permanent delete of ${targetCount} ${filter} record(s)?`))return;
-
-  records=records.filter(r=>r.category!==filter);
-  clearForm();
-  saveLocalChange("Deleted ✓");
-  render();
+  syncUi();render();
 }
 
 function render(){
-  const tech=records.filter(r=>r.category==="Tech").length;
-  const ga=records.filter(r=>r.category==="GA").length;
-  const others=records.filter(r=>r.category==="Others").length;
-  $("totalCount").textContent=records.length;
-  $("techCount").textContent=tech;
-  $("gaCount").textContent=ga;
-  $("othersCount").textContent=others;
-  syncDeleteAllLabel();
+  $("allCount").textContent=records.length;
+  $("techCount").textContent=records.filter(r=>r.category==="Tech").length;
+  $("gaCount").textContent=records.filter(r=>r.category==="GA").length;
+  $("othersCount").textContent=records.filter(r=>r.category==="Others").length;
 
-  const q=$("search").value.toLowerCase().trim();
+  const q=clean($("search").value).toLowerCase();
   const sort=$("sort").value;
   let list=records.map((r,i)=>({...r,_i:i})).filter(r=>filter==="ALL"||r.category===filter);
+  if(q)list=list.filter(r=>[r.id,r.name,r.designation,r.dutyPlace,r.phone,r.shift].some(v=>clean(v).toLowerCase().includes(q)));
+  if(sort!=="default")list.sort((a,b)=>clean(a[sort]).localeCompare(clean(b[sort]),undefined,{numeric:true,sensitivity:"base"}));
 
-  if(q){
-    list=list.filter(r=>[r.id,r.name,r.designation,r.dutyPlace,r.phone,r.shift]
-      .some(v=>clean(v).toLowerCase().includes(q)));
-  }
+  const base=records.filter(r=>filter==="ALL"||r.category===filter).length;
+  $("countText").textContent=`Showing ${list.length} of ${base} ${filter==="ALL"?"staff":filter+" staff"} records`;
 
-  if(sort!=="default"){
-    list.sort((a,b)=>clean(a[sort]).localeCompare(clean(b[sort]),undefined,{numeric:true,sensitivity:"base"}));
-  }
-
-  const baseCount=records.filter(r=>filter==="ALL"||r.category===filter).length;
-  $("countText").textContent=`Showing ${list.length} of ${baseCount} ${filter==="ALL"?"staff":filter+" staff"} records`;
-
-  const tbody=$("staffRows");
-  tbody.innerHTML="";
+  const tb=$("staffRows");
   if(!list.length){
-    tbody.innerHTML=`<tr><td colspan="${isAdmin&&filter!=="ALL"?8:7}" class="empty">No staff records found.</td></tr>`;
+    tb.innerHTML=`<tr><td colspan="${isAdmin&&filter!=="ALL"?8:7}" class="empty">No staff records found.</td></tr>`;
     return;
   }
+  tb.innerHTML=list.map((r,n)=>{
+    const tel=clean(r.phone).replace(/[^\d+]/g,"");
+    const act=isAdmin&&filter!=="ALL"?`<button type="button" class="gold small" data-edit="${r._i}">Edit</button> <button type="button" class="red small" data-del="${r._i}">Delete</button>`:"";
+    return `<tr><td>${n+1}</td><td>${esc(r.id)}</td><td class="name">${esc(r.name)}</td><td>${esc(r.designation)}</td><td>${esc(r.dutyPlace)}</td><td>${tel?`<a class="phone" href="tel:${esc(tel)}">${esc(r.phone)}</a>`:esc(r.phone)}</td><td>${esc(r.shift)}</td><td class="admin-only row-actions">${act}</td></tr>`;
+  }).join("");
+}
 
-  list.forEach((r,n)=>{
-    const tr=document.createElement("tr");
-    const phoneDigits=clean(r.phone).replace(/[^\d+]/g,"");
-    tr.innerHTML=
-      `<td>${n+1}</td>`+
-      `<td>${esc(r.id)}</td>`+
-      `<td class="name">${esc(r.name)}</td>`+
-      `<td>${esc(r.designation)}</td>`+
-      `<td>${esc(r.dutyPlace)}</td>`+
-      `<td>${phoneDigits?`<a class="phone" href="tel:${esc(phoneDigits)}">${esc(r.phone)}</a>`:esc(r.phone)}</td>`+
-      `<td>${esc(r.shift)}</td>`+
-      `<td class="admin-only row-actions">${isAdmin&&filter!=="ALL"?`<button type="button" class="gold small" data-edit="${r._i}">Edit</button> <button type="button" class="red small" data-delete="${r._i}">Delete</button>`:""}</td>`;
-    tbody.appendChild(tr);
+function formVal(){
+  return norm({
+    category:editIdx!==null?$("category").value:(isCatTab()?filter:"Tech"),
+    id:$("empId").value,name:$("empName").value,designation:$("designation").value,
+    dutyPlace:$("dutyPlace").value,phone:$("phone").value,shift:$("shift").value
   });
 }
-
-function activeCatForAdd(){
-  return isManageableCategory()?filter:"Tech";
-}
-
-function formData(){
-  return normalize({
-    category:editKey!==null?$("category").value:activeCatForAdd(),
-    id:$("empId").value,
-    name:$("empName").value,
-    designation:$("designation").value,
-    dutyPlace:$("dutyPlace").value,
-    phone:$("phone").value,
-    shift:$("shift").value
-  });
-}
-
 function clearForm(){
   ["empId","empName","designation","dutyPlace","phone","shift"].forEach(id=>$(id).value="");
-  editKey=null;
+  editIdx=null;
   $("saveBtn").classList.remove("hidden");
   $("updateBtn").classList.add("hidden");
   $("cancelBtn").classList.add("hidden");
   $("formTitle").textContent="Add Staff Record";
 }
+const hasDup=(r,skip)=>records.some((x,i)=>i!==skip&&keyOf(x)===keyOf(r));
 
-function duplicate(r,ignore){
-  return records.some((x,i)=>i!==ignore&&keyOf(x)===keyOf(r));
-}
-
-function add(){
+function addRec(){
   if(!isAdmin||filter==="ALL")return;
-  const r=formData();
+  const r=formVal();
   if(!r.id||!r.name)return alert("Please enter both P.No. and Name.");
-  if(duplicate(r,-1))return alert("This P.No. already exists.");
-  records.push(r);
-  clearForm();filter=r.category;setTabs();syncTabState();render();
-  saveLocalChange("Added ✓");
+  if(hasDup(r,-1))return alert("This P.No. already exists.");
+  records.push(r);clearForm();filter=r.category;setTabs();syncUi();render();markSaved("Added ✓");
 }
-
-function edit(i){
-  if(!isAdmin)return;
-  const r=records[i];
-  if(!r)return;
-  editKey=i;
-  $("app").classList.remove("all-tab");
-  $("category").value=r.category;
-  $("empId").value=r.id;
-  $("empName").value=r.name;
-  $("designation").value=r.designation;
-  $("dutyPlace").value=r.dutyPlace;
-  $("phone").value=r.phone;
-  $("shift").value=r.shift;
-  $("saveBtn").classList.add("hidden");
-  $("updateBtn").classList.remove("hidden");
-  $("cancelBtn").classList.remove("hidden");
-  $("formTitle").textContent="Edit Staff Record";
-  window.scrollTo({top:0,behavior:"smooth"});
+function startEdit(i){
+  if(!isAdmin||!records[i])return;
+  const r=records[i];editIdx=i;$("app").classList.remove("all-tab");
+  $("category").value=r.category;$("empId").value=r.id;$("empName").value=r.name;
+  $("designation").value=r.designation;$("dutyPlace").value=r.dutyPlace;$("phone").value=r.phone;$("shift").value=r.shift;
+  $("saveBtn").classList.add("hidden");$("updateBtn").classList.remove("hidden");$("cancelBtn").classList.remove("hidden");
+  $("formTitle").textContent="Edit Staff Record";window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function update(){
-  if(!isAdmin||editKey===null)return;
-  const r=formData();
+function saveEdit(){
+  if(!isAdmin||editIdx===null)return;
+  const r=formVal();
   if(!r.id||!r.name)return alert("Please enter both P.No. and Name.");
-  if(duplicate(r,editKey))return alert("This P.No. already exists.");
-  records[editKey]=r;
-  clearForm();filter=r.category;setTabs();syncTabState();render();
-  saveLocalChange("Updated ✓");
+  if(hasDup(r,editIdx))return alert("This P.No. already exists.");
+  records[editIdx]=r;clearForm();filter=r.category;setTabs();syncUi();render();markSaved("Updated ✓");
 }
-
 function setTabs(){
-  $$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.list===filter));
+  [...document.querySelectorAll(".tab")].forEach(b=>b.classList.toggle("active",b.dataset.list===filter));
 }
 
-function download(name,data,type){
-  const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function exportJson(name="staff-directory-backup.json"){
-  download(name,JSON.stringify({app:"Staff Directory",version:3,exportedAt:new Date().toISOString(),records},null,2),"application/json");
-}
-
-function importJson(file,merge){
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{
-      const parsed=JSON.parse(String(reader.result||""));
-      const incoming=Array.isArray(parsed)?parsed:parsed&&parsed.records;
-      if(!Array.isArray(incoming))throw new Error("Invalid format");
-      let next=merge?[...records]:[],added=0,updated=0;
-      incoming.map(normalize).forEach(r=>{
-        if(!r.id&&!r.name)return;
-        const ix=next.findIndex(x=>keyOf(x)===keyOf(r));
-        if(ix>=0){next[ix]=r;updated++}
-        else{next.push(r);added++}
-      });
-      records=next;syncTabState();render();
-      saveLocalChange("Imported ✓");
-    }catch(e){}
-  };
-  reader.readAsText(file,"UTF-8");
-}
-
-/* Voice Search with Record Spelling Match */
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null, listening=false;
-
-function syncMicUi(active){
-  listening=active;
-  const btn=$("micBtn");
-  if(!btn)return;
-  btn.classList.toggle("listening",active);
-}
-
-function phoneticKey(s){
-  return clean(s)
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g,"")
-    .replace(/ph/g,"f")
-    .replace(/kh/g,"k")
-    .replace(/gh/g,"g")
-    .replace(/sh/g,"s")
-    .replace(/ch/g,"c")
-    .replace(/th/g,"t")
-    .replace(/dh/g,"d")
-    .replace(/bh/g,"b")
-    .replace(/ee|ii|y/g,"i")
-    .replace(/oo|uu|w/g,"u")
-    .replace(/aa/g,"a")
-    .replace(/z|j/g,"z")
-    .replace(/q|k/g,"k")
-    .replace(/(.)\1+/g,"$1");
-}
-
-function levenshtein(a,b){
-  const m=a.length,n=b.length;
-  if(!m)return n;
-  if(!n)return m;
-  const dp=Array.from({length:m+1},(_,i)=>i);
-  for(let j=1;j<=n;j++){
-    let prev=dp[0];
-    dp[0]=j;
-    for(let i=1;i<=m;i++){
-      const temp=dp[i];
-      const cost=a[i-1]===b[j-1]?0:1;
-      dp[i]=Math.min(dp[i]+1,dp[i-1]+1,prev+cost);
-      prev=temp;
-    }
-  }
-  return dp[m];
-}
-
-function similarity(a,b){
-  const x=clean(a).toLowerCase().replace(/[^a-z0-9\s]/g," ").trim();
-  const y=clean(b).toLowerCase().replace(/[^a-z0-9\s]/g," ").trim();
-  if(!x||!y)return 0;
-  if(x===y)return 1;
-  if(y.includes(x)||x.includes(y))return 0.9;
-
-  const px=phoneticKey(x);
-  const py=phoneticKey(y);
-  if(px&&py){
-    if(px===py)return 0.92;
-    if(py.includes(px)||px.includes(py))return 0.84;
-  }
-
-  const dist=levenshtein(x,y);
-  const maxLen=Math.max(x.length,y.length);
-  const rawSim=1-(dist/maxLen);
-
-  const pDist=px&&py?levenshtein(px,py):dist;
-  const pMax=Math.max(px.length,py.length)||maxLen;
-  const phonSim=1-(pDist/pMax);
-
-  return Math.max(rawSim,phonSim*0.95);
-}
-
-function matchRecordSpelling(spoken){
+function matchVoice(spoken){
   const raw=clean(spoken).replace(/[.。,،]+$/,"").trim();
   if(!raw)return "";
-
-  const scoped=records.filter(r=>filter==="ALL"||r.category===filter);
-  const pool=scoped.length?scoped:records;
-  if(!pool.length)return raw;
-
-  const spokenLow=raw.toLowerCase();
-  const candidates=new Set();
-  pool.forEach(r=>{
-    [r.name,r.id,r.designation,r.dutyPlace,r.shift].forEach(val=>{
-      const v=clean(val);
-      if(!v)return;
-      candidates.add(v);
-      v.split(/\s+/).forEach(part=>{
-        const p=clean(part).replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi,"");
-        if(p.length>=2)candidates.add(p);
-      });
-    });
-  });
-
-  for(const c of candidates){
-    if(c.toLowerCase()===spokenLow)return c;
-  }
-
-  let bestFull="";
-  let bestFullScore=0;
-  pool.forEach(r=>{
-    const fullName=clean(r.name);
-    if(!fullName)return;
-    const sc=similarity(spokenLow,fullName);
-    if(sc>bestFullScore){
-      bestFullScore=sc;
-      bestFull=fullName;
-    }
-  });
-  if(bestFull&&bestFullScore>=0.66)return bestFull;
-
-  const spokenTokens=spokenLow.split(/\s+/).filter(Boolean);
-  const targetTokens=spokenTokens.length>1?[raw,...spokenTokens]:[raw];
-
-  let bestWord="";
-  let bestWordScore=0;
-  for(const tok of targetTokens){
-    for(const c of candidates){
-      const sc=similarity(tok,c);
-      if(sc>bestWordScore){
-        bestWordScore=sc;
-        bestWord=c;
+  const low=raw.toLowerCase();
+  const pool=records.filter(r=>filter==="ALL"||r.category===filter);
+  for(const r of pool){
+    for(const v of [r.name,r.id,r.designation,r.dutyPlace,r.shift]){
+      const c=clean(v);
+      if(!c)continue;
+      const cl=c.toLowerCase();
+      if(cl===low||cl.includes(low)||low.includes(cl))return c;
+      for(const w of c.split(/\s+/)){
+        const wl=w.toLowerCase();
+        if(wl.length>=2&&(wl.startsWith(low)||low.startsWith(wl)))return w;
       }
     }
   }
-
-  if(bestWord&&bestWordScore>=0.62)return bestWord;
   return raw;
 }
 
-function toggleVoiceSearch(){
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false;
+function toggleMic(){
   if(!SpeechRec)return;
-  if(listening&&rec){
-    rec.stop();
-    return;
-  }
+  if(listening&&rec){rec.stop();return}
   try{
-    rec=new SpeechRec();
-    rec.lang=navigator.language||"en-US";
-    rec.interimResults=true;
-    rec.maxAlternatives=3;
-
-    rec.onstart=()=>syncMicUi(true);
-
+    rec=new SpeechRec();rec.lang=navigator.language||"en-US";rec.interimResults=true;
+    rec.onstart=()=>{listening=true;$("micBtn").classList.add("listening")};
     rec.onresult=e=>{
-      let transcript="";
-      let isFinal=false;
-      for(let i=e.resultIndex;i<e.results.length;i++){
-        transcript+=e.results[i][0].transcript;
-        if(e.results[i].isFinal)isFinal=true;
-      }
-      const cleaned=transcript.replace(/[.。,،]+$/,"").trim();
-      if(!cleaned)return;
-
-      if(isFinal){
-        $("search").value=matchRecordSpelling(cleaned);
-        render();
-      }else{
-        $("search").value=cleaned;
-        render();
-      }
+      let txt="",done=false;
+      for(let i=e.resultIndex;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal)done=true}
+      const c=clean(txt).replace(/[.。,،]+$/,"");if(!c)return;
+      $("search").value=done?matchVoice(c):c;render();
     };
-
-    rec.onerror=()=>syncMicUi(false);
-    rec.onend=()=>syncMicUi(false);
-
+    rec.onerror=rec.onend=()=>{listening=false;$("micBtn").classList.remove("listening")};
     rec.start();
-  }catch(err){
-    syncMicUi(false);
-  }
+  }catch{listening=false;$("micBtn").classList.remove("listening")}
 }
 
 $("loginBtn").onclick=()=>{$("loginModal").classList.add("open");$("pin").value="";$("pinError").textContent="";$("pin").focus()};
 $("closeLogin").onclick=()=>$("loginModal").classList.remove("open");
-$("unlock").onclick=()=>{
-  if($("pin").value===ADMIN_PIN){$("loginModal").classList.remove("open");setAdmin(true)}
-  else $("pinError").textContent="Incorrect PIN. Try again.";
-};
+$("unlock").onclick=()=>{$("pin").value===adminPin?($("loginModal").classList.remove("open"),setAdmin(true)):$("pinError").textContent="Incorrect PIN. Try again."};
 $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("unlock").click()});
 $("logoutBtn").onclick=()=>{clearForm();setAdmin(false)};
 
-$("sheetSetupBtn").onclick=()=>{
+$("changePinBtn").onclick=()=>{
   if(!isAdmin)return;
-  $("sheetUrlInput").value=getSheetUrl();
-  $("sheetError").textContent="";
-  $("sheetModal").classList.add("open");
-  $("sheetUrlInput").focus();
+  $("newPinInput").value="";$("confirmPinInput").value="";$("changePinError").textContent="";
+  $("pinModal").classList.add("open");$("newPinInput").focus();
 };
+$("closePinModal").onclick=()=>$("pinModal").classList.remove("open");
+$("resetDefaultPinBtn").onclick=()=>{if(!isAdmin)return;savePin(DEFAULT_PIN);$("pinModal").classList.remove("open");toast("syncToast","PIN Reset: 1234 ✓",true,2200,"t1")};
+$("saveNewPinBtn").onclick=()=>{
+  if(!isAdmin)return;
+  const p1=clean($("newPinInput").value),p2=clean($("confirmPinInput").value);
+  if(p1.length<4)return $("changePinError").textContent="PIN must be at least 4 characters.";
+  if(p1!==p2)return $("changePinError").textContent="PINs do not match.";
+  savePin(p1);$("pinModal").classList.remove("open");toast("syncToast","Device PIN Updated ✓",true,2200,"t1");
+};
+$("confirmPinInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("saveNewPinBtn").click()});
+
+$("sheetSetupBtn").onclick=()=>{if(!isAdmin)return;$("sheetUrlInput").value=sheetUrl();$("sheetError").textContent="";$("sheetModal").classList.add("open");$("sheetUrlInput").focus()};
 $("closeSheet").onclick=()=>$("sheetModal").classList.remove("open");
 $("saveSheetUrl").onclick=async()=>{
   if(!isAdmin)return;
-  const val=clean($("sheetUrlInput").value);
-  if(!val||!val.startsWith("https://")){
-    $("sheetError").textContent="Enter a valid https:// Web App URL.";
-    return;
-  }
-  localStorage.setItem(SHEET_URL_KEY,val);
-  $("sheetModal").classList.remove("open");
-  await adminRefreshAndSaveSheet(false);
+  const u=clean($("sheetUrlInput").value);
+  if(!u||!u.startsWith("https://"))return $("sheetError").textContent="Enter a valid https:// Web App URL.";
+  localStorage.setItem(SHEET_KEY,u);$("sheetModal").classList.remove("open");await syncSheet(false);
 };
-$("syncNowBtn").onclick=()=>adminRefreshAndSaveSheet(false);
+$("syncNowBtn").onclick=()=>syncSheet(false);
 
-$("saveBtn").onclick=add;
-$("updateBtn").onclick=update;
-$("cancelBtn").onclick=clearForm;
-$("deleteAllBtn").onclick=deleteAllRecords;
+$("saveBtn").onclick=addRec;$("updateBtn").onclick=saveEdit;$("cancelBtn").onclick=clearForm;
+$("deleteAllBtn").onclick=()=>{
+  if(!isAdmin||!isCatTab())return;
+  const n=records.filter(r=>r.category===filter).length;
+  if(!n||!confirm(`Delete ${n} ${filter} record(s)?`)||!confirm(`Confirm permanent delete of ${n} ${filter} record(s)?`))return;
+  records=records.filter(r=>r.category!==filter);clearForm();syncUi();render();markSaved("Deleted ✓");
+};
 
 $("staffRows").addEventListener("click",e=>{
   if(filter==="ALL")return;
-  const ed=e.target.closest("[data-edit]");
-  const del=e.target.closest("[data-delete]");
-  if(ed)edit(+ed.dataset.edit);
+  const ed=e.target.closest("[data-edit]"),del=e.target.closest("[data-del]");
+  if(ed)startEdit(+ed.dataset.edit);
   if(del){
-    const i=+del.dataset.delete;
+    const i=+del.dataset.del;
     if(isAdmin&&records[i]&&confirm(`Delete ${records[i].name} (${records[i].id})?`)){
-      records.splice(i,1);render();saveLocalChange("Deleted ✓");
+      records.splice(i,1);render();markSaved("Deleted ✓");
     }
   }
 });
 
-$$(".tab").forEach(b=>b.onclick=()=>{filter=b.dataset.list;setTabs();syncTabState();render()});
-$("search").oninput=render;
-$("micBtn").onclick=toggleVoiceSearch;
-$("sort").onchange=render;
-$("clearSearch").onclick=()=>{
-  if(listening&&rec)rec.stop();
-  $("search").value="";
-  render();
-};
+[...document.querySelectorAll(".tab")].forEach(b=>b.onclick=()=>{filter=b.dataset.list;setTabs();syncUi();render()});
+$("search").oninput=render;$("micBtn").onclick=toggleMic;$("sort").onchange=render;
+$("clearSearch").onclick=()=>{if(listening&&rec)rec.stop();$("search").value="";render()};
 $("printBtn").onclick=()=>window.print();
-$("backupBtn").onclick=()=>exportJson();
+
+$("backupBtn").onclick=()=>{
+  const d=new Date(),stamp=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const blob=new Blob([JSON.stringify({app:"Staff Directory",version:3,exportedAt:d.toISOString(),records},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=`staff-directory-backup-${stamp}.json`;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
 $("restoreBtn").onclick=()=>$("jsonFile").click();
 $("jsonFile").addEventListener("change",e=>{
-  if(e.target.files[0]&&confirm("Replace current records with the selected backup?"))importJson(e.target.files[0],false);
+  const f=e.target.files[0];
+  if(f&&confirm("Replace current records with the selected backup?")){
+    const fr=new FileReader();
+    fr.onload=()=>{
+      try{
+        const p=JSON.parse(String(fr.result||""));
+        const arr=Array.isArray(p)?p:p&&p.records;
+        if(!Array.isArray(arr))throw 0;
+        records=arr.map(norm).filter(r=>r.id||r.name);
+        syncUi();render();markSaved("Imported ✓");
+      }catch{}
+    };
+    fr.readAsText(f,"UTF-8");
+  }
   e.target.value="";
 });
 
 setAdmin(false);
-syncTabState();
+syncUi();
 render();
-if(!records.length&&navigator.onLine){
-  adminRefreshAndSaveSheet(true);
-}
+if(navigator.onLine)syncSheet(true);
 })();
 </script>
 </body>
