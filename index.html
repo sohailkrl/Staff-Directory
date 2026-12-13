@@ -303,6 +303,11 @@ input:focus,select:focus{
   box-shadow:0 0 0 3px rgba(37,99,235,0.18);
 }
 
+.pin-mask{
+  -webkit-text-security:disc;
+  text-security:disc;
+}
+
 .tablewrap{overflow:auto;border:1px solid #bfdbfe;border-radius:14px}
 table{width:100%;border-collapse:collapse;min-width:820px}
 th{
@@ -646,7 +651,7 @@ tbody tr:hover{background:#fef3c7}
   <div class="modalbox">
     <h3 id="loginTitle">Administrator Login</h3>
     <p>Enter the administrator PIN to manage staff records.</p>
-    <input id="pin" name="admin-access-code" type="password" inputmode="numeric" placeholder="Admin PIN" autocomplete="new-password">
+    <input id="pin" class="pin-mask" name="admin-pin-code" type="text" inputmode="numeric" placeholder="Admin PIN" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true">
     <div class="error" id="pinError"></div>
     <div class="modal-actions">
       <button type="button" class="gray" id="closeLogin">Cancel</button>
