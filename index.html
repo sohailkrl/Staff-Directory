@@ -102,9 +102,28 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 }
 .is-admin .admin-sync-tools{display:flex}
 
+.sync-toast{
+  display:none;
+  align-items:center;
+  height:34px;
+  padding:0 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  background:#fef3c7;
+  color:#78350f;
+  border:1px solid #fbbf24;
+}
+.sync-toast.show{display:inline-flex}
+.sync-toast.done{
+  background:#dcfce7;
+  color:#166534;
+  border-color:#86efac;
+}
+
 .stats{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:8px;
   margin:12px 0 14px;
 }
@@ -123,6 +142,7 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 .stat:nth-child(1){background:linear-gradient(135deg,#1d4ed8,#4338ca)}
 .stat:nth-child(2){background:linear-gradient(135deg,#0d9488,#059669)}
 .stat:nth-child(3){background:linear-gradient(135deg,#d97706,#ea580c)}
+.stat:nth-child(4){background:linear-gradient(135deg,#7c3aed,#6d28d9)}
 .stat span{
   color:rgba(255,255,255,0.92);
   font-size:11px;
@@ -233,6 +253,8 @@ button:focus-visible{
 .tab[data-list="Tech"].active{background:linear-gradient(135deg,#0d9488,#059669);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(13,148,136,0.25)}
 .tab[data-list="GA"]{background:#fef3c7;color:#92400e;border-color:#fde68a}
 .tab[data-list="GA"].active{background:linear-gradient(135deg,#d97706,#ea580c);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(217,119,6,0.25)}
+.tab[data-list="Others"]{background:#ede9fe;color:#5b21b6;border-color:#ddd6fe}
+.tab[data-list="Others"].active{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(124,58,237,0.25)}
 
 .searchrow{
   display:grid;
@@ -255,6 +277,7 @@ button:focus-visible{
   background:#fff;
   border-color:#60a5fa;
 }
+.searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .searchbox:before{
   content:"⌕";
   position:absolute;
@@ -351,7 +374,20 @@ tbody tr:hover{background:#fef3c7}
 
 .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .field label{display:block;font-size:12px;font-weight:700;color:#334155;margin:0 0 5px}
-.form-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.form-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.form-toast{
+  display:none;
+  align-items:center;
+  height:34px;
+  padding:0 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  background:#dcfce7;
+  color:#166534;
+  border:1px solid #86efac;
+}
+.form-toast.show{display:inline-flex}
 .hidden,.cat-hidden{display:none!important}
 .file-hidden{
   position:fixed;
@@ -392,7 +428,7 @@ tbody tr:hover{background:#fef3c7}
   .role{height:34px;padding:0 11px}
   #clearSearch,#saveBtn,#updateBtn,#cancelBtn{height:38px;padding:0 14px}
   #micBtn{width:38px;height:38px}
-  .stats{gap:6px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .stat{padding:7px 8px;gap:4px}
   .stat span{font-size:10px}
   .stat strong{font-size:13px}
@@ -423,7 +459,7 @@ tbody tr:hover{background:#fef3c7}
     break-after:avoid;
     page-break-after:avoid;
   }
-  .topline,.admin-sync-tools,.admin-panel,.all-notice,.tabs,.searchrow,.stats,.sort-inline,.admin-only,.file-hidden,.modal{display:none!important}
+  .topline,.admin-sync-tools,.sync-toast,.form-toast,.admin-panel,.all-notice,.tabs,.searchrow,.stats,.sort-inline,.admin-only,.file-hidden,.modal{display:none!important}
   main{
     padding:8px 0 0 0!important;
     margin:0!important;
@@ -491,6 +527,7 @@ tbody tr:hover{background:#fef3c7}
   <div class="admin-sync-tools">
     <button type="button" class="teal small" id="syncNowBtn">Refresh &amp; Save Sheet</button>
     <button type="button" class="green small" id="sheetSetupBtn">Sheet URL</button>
+    <span class="sync-toast" id="syncToast"></span>
   </div>
 
   <section class="card admin-panel">
@@ -505,6 +542,7 @@ tbody tr:hover{background:#fef3c7}
           <select id="category">
             <option value="Tech">Technician (Tech)</option>
             <option value="GA">GA</option>
+            <option value="Others">Others</option>
           </select>
         </div>
         <div class="field">
@@ -535,6 +573,7 @@ tbody tr:hover{background:#fef3c7}
           <button type="button" class="green" id="saveBtn">Add Staff Record</button>
           <button type="button" class="primary hidden" id="updateBtn">Save Changes</button>
           <button type="button" class="gray hidden" id="cancelBtn">Cancel</button>
+          <span class="form-toast" id="formToast"></span>
         </div>
       </div>
     </div>
@@ -546,13 +585,14 @@ tbody tr:hover{background:#fef3c7}
         <button type="button" class="tab active" data-list="ALL">All Staff</button>
         <button type="button" class="tab" data-list="Tech">Tech</button>
         <button type="button" class="tab" data-list="GA">GA</button>
+        <button type="button" class="tab" data-list="Others">Others</button>
       </div>
 
-      <div class="all-notice">All Staff shows both Tech and GA together. Select Tech or GA tab to add or delete records.</div>
+      <div class="all-notice">All Staff shows Tech, GA, and Others together. Select Tech, GA, or Others tab to add or delete records.</div>
 
       <div class="searchrow">
         <div class="searchbox">
-          <input id="search" placeholder="Search P.No., name, designation, duty place, cell or shift..." autocomplete="off">
+          <input id="search" name="staff-filter-query" type="search" placeholder="Search P.No., name, designation, duty place, cell or shift..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true">
         </div>
         <button type="button" class="teal" id="micBtn" aria-label="Voice search" title="Voice search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -566,6 +606,7 @@ tbody tr:hover{background:#fef3c7}
         <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
         <div class="stat"><span>Tech</span><strong id="techCount">0</strong></div>
         <div class="stat"><span>GA</span><strong id="gaCount">0</strong></div>
+        <div class="stat"><span>Others</span><strong id="othersCount">0</strong></div>
       </section>
 
       <div class="countline">
@@ -605,7 +646,7 @@ tbody tr:hover{background:#fef3c7}
   <div class="modalbox">
     <h3 id="loginTitle">Administrator Login</h3>
     <p>Enter the administrator PIN to manage staff records.</p>
-    <input id="pin" type="password" inputmode="numeric" placeholder="Admin PIN">
+    <input id="pin" name="admin-access-code" type="password" inputmode="numeric" placeholder="Admin PIN" autocomplete="new-password">
     <div class="error" id="pinError"></div>
     <div class="modal-actions">
       <button type="button" class="gray" id="closeLogin">Cancel</button>
@@ -636,13 +677,18 @@ const PENDING_KEY="staffDirectoryPendingSync_v1";
 const SHEET_URL_KEY="staffDirectorySheetUrl_v1";
 const DEFAULT_SHEET_URL="https://script.google.com/macros/s/AKfycbzMA4o82mbu_yT6sdWeR1FT0Z7LJgOJkOdi0LfuOOevbLcQD9G2vlQpckxjAYpW6Hzfsw/exec";
 
-let records=load(), hasPendingSync=loadPending(), isAdmin=false, filter="ALL", editKey=null;
+let records=load(), hasPendingSync=loadPending(), isAdmin=false, filter="ALL", editKey=null, toastTimer=null, formToastTimer=null;
 
 const $=id=>document.getElementById(id);
 const $$=s=>[...document.querySelectorAll(s)];
 
 function clean(v){return v==null?"":String(v).replace(/^\uFEFF/,"").trim()}
-function category(v){return clean(v).toUpperCase()==="GA"?"GA":"Tech"}
+function category(v){
+  const u=clean(v).toUpperCase();
+  if(u==="GA")return "GA";
+  if(u==="OTHERS"||u==="OTHER")return "Others";
+  return "Tech";
+}
 function keyOf(r){return category(r.category)+"::"+clean(r.id).toLowerCase()}
 function normalize(r){
   return {
@@ -669,6 +715,51 @@ function setPending(flag){
   try{localStorage.setItem(PENDING_KEY,hasPendingSync?"1":"0")}catch(e){}
 }
 
+function showSyncToast(text,done=false,autoHideMs=0){
+  const el=$("syncToast");
+  if(!el)return;
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
+  el.textContent=text;
+  el.classList.add("show");
+  el.classList.toggle("done",!!done);
+  if(autoHideMs>0){
+    toastTimer=setTimeout(()=>{
+      el.classList.remove("show","done");
+      el.textContent="";
+    },autoHideMs);
+  }
+}
+
+function hideSyncToast(){
+  const el=$("syncToast");
+  if(!el)return;
+  if(toastTimer){clearTimeout(toastTimer);toastTimer=null}
+  el.classList.remove("show","done");
+  el.textContent="";
+}
+
+function showFormToast(text,autoHideMs=2200){
+  const el=$("formToast");
+  if(!el)return;
+  if(formToastTimer){clearTimeout(formToastTimer);formToastTimer=null}
+  el.textContent=text;
+  el.classList.add("show");
+  if(autoHideMs>0){
+    formToastTimer=setTimeout(()=>{
+      el.classList.remove("show");
+      el.textContent="";
+    },autoHideMs);
+  }
+}
+
+function hideFormToast(){
+  const el=$("formToast");
+  if(!el)return;
+  if(formToastTimer){clearTimeout(formToastTimer);formToastTimer=null}
+  el.classList.remove("show");
+  el.textContent="";
+}
+
 function load(){
   try{
     const x=JSON.parse(localStorage.getItem(KEY)||"[]");
@@ -682,9 +773,10 @@ function saveLocalOnly(){
   }catch(e){}
 }
 
-function saveLocalChange(){
+function saveLocalChange(toastText="Saved ✓"){
   saveLocalOnly();
   setPending(true);
+  showFormToast(toastText,2200);
 }
 
 async function pushToGoogleSheet(){
@@ -716,24 +808,38 @@ async function adminRefreshAndSaveSheet(quietInitial=false){
   const url=getSheetUrl();
   if(!url||!navigator.onLine)return;
 
+  if(!quietInitial){
+    showSyncToast("Syncing...",false,0);
+  }
+
   try{
     if(hasPendingSync){
       await pushToGoogleSheet();
       setPending(false);
     }
     await pullFromGoogleSheet();
-  }catch(err){}
+    if(!quietInitial){
+      showSyncToast("Loaded ✓",true,2200);
+    }
+  }catch(err){
+    if(!quietInitial){
+      hideSyncToast();
+    }
+  }
 }
 
 function esc(s){
   return clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+function isManageableCategory(){
+  return filter==="Tech"||filter==="GA"||filter==="Others";
+}
+
 function syncDeleteAllLabel(){
   const btn=$("deleteAllBtn");
   if(!btn)return;
-  if(filter==="Tech")btn.textContent="Delete All Tech";
-  else if(filter==="GA")btn.textContent="Delete All GA";
+  if(isManageableCategory())btn.textContent=`Delete All ${filter}`;
   else btn.textContent="Delete All";
 }
 
@@ -747,6 +853,7 @@ function syncTabState(){
 
 function setAdmin(v){
   isAdmin=v;
+  if(!v){hideSyncToast();hideFormToast();}
   $("app").classList.toggle("is-admin",v);
   $("loginBtn").classList.toggle("hidden",v);
   $("logoutBtn").classList.toggle("hidden",!v);
@@ -755,7 +862,7 @@ function setAdmin(v){
 }
 
 function deleteAllRecords(){
-  if(!isAdmin||(filter!=="Tech"&&filter!=="GA"))return;
+  if(!isAdmin||!isManageableCategory())return;
   const targetCount=records.filter(r=>r.category===filter).length;
   if(!targetCount)return;
   if(!confirm(`Delete ${targetCount} ${filter} record(s)?`))return;
@@ -763,16 +870,18 @@ function deleteAllRecords(){
 
   records=records.filter(r=>r.category!==filter);
   clearForm();
-  saveLocalChange();
+  saveLocalChange("Deleted ✓");
   render();
 }
 
 function render(){
   const tech=records.filter(r=>r.category==="Tech").length;
   const ga=records.filter(r=>r.category==="GA").length;
+  const others=records.filter(r=>r.category==="Others").length;
   $("totalCount").textContent=records.length;
   $("techCount").textContent=tech;
   $("gaCount").textContent=ga;
+  $("othersCount").textContent=others;
   syncDeleteAllLabel();
 
   const q=$("search").value.toLowerCase().trim();
@@ -815,7 +924,7 @@ function render(){
 }
 
 function activeCatForAdd(){
-  return filter==="GA"?"GA":"Tech";
+  return isManageableCategory()?filter:"Tech";
 }
 
 function formData(){
@@ -849,7 +958,8 @@ function add(){
   if(!r.id||!r.name)return alert("Please enter both P.No. and Name.");
   if(duplicate(r,-1))return alert("This P.No. already exists.");
   records.push(r);
-  saveLocalChange();clearForm();filter=r.category;setTabs();syncTabState();render();
+  clearForm();filter=r.category;setTabs();syncTabState();render();
+  saveLocalChange("Added ✓");
 }
 
 function edit(i){
@@ -878,8 +988,8 @@ function update(){
   if(!r.id||!r.name)return alert("Please enter both P.No. and Name.");
   if(duplicate(r,editKey))return alert("This P.No. already exists.");
   records[editKey]=r;
-  saveLocalChange();
   clearForm();filter=r.category;setTabs();syncTabState();render();
+  saveLocalChange("Updated ✓");
 }
 
 function setTabs(){
@@ -910,7 +1020,8 @@ function importJson(file,merge){
         if(ix>=0){next[ix]=r;updated++}
         else{next.push(r);added++}
       });
-      records=next;saveLocalChange();syncTabState();render();
+      records=next;syncTabState();render();
+      saveLocalChange("Imported ✓");
     }catch(e){}
   };
   reader.readAsText(file,"UTF-8");
@@ -1133,7 +1244,7 @@ $("staffRows").addEventListener("click",e=>{
   if(del){
     const i=+del.dataset.delete;
     if(isAdmin&&records[i]&&confirm(`Delete ${records[i].name} (${records[i].id})?`)){
-      records.splice(i,1);saveLocalChange();render();
+      records.splice(i,1);render();saveLocalChange("Deleted ✓");
     }
   }
 });
