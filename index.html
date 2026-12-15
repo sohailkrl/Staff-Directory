@@ -575,7 +575,7 @@ td:nth-child(7){color:#09090b;font-weight:700}
 
       <div class="searchrow">
         <div class="searchbox">
-          <input id="search" name="staff-filter-query" type="search" placeholder="Search P.No., name, designation, duty place, cell or shift..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true">
+          <input id="search" name="staff-filter-query" type="search" enterkeyhint="search" placeholder="Search P.No., name, designation, duty place, cell or shift..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true">
         </div>
         <button type="button" class="cyan" id="micBtn" aria-label="Voice search" title="Voice search">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -682,7 +682,7 @@ const catOf=v=>{const u=clean(v).toUpperCase();return u==="GA"?"GA":(u==="OTHERS
 const norm=r=>({category:catOf(r.category),id:clean(r.id),name:clean(r.name),designation:clean(r.designation),dutyPlace:clean(r.dutyPlace),phone:clean(r.phone),shift:clean(r.shift)});
 const keyOf=r=>catOf(r.category)+"::"+clean(r.id).toLowerCase();
 
-let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null;
+let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null, syncing=false;
 
 function loadPin(){try{return clean(localStorage.getItem(PIN_KEY))||DEFAULT_PIN}catch{return DEFAULT_PIN}}
 function savePin(p){adminPin=clean(p)||DEFAULT_PIN;try{localStorage.setItem(PIN_KEY,adminPin)}catch{}}
@@ -708,23 +708,45 @@ function hideToasts(){
 }
 function markSaved(msg){saveLocal();setPending(true);toast("formToast",msg,false,2200,"t2")}
 
+function netFetch(url,opts={},ms=6000){
+  if(typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function"){
+    return fetch(url,{...opts,signal:AbortSignal.timeout(ms)});
+  }
+  return new Promise((resolve,reject)=>{
+    const id=setTimeout(()=>reject(new Error("timeout")),ms);
+    fetch(url,opts).then(res=>{clearTimeout(id);resolve(res)},err=>{clearTimeout(id);reject(err)});
+  });
+}
+
 async function syncSheet(quiet=false){
+  if(syncing)return;
   if(!quiet&&!isAdmin)return;
   const url=sheetUrl();
-  if(!url||!navigator.onLine)return;
+  if(!url||(typeof navigator!=="undefined"&&navigator.onLine===false)){
+    if(!quiet&&records.length)toast("syncToast","Offline ✓",true,1800,"t1");
+    return;
+  }
+  syncing=true;
   if(!quiet)toast("syncToast","Syncing...",false,0,"t1");
   try{
     if(pending){
-      const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({records})});
+      const r=await netFetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({records})},7000);
       const d=await r.json();if(!d||!d.ok)throw 0;
       setPending(false);
     }
     const sep=url.includes("?")?"&":"?";
-    const r=await fetch(url+sep+"t="+Date.now(),{cache:"no-store"});
+    const r=await netFetch(url+sep+"t="+Date.now(),{cache:"no-store"},7000);
     const d=await r.json();if(!d||!d.ok||!Array.isArray(d.records))throw 0;
     records=d.records.map(norm);saveLocal();render();
-    if(!quiet)toast("syncToast","Loaded ✓",true,2200,"t1");
-  }catch{if(!quiet)hideToasts()}
+    if(!quiet)toast("syncToast","Loaded ✓",true,2000,"t1");
+  }catch{
+    if(!quiet){
+      if(records.length)toast("syncToast","Offline Data ✓",true,2000,"t1");
+      else hideToasts();
+    }
+  }finally{
+    syncing=false;
+  }
 }
 
 const isCatTab=()=>filter==="Tech"||filter==="GA"||filter==="Others";
@@ -904,8 +926,13 @@ $("staffRows").addEventListener("click",e=>{
 });
 
 [...document.querySelectorAll(".tab")].forEach(b=>b.onclick=()=>{filter=b.dataset.list;setTabs();syncUi();render()});
-$("search").oninput=render;$("micBtn").onclick=toggleMic;$("sort").onchange=render;
-$("clearSearch").onclick=()=>{if(listening&&rec)rec.stop();$("search").value="";render()};
+$("search").oninput=render;
+$("search").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();render();$("search").blur()}});
+document.addEventListener("pointerdown",e=>{
+  if(document.activeElement===$("search")&&!e.target.closest(".searchbox")){$("search").blur()}
+});
+$("micBtn").onclick=toggleMic;$("sort").onchange=render;
+$("clearSearch").onclick=()=>{if(listening&&rec)rec.stop();$("search").value="";render();$("search").blur()};
 $("printBtn").onclick=()=>window.print();
 
 $("backupBtn").onclick=()=>{
@@ -934,10 +961,13 @@ $("jsonFile").addEventListener("change",e=>{
   e.target.value="";
 });
 
+window.addEventListener("online",()=>{if(pending)syncSheet(true)});
+
 setAdmin(false);
 syncUi();
 render();
-if(navigator.onLine)syncSheet(true);
+if(!records.length&&navigator.onLine)syncSheet(true);
+else if(navigator.onLine&&pending)syncSheet(true);
 })();
 </script>
 </body>
