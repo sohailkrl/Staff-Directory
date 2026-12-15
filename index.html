@@ -20,7 +20,7 @@ body{
   margin:0;
   background:linear-gradient(180deg,#e4e4e7 0%,#f4f4f5 52%,#ededf0 100%);
   color:var(--ink);
-  font:14px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   min-height:100vh;
 }
 
@@ -46,37 +46,37 @@ header{
   color:#09090b;
   box-shadow:0 4px 12px rgba(0,0,0,0.25);
 }
-.brand h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-0.2px}
+.brand h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-0.2px}
 
 main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 
 .topline{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
   align-items:center;
-  gap:4px;
+  gap:5px;
   margin-bottom:12px;
 }
 .topline > button,
 .topline > span{
   width:100%;
-  height:36px;
+  height:38px;
   padding:0 12px;
-  font-size:12px;
+  font-size:13px;
   border-radius:10px;
 }
 .role{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  height:36px;
+  height:38px;
   border-radius:10px;
   background:linear-gradient(135deg,#fef08a,#facc15);
   color:#713f12;
   padding:0 12px;
-  font-size:11px;
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.05em;
+  letter-spacing:.04em;
   border:1px solid #eab308;
   white-space:nowrap;
   box-shadow:0 2px 6px rgba(9,9,11,0.08);
@@ -86,10 +86,10 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
   display:none;
   align-items:center;
   justify-content:center;
-  height:36px;
+  height:38px;
   padding:0 12px;
   border-radius:10px;
-  font-size:12px;
+  font-size:13px;
   font-weight:800;
   background:#fef3c7;
   color:#78350f;
@@ -121,20 +121,20 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
   gap:10px;
   flex-wrap:wrap;
 }
-.card-head h2{font-size:15px;margin:0;color:var(--zinc-900);font-weight:800}
+.card-head h2{font-size:16px;margin:0;color:var(--zinc-900);font-weight:800}
 .card-body{padding:20px}
 
 button{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:4px;
-  height:36px;
+  gap:5px;
+  height:38px;
   border:1px solid transparent;
   border-radius:10px;
-  padding:0 14px;
+  padding:0 15px;
   font-weight:700;
-  font-size:13px;
+  font-size:13.5px;
   line-height:1;
   letter-spacing:.01em;
   cursor:pointer;
@@ -165,12 +165,13 @@ button:focus-visible{
 .red{background:linear-gradient(135deg,#ffe4e6,#fecdd3);color:#be123c;border-color:#fda4af}
 .danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;border-color:#9f1239}
 .gold{background:linear-gradient(135deg,#fde047,#eab308);color:#713f12;border-color:#ca8a04}
-.small{height:34px;padding:0 12px;font-size:12px}
-#clearSearch,#saveBtn,#updateBtn,#cancelBtn{height:42px;padding:0 16px}
+.small{height:35px;padding:0 12px;font-size:13px}
+#saveBtn,#updateBtn,#cancelBtn{height:44px;padding:0 17px;font-size:14px}
+#clearSearch{height:50px;padding:0 18px;font-size:14.5px}
 
 #micBtn{
-  width:42px;
-  height:42px;
+  width:50px;
+  height:50px;
   padding:0;
   border-radius:50%;
   flex-shrink:0;
@@ -189,24 +190,24 @@ button:focus-visible{
 .tabs{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:4px;
+  gap:5px;
   margin-bottom:12px;
 }
 .tab{
   width:100%;
-  height:38px;
-  padding:0 12px;
+  height:42px;
+  padding:0 14px;
   justify-content:space-between;
   border-radius:12px;
-  font-size:13px;
+  font-size:14px;
   font-weight:800;
 }
 .tab strong{
   font-weight:900;
-  padding:2px 8px;
+  padding:2px 9px;
   border-radius:999px;
-  font-size:12px;
-  line-height:1.2;
+  font-size:13px;
+  line-height:1.25;
 }
 
 .tab[data-list="ALL"]{background:#eef2ff;color:#1e1b4b;border-color:#c7d2fe}
@@ -242,21 +243,24 @@ button:focus-visible{
 }
 .searchbox{position:relative}
 .searchbox input{
-  padding-left:42px;
-  padding-top:11px;
-  padding-bottom:11px;
-  height:42px;
-  font-size:15px;
+  padding-left:44px;
+  padding-right:14px;
+  padding-top:12px;
+  padding-bottom:12px;
+  height:50px;
+  font-size:17px;
+  font-weight:600;
   background:#fff;
   border-color:#a1a1aa;
 }
+.searchbox input::placeholder{font-size:15px;font-weight:400}
 .searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .searchbox:before{
   content:"⌕";
   position:absolute;
   left:13px;
-  top:6px;
-  font-size:23px;
+  top:7px;
+  font-size:26px;
   color:#27272a;
   pointer-events:none;
 }
@@ -268,7 +272,7 @@ input,select{
   border-radius:10px;
   background:#fff;
   color:var(--ink);
-  font:14px "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  font:15px "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
 }
 input:focus,select:focus{
   outline:none;
@@ -300,11 +304,11 @@ th{
   background:linear-gradient(90deg,#0f172a 0%,#1e3a5f 55%,#0f4c5c 100%);
   color:#ffffff;
   text-align:left;
-  font-size:12px;
+  font-size:12.5px;
   font-weight:800;
   letter-spacing:.06em;
   text-transform:uppercase;
-  padding:11px 14px;
+  padding:12px 14px;
   white-space:nowrap;
   border-top:1px solid #0f172a;
   border-bottom:2px solid #0f172a;
@@ -315,11 +319,11 @@ th:nth-child(4){text-align:center}
 th:last-child{border-right:1px solid #0f172a;border-top-right-radius:7px;border-bottom-right-radius:7px}
 
 td{
-  padding:10px 14px;
+  padding:11px 14px;
   border-top:1px solid #94a3b8;
   border-bottom:1px solid #94a3b8;
   border-right:1px solid #cbd5e1;
-  font-size:14.5px;
+  font-size:15.5px;
   color:#18181b;
   vertical-align:middle;
   white-space:nowrap;
@@ -338,7 +342,7 @@ td:last-child{
   border-top-right-radius:7px;
   border-bottom-right-radius:7px;
 }
-td.admin-only .small{font-size:12px}
+td.admin-only .small{font-size:13px}
 
 tbody tr:nth-child(odd) td{background:#ffffff}
 tbody tr:nth-child(even) td{background:#f1f5f9}
@@ -360,17 +364,17 @@ td:nth-child(7){color:#09090b;font-weight:700}
   gap:8px;
   flex-wrap:wrap;
   color:#3f3f46;
-  font-size:12px;
+  font-size:13.5px;
   margin:0 0 10px;
   font-weight:700;
 }
 .sort-inline{
   width:auto;
-  min-width:155px;
-  height:34px;
+  min-width:165px;
+  height:36px;
   margin:0 auto;
   padding:0 12px;
-  font-size:12px;
+  font-size:13.5px;
   font-weight:700;
   text-align:center;
   border-radius:10px;
@@ -378,7 +382,7 @@ td:nth-child(7){color:#09090b;font-weight:700}
   background:#fff;
   color:#18181b;
 }
-.empty{text-align:center;padding:34px;color:var(--muted);background:#ffffff!important;border-radius:7px}
+.empty{text-align:center;padding:34px;color:var(--muted);font-size:15px;background:#ffffff!important;border-radius:7px}
 
 .admin-panel{display:none!important}
 .is-admin:not(.all-tab) .admin-panel{display:block!important}
@@ -391,17 +395,17 @@ td:nth-child(7){color:#09090b;font-weight:700}
 .is-admin.all-tab th.row-actions{display:none!important}
 
 .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.field label{display:block;font-size:12px;font-weight:700;color:#27272a;margin:0 0 5px}
+.field label{display:block;font-size:13px;font-weight:700;color:#27272a;margin:0 0 5px}
 .field + .field{margin-top:0}
 .modalbox .field{margin-top:10px}
 .form-actions{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:4px}
 .form-toast{
   display:none;
   align-items:center;
-  height:34px;
+  height:36px;
   padding:0 12px;
   border-radius:999px;
-  font-size:12px;
+  font-size:13px;
   font-weight:800;
   background:#dcfce7;
   color:#166534;
@@ -430,40 +434,43 @@ td:nth-child(7){color:#09090b;font-weight:700}
   border:1px solid #d4d4d8;
   box-shadow:0 20px 50px rgba(0,0,0,0.28);
 }
-.modalbox h3{margin:0 0 8px;color:var(--zinc-900)}
-.modalbox p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.modalbox h3{margin:0 0 8px;color:var(--zinc-900);font-size:18px}
+.modalbox p{font-size:14px;color:var(--muted);margin:0 0 12px}
 .modal-actions{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:14px;flex-wrap:wrap}
-.modal-actions button{height:36px;padding:0 14px;font-size:13px}
-.error{color:#e11d48;min-height:18px;font-size:12px;margin-top:6px;font-weight:600}
+.modal-actions button{height:38px;padding:0 14px;font-size:13.5px}
+.error{color:#e11d48;min-height:18px;font-size:13px;margin-top:6px;font-weight:600}
 
 @media(max-width:820px){
   body{background:#f4f4f5}
   header{padding:12px 10px;gap:10px;border-radius:0}
   main{padding:8px 0 24px}
-  .brand h1{font-size:19px}
-  .topline{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:0 8px}
+  .brand h1{font-size:21px}
+  .topline{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 8px}
   .topline > button,
-  .topline > span{height:38px;padding:0 8px;font-size:13px}
-  #clearSearch,#saveBtn,#updateBtn,#cancelBtn{height:42px;padding:0 14px;font-size:14px}
-  #micBtn{width:42px;height:42px}
-  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
-  .tab{height:40px;padding:0 10px;font-size:13.5px}
-  .tab strong{font-size:13px}
-  .searchrow{grid-template-columns:1fr auto auto;gap:4px;padding:8px;border:0;border-radius:10px;background:transparent}
+  .topline > span{height:40px;padding:0 8px;font-size:13.5px}
+  #saveBtn,#updateBtn,#cancelBtn{height:44px;padding:0 14px;font-size:14.5px}
+  #clearSearch{height:50px;padding:0 15px;font-size:15px}
+  #micBtn{width:50px;height:50px}
+  .searchbox input{height:50px;font-size:17px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .tab{height:42px;padding:0 10px;font-size:14px}
+  .tab strong{font-size:13.5px}
+  .searchrow{grid-template-columns:1fr auto auto;gap:5px;padding:8px;border:0;border-radius:10px;background:transparent}
   .card{border:0;border-radius:0;box-shadow:none;background:#ffffff;margin-bottom:10px}
   .card-body{padding:10px 6px}
-  .countline{padding:0 4px;font-size:13px}
-  .sort-inline{font-size:13px;height:36px}
+  .countline{padding:0 4px;font-size:14px}
+  .sort-inline{font-size:14px;height:38px}
   .tablewrap{border:0;border-radius:0;box-shadow:none;padding:4px;background:#cbd5e1}
   table{border-spacing:0 2px}
+  td{font-size:15px}
   .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .form-actions{gap:4px}
-  .form-actions button{height:40px;font-size:13.5px}
+  .form-actions button{height:42px;font-size:14px}
   .modal-actions{gap:4px}
-  .modalbox button{height:38px;font-size:13.5px}
+  .modalbox button{height:40px;font-size:14px}
 }
 @media(max-width:480px){
-  .searchrow{grid-template-columns:auto 1fr;gap:4px}
+  .searchrow{grid-template-columns:auto 1fr;gap:5px}
   .searchbox{grid-column:1/-1}
   .formgrid{grid-template-columns:1fr}
 }
@@ -578,7 +585,7 @@ td:nth-child(7){color:#09090b;font-weight:700}
           <input id="search" name="staff-filter-query" type="search" enterkeyhint="search" placeholder="Search P.No., name, designation, duty place, cell or shift..." autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" data-form-type="other" data-lpignore="true">
         </div>
         <button type="button" class="cyan" id="micBtn" aria-label="Voice search" title="Voice search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
           </svg>
         </button>
@@ -682,7 +689,7 @@ const catOf=v=>{const u=clean(v).toUpperCase();return u==="GA"?"GA":(u==="OTHERS
 const norm=r=>({category:catOf(r.category),id:clean(r.id),name:clean(r.name),designation:clean(r.designation),dutyPlace:clean(r.dutyPlace),phone:clean(r.phone),shift:clean(r.shift)});
 const keyOf=r=>catOf(r.category)+"::"+clean(r.id).toLowerCase();
 
-let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null, syncing=false;
+let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null, syncing=false, typingSearch=true;
 
 function loadPin(){try{return clean(localStorage.getItem(PIN_KEY))||DEFAULT_PIN}catch{return DEFAULT_PIN}}
 function savePin(p){adminPin=clean(p)||DEFAULT_PIN;try{localStorage.setItem(PIN_KEY,adminPin)}catch{}}
@@ -764,6 +771,142 @@ function setAdmin(v){
   syncUi();render();
 }
 
+const ORDINAL_MAP={
+  first:"1st",one:"1st","1st":"1st",
+  second:"2nd",two:"2nd","2nd":"2nd",
+  third:"3rd",three:"3rd","3rd":"3rd",
+  fourth:"4th",fouth:"4th",forth:"4th",four:"4th","4th":"4th",
+  fifth:"5th",fivth:"5th",five:"5th","5th":"5th",
+  sixth:"6th",six:"6th","6th":"6th",
+  seventh:"7th",seven:"7th","7th":"7th",
+  eighth:"8th",eigth:"8th",eight:"8th","8th":"8th",
+  ninth:"9th",nineth:"9th",nine:"9th","9th":"9th",
+  tenth:"10th",ten:"10th","10th":"10th",
+  eleventh:"11th",eleven:"11th","11th":"11th",
+  twelfth:"12th",twelvth:"12th",twelve:"12th","12th":"12th",
+  thirteenth:"13th",thirteen:"13th","13th":"13th",
+  fourteenth:"14th",fourteen:"14th","14th":"14th",
+  fifteenth:"15th",fifteen:"15th","15th":"15th",
+  sixteenth:"16th",sixteen:"16th","16th":"16th",
+  seventeenth:"17th",seventeen:"17th","17th":"17th",
+  eighteenth:"18th",eighteen:"18th","18th":"18th",
+  nineteenth:"19th",nineteen:"19th","19th":"19th",
+  twentieth:"20th",twenty:"20th","20th":"20th",
+  thirtieth:"30th",thirty:"30th","30th":"30th"
+};
+
+function ordToken(tok){
+  const k=clean(tok).toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(!k)return "";
+  if(ORDINAL_MAP[k])return ORDINAL_MAP[k];
+  const m=k.match(/^(\d+)(st|nd|rd|th)?$/);
+  if(m){
+    const num=m[1],last=num.slice(-1),last2=num.slice(-2);
+    const suf=(last2==="11"||last2==="12"||last2==="13")?"th":last==="1"?"st":last==="2"?"nd":last==="3"?"rd":"th";
+    return num+suf;
+  }
+  return "";
+}
+
+function expandOrdinals(str){
+  const raw=clean(str).toLowerCase();
+  if(!raw)return [];
+  const words=raw.split(/\s+/).filter(Boolean);
+  const out=[raw];
+  const mappedWords=words.map(w=>ordToken(w)||w);
+  const joined=mappedWords.join(" ");
+  if(!out.includes(joined))out.push(joined);
+
+  if(words.length===1){
+    const ot=ordToken(words[0]);
+    if(ot&&!out.includes(ot))out.push(ot);
+    const numOnly=ot.replace(/(st|nd|rd|th)$/,"");
+    if(numOnly&&!out.includes(numOnly))out.push(numOnly);
+  }
+  return out;
+}
+
+function normWord(w){
+  let x=clean(w).toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(!x)return "";
+  const ot=ordToken(x);
+  if(ot)return ot;
+  if(/^(muhammad|mohammad|mohammed|muhammed|mohd|mhd|md)$/.test(x))return "mhmd";
+  if(/^(chaudhry|chaudhary|choudhry|choudhary|ch)$/.test(x))return "chdry";
+  if(/^(syed|sayed|saiyid)$/.test(x))return "syd";
+  if(/^(sheikh|shaikh|seikh)$/.test(x))return "shk";
+  const first=x[0]==="q"?"k":x[0];
+  const rest=x.slice(1)
+    .replace(/ph/g,"f")
+    .replace(/kh/g,"k")
+    .replace(/gh/g,"g")
+    .replace(/q/g,"k")
+    .replace(/w/g,"v")
+    .replace(/ee|ea|ie|ei/g,"i")
+    .replace(/aa/g,"a")
+    .replace(/([a-z0-9])\1+/g,"$1");
+  return first+rest.replace(new RegExp("^"+first+"+"),"");
+}
+
+function sameVoiceInitial(a,b){
+  if(!a||!b)return false;
+  if(a===b)return true;
+  if((a==="o"||a==="u")&&(b==="o"||b==="u"))return true;
+  if((a==="a"||a==="o")&&(b==="a"||b==="o"))return true;
+  if((a==="s"||a==="z")&&(b==="s"||b==="z"))return true;
+  if((a==="k"||a==="q")&&(b==="k"||b==="q"))return true;
+  return false;
+}
+
+function voicePhonetic(s){
+  return clean(s).toLowerCase()
+    .replace(/q/g,"k")
+    .replace(/z/g,"s")
+    .replace(/([ei])y(?=[aeiou])/g,"$1")
+    .replace(/au/g,"a")
+    .replace(/[aeiou]h/g,"a")
+    .replace(/h(?=[aeiou])/g,"")
+    .replace(/h$/,"")
+    .replace(/[aou]/g,"a")
+    .replace(/[ei]/g,"i")
+    .replace(/([a-z0-9])\1+/g,"$1");
+}
+
+function voiceWordMatch(qw,tw){
+  if(!qw||!tw)return false;
+  const oq=ordToken(qw),ot=ordToken(tw);
+  if(oq&&ot&&oq===ot)return true;
+  if(tw.includes(qw))return true;
+  const pq=normWord(qw),pt=normWord(tw);
+  if(!pq||!pt)return false;
+  if(pq===pt)return true;
+  if(!sameVoiceInitial(pq[0],pt[0]))return false;
+  const fq=voicePhonetic(pq),ft=voicePhonetic(pt);
+  if(ft===fq)return true;
+  if(qw.length>=2&&ft.startsWith(fq))return true;
+  if(qw.length>=2&&fq.startsWith(ft)&&ft.length>=3)return true;
+  return false;
+}
+
+function recordMatches(r,q,strictTyped){
+  const fields=[r.id,r.name,r.designation,r.dutyPlace,r.phone,r.shift];
+  if(fields.some(v=>clean(v).toLowerCase().includes(q)))return true;
+  if(strictTyped)return false;
+  const qVariants=expandOrdinals(q);
+  for(const qv of qVariants){
+    if(fields.some(v=>clean(v).toLowerCase().includes(qv)))return true;
+    const qWords=qv.split(/\s+/).filter(Boolean);
+    if(!qWords.length)continue;
+    const matchedField=fields.some(v=>{
+      const tWords=clean(v).toLowerCase().split(/\s+/).filter(Boolean);
+      if(!tWords.length)return false;
+      return qWords.every(qw=>tWords.some(tw=>voiceWordMatch(qw,tw)));
+    });
+    if(matchedField)return true;
+  }
+  return false;
+}
+
 function render(){
   $("allCount").textContent=records.length;
   $("techCount").textContent=records.filter(r=>r.category==="Tech").length;
@@ -773,7 +916,7 @@ function render(){
   const q=clean($("search").value).toLowerCase();
   const sort=$("sort").value;
   let list=records.map((r,i)=>({...r,_i:i})).filter(r=>filter==="ALL"||r.category===filter);
-  if(q)list=list.filter(r=>[r.id,r.name,r.designation,r.dutyPlace,r.phone,r.shift].some(v=>clean(v).toLowerCase().includes(q)));
+  if(q)list=list.filter(r=>recordMatches(r,q,typingSearch));
   if(sort!=="default")list.sort((a,b)=>clean(a[sort]).localeCompare(clean(b[sort]),undefined,{numeric:true,sensitivity:"base"}));
 
   const base=records.filter(r=>filter==="ALL"||r.category===filter).length;
@@ -834,43 +977,117 @@ function setTabs(){
   [...document.querySelectorAll(".tab")].forEach(b=>b.classList.toggle("active",b.dataset.list===filter));
 }
 
+function cleanSpoken(s){
+  return clean(s).replace(/[.。,،!?]+$/,"").replace(/\s+/g," ").trim();
+}
+
 function matchVoice(spoken){
-  const raw=clean(spoken).replace(/[.。,،]+$/,"").trim();
+  const raw=cleanSpoken(spoken);
   if(!raw)return "";
   const low=raw.toLowerCase();
+  const qVariants=expandOrdinals(low);
+  const qWords=low.split(/\s+/).filter(Boolean);
   const pool=records.filter(r=>filter==="ALL"||r.category===filter);
+
+  let bestScore=0,bestText=raw;
+  const consider=(cand,score)=>{
+    const t=clean(cand);
+    if(t&&score>bestScore){bestScore=score;bestText=t}
+  };
+
   for(const r of pool){
     for(const v of [r.name,r.id,r.designation,r.dutyPlace,r.shift]){
       const c=clean(v);
       if(!c)continue;
       const cl=c.toLowerCase();
-      if(cl===low||cl.includes(low)||low.includes(cl))return c;
-      for(const w of c.split(/\s+/)){
+
+      if(cl===low)consider(c,100);
+      else if(cl.includes(low))consider(c,88);
+
+      const cWords=c.split(/\s+/).filter(Boolean);
+      for(const w of cWords){
         const wl=w.toLowerCase();
-        if(wl.length>=2&&(wl.startsWith(low)||low.startsWith(wl)))return w;
+        for(const qv of qVariants){
+          const qvw=qv.split(/\s+/).filter(Boolean);
+          if(qvw.length===1){
+            const qw=qvw[0],pq=normWord(qw),pw=normWord(wl),oq=ordToken(qw),ot=ordToken(wl);
+            if(oq&&ot&&oq===ot)consider(w,94);
+            else if(wl===qw)consider(w,96);
+            else if(pq&&pw===pq)consider(w,92);
+            else if(voiceWordMatch(qw,wl))consider(w,82);
+          }
+        }
+      }
+
+      if(qWords.length>1&&cWords.length>=qWords.length){
+        let matched=0,totalSim=0;
+        for(const qw of qWords){
+          let bestW=0;
+          for(const w of cWords){
+            const wl=w.toLowerCase(),pq=normWord(qw),pw=normWord(wl),oq=ordToken(qw),ot=ordToken(wl);
+            if(oq&&ot&&oq===ot)bestW=Math.max(bestW,0.96);
+            else if(wl===qw)bestW=Math.max(bestW,1);
+            else if(pq&&pw===pq)bestW=Math.max(bestW,0.95);
+            else if(voiceWordMatch(qw,wl))bestW=Math.max(bestW,0.8);
+          }
+          if(bestW>0){matched++;totalSim+=bestW}
+        }
+        if(matched===qWords.length){
+          consider(c,72+Math.round((totalSim/qWords.length)*25));
+        }
       }
     }
   }
-  return raw;
+  return bestScore>=82?bestText:raw;
 }
 
 const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,listening=false;
+let rec=null,listening=false,voiceLocked=false;
+function stopVoice(){
+  listening=false;
+  $("micBtn").classList.remove("listening");
+  if(rec){
+    const cur=rec;rec=null;
+    cur.onstart=cur.onresult=cur.onerror=cur.onend=null;
+    try{cur.stop()}catch{}
+  }
+}
 function toggleMic(){
   if(!SpeechRec)return;
-  if(listening&&rec){rec.stop();return}
+  if(listening){stopVoice();return}
+  stopVoice();
+  voiceLocked=false;
   try{
-    rec=new SpeechRec();rec.lang=navigator.language||"en-US";rec.interimResults=true;
-    rec.onstart=()=>{listening=true;$("micBtn").classList.add("listening")};
-    rec.onresult=e=>{
-      let txt="",done=false;
-      for(let i=e.resultIndex;i<e.results.length;i++){txt+=e.results[i][0].transcript;if(e.results[i].isFinal)done=true}
-      const c=clean(txt).replace(/[.。,،]+$/,"");if(!c)return;
-      $("search").value=done?matchVoice(c):c;render();
+    const sr=new SpeechRec();
+    rec=sr;
+    sr.lang=navigator.language||"en-US";
+    sr.interimResults=true;
+    sr.maxAlternatives=1;
+    sr.onstart=()=>{if(rec===sr){listening=true;typingSearch=false;$("micBtn").classList.add("listening")}};
+    sr.onresult=e=>{
+      if(rec!==sr||voiceLocked)return;
+      let interim="",finalTxt="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const part=cleanSpoken(e.results[i][0]&&e.results[i][0].transcript);
+        if(!part)continue;
+        if(e.results[i].isFinal)finalTxt+=(finalTxt?" ":"")+part;
+        else interim+=(interim?" ":"")+part;
+      }
+      if(finalTxt){
+        voiceLocked=true;
+        typingSearch=false;
+        $("search").value=matchVoice(finalTxt);
+        render();
+        stopVoice();
+      }else if(interim){
+        typingSearch=false;
+        $("search").value=interim;
+        render();
+      }
     };
-    rec.onerror=rec.onend=()=>{listening=false;$("micBtn").classList.remove("listening")};
-    rec.start();
-  }catch{listening=false;$("micBtn").classList.remove("listening")}
+    sr.onerror=sr.onend=()=>{if(rec===sr)stopVoice()};
+    sr.start();
+  }catch{stopVoice()}
 }
 
 $("loginBtn").onclick=()=>{$("loginModal").classList.add("open");$("pin").value="";$("pinError").textContent="";$("pin").focus()};
@@ -926,13 +1143,13 @@ $("staffRows").addEventListener("click",e=>{
 });
 
 [...document.querySelectorAll(".tab")].forEach(b=>b.onclick=()=>{filter=b.dataset.list;setTabs();syncUi();render()});
-$("search").oninput=render;
-$("search").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();render();$("search").blur()}});
+$("search").oninput=()=>{stopVoice();typingSearch=true;render()};
+$("search").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();stopVoice();typingSearch=true;render();$("search").blur()}});
 document.addEventListener("pointerdown",e=>{
   if(document.activeElement===$("search")&&!e.target.closest(".searchbox")){$("search").blur()}
 });
 $("micBtn").onclick=toggleMic;$("sort").onchange=render;
-$("clearSearch").onclick=()=>{if(listening&&rec)rec.stop();$("search").value="";render();$("search").blur()};
+$("clearSearch").onclick=()=>{stopVoice();typingSearch=true;$("search").value="";render();$("search").blur()};
 $("printBtn").onclick=()=>window.print();
 
 $("backupBtn").onclick=()=>{
