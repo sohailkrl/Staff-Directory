@@ -1052,8 +1052,14 @@ function stopVoice(){
     try{cur.stop()}catch{}
   }
 }
+function fallbackOfflineInput(msg){
+  stopVoice();
+  toast("syncToast",msg||"Use keyboard mic",true,2600,"t1");
+  const inp=$("search");
+  if(inp){typingSearch=false;inp.focus()}
+}
 function toggleMic(){
-  if(!SpeechRec)return;
+  if(!SpeechRec){fallbackOfflineInput("Use keyboard mic");return}
   if(listening){stopVoice();return}
   stopVoice();
   voiceLocked=false;
@@ -1063,9 +1069,11 @@ function toggleMic(){
     sr.lang=navigator.language||"en-US";
     sr.interimResults=true;
     sr.maxAlternatives=1;
+    let gotResult=false;
     sr.onstart=()=>{if(rec===sr){listening=true;typingSearch=false;$("micBtn").classList.add("listening")}};
     sr.onresult=e=>{
       if(rec!==sr||voiceLocked)return;
+      gotResult=true;
       let interim="",finalTxt="";
       for(let i=e.resultIndex;i<e.results.length;i++){
         const part=cleanSpoken(e.results[i][0]&&e.results[i][0].transcript);
@@ -1085,9 +1093,18 @@ function toggleMic(){
         render();
       }
     };
-    sr.onerror=sr.onend=()=>{if(rec===sr)stopVoice()};
+    sr.onerror=ev=>{
+      if(rec!==sr)return;
+      const err=ev&&ev.error;
+      if(!gotResult&&(err==="network"||err==="service-not-allowed"||err==="language-not-supported"||navigator.onLine===false)){
+        fallbackOfflineInput("Offline: tap keyboard mic");
+        return;
+      }
+      stopVoice();
+    };
+    sr.onend=()=>{if(rec===sr)stopVoice()};
     sr.start();
-  }catch{stopVoice()}
+  }catch{fallbackOfflineInput("Offline: tap keyboard mic")}
 }
 
 $("loginBtn").onclick=()=>{$("loginModal").classList.add("open");$("pin").value="";$("pinError").textContent="";$("pin").focus()};
