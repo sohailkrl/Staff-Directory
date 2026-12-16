@@ -52,7 +52,7 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 
 .topline{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
   align-items:center;
   gap:5px;
   margin-bottom:12px;
@@ -143,14 +143,19 @@ button{
   box-shadow:0 3px 8px rgba(9,9,11,0.1);
   transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease,filter .15s ease;
 }
-button:hover{
+button:hover:not(:disabled){
   filter:brightness(0.97);
   box-shadow:0 5px 12px rgba(9,9,11,0.15);
 }
-button:active{transform:translateY(1px)}
+button:active:not(:disabled){transform:translateY(1px)}
 button:focus-visible{
   outline:none;
   box-shadow:0 0 0 3px rgba(37,99,235,0.28);
+}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+  box-shadow:none;
 }
 
 .primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:#1e40af}
@@ -167,11 +172,11 @@ button:focus-visible{
 .gold{background:linear-gradient(135deg,#fde047,#eab308);color:#713f12;border-color:#ca8a04}
 .small{height:35px;padding:0 12px;font-size:13px}
 #saveBtn,#updateBtn,#cancelBtn{height:44px;padding:0 17px;font-size:14px}
-#clearSearch{height:50px;padding:0 18px;font-size:14.5px}
+#clearSearch{height:56px;padding:0 18px;font-size:15px}
 
 #micBtn{
-  width:50px;
-  height:50px;
+  width:56px;
+  height:56px;
   padding:0;
   border-radius:50%;
   flex-shrink:0;
@@ -243,24 +248,24 @@ button:focus-visible{
 }
 .searchbox{position:relative}
 .searchbox input{
-  padding-left:44px;
-  padding-right:14px;
+  padding-left:48px;
+  padding-right:16px;
   padding-top:12px;
   padding-bottom:12px;
-  height:50px;
-  font-size:17px;
-  font-weight:600;
+  height:56px;
+  font-size:20px;
+  font-weight:700;
   background:#fff;
   border-color:#a1a1aa;
 }
-.searchbox input::placeholder{font-size:15px;font-weight:400}
+.searchbox input::placeholder{font-size:17px;font-weight:500}
 .searchbox input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
 .searchbox:before{
   content:"⌕";
   position:absolute;
-  left:13px;
-  top:7px;
-  font-size:26px;
+  left:14px;
+  top:8px;
+  font-size:28px;
   color:#27272a;
   pointer-events:none;
 }
@@ -391,6 +396,8 @@ td:nth-child(7){color:#09090b;font-weight:700}
 .is-admin td.admin-only,.is-admin th.admin-only{display:table-cell!important}
 
 .is-admin.all-tab #deleteAllBtn,
+.is-admin.all-tab #undoBtn,
+.is-admin.all-tab #redoBtn,
 .is-admin.all-tab .row-actions,
 .is-admin.all-tab th.row-actions{display:none!important}
 
@@ -449,9 +456,10 @@ td:nth-child(7){color:#09090b;font-weight:700}
   .topline > button,
   .topline > span{height:40px;padding:0 8px;font-size:13.5px}
   #saveBtn,#updateBtn,#cancelBtn{height:44px;padding:0 14px;font-size:14.5px}
-  #clearSearch{height:50px;padding:0 15px;font-size:15px}
-  #micBtn{width:50px;height:50px}
-  .searchbox input{height:50px;font-size:17px}
+  #clearSearch{height:56px;padding:0 15px;font-size:15.5px}
+  #micBtn{width:56px;height:56px}
+  .searchbox input{height:56px;font-size:20px}
+  .searchbox input::placeholder{font-size:17px}
   .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
   .tab{height:42px;padding:0 10px;font-size:14px}
   .tab strong{font-size:13.5px}
@@ -510,7 +518,10 @@ td:nth-child(7){color:#09090b;font-weight:700}
   <div class="topline">
     <button type="button" id="loginBtn" class="indigo">Admin Login</button>
     <span id="roleBadge" class="role admin-only">ADMIN MODE</span>
-    <button type="button" class="cyan admin-only" id="syncNowBtn">Refresh &amp; Save Sheet</button>
+    <button type="button" class="cyan admin-only" id="refreshDataBtn">Refresh Data</button>
+    <button type="button" class="green admin-only" id="saveDataBtn">Save Data</button>
+    <button type="button" class="teal admin-only" id="undoBtn" disabled>Undo</button>
+    <button type="button" class="violet admin-only" id="redoBtn" disabled>Redo</button>
     <button type="button" class="green admin-only" id="sheetSetupBtn">Sheet URL</button>
     <button type="button" class="teal admin-only" id="changePinBtn">Change PIN</button>
     <button type="button" class="primary admin-only" id="backupBtn">Export Backup</button>
@@ -688,8 +699,10 @@ const esc=s=>clean(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const catOf=v=>{const u=clean(v).toUpperCase();return u==="GA"?"GA":(u==="OTHERS"||u==="OTHER")?"Others":"Tech"};
 const norm=r=>({category:catOf(r.category),id:clean(r.id),name:clean(r.name),designation:clean(r.designation),dutyPlace:clean(r.dutyPlace),phone:clean(r.phone),shift:clean(r.shift)});
 const keyOf=r=>catOf(r.category)+"::"+clean(r.id).toLowerCase();
+const cloneRecs=arr=>arr.map(norm);
 
 let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null, syncing=false, typingSearch=true;
+let undoStack=[], redoStack=[];
 
 function loadPin(){try{return clean(localStorage.getItem(PIN_KEY))||DEFAULT_PIN}catch{return DEFAULT_PIN}}
 function savePin(p){adminPin=clean(p)||DEFAULT_PIN;try{localStorage.setItem(PIN_KEY,adminPin)}catch{}}
@@ -698,6 +711,32 @@ function loadPending(){try{return localStorage.getItem(PENDING_KEY)==="1"}catch{
 function setPending(f){pending=!!f;try{localStorage.setItem(PENDING_KEY,pending?"1":"0")}catch{}}
 function loadData(){try{const x=JSON.parse(localStorage.getItem(DATA_KEY)||"[]");return Array.isArray(x)?x.map(norm):[]}catch{return []}}
 function saveLocal(){try{localStorage.setItem(DATA_KEY,JSON.stringify(records))}catch{}}
+
+function updateHistoryButtons(){
+  $("undoBtn").disabled=!undoStack.length;
+  $("redoBtn").disabled=!redoStack.length;
+}
+function pushHistory(){
+  undoStack.push(cloneRecs(records));
+  if(undoStack.length>40)undoStack.shift();
+  redoStack=[];
+  updateHistoryButtons();
+}
+function undoAction(){
+  if(!isAdmin||!undoStack.length)return;
+  redoStack.push(cloneRecs(records));
+  records=undoStack.pop();
+  clearForm();saveLocal();setPending(true);updateHistoryButtons();render();
+  toast("formToast","Undone ✓",false,1800,"t2");
+}
+function redoAction(){
+  if(!isAdmin||!redoStack.length)return;
+  undoStack.push(cloneRecs(records));
+  if(undoStack.length>40)undoStack.shift();
+  records=redoStack.pop();
+  clearForm();saveLocal();setPending(true);updateHistoryButtons();render();
+  toast("formToast","Redone ✓",false,1800,"t2");
+}
 
 function toast(elId,msg,done=false,ms=2200,timerRef="t1"){
   const el=$(elId);if(!el)return;
@@ -725,7 +764,7 @@ function netFetch(url,opts={},ms=6000){
   });
 }
 
-async function syncSheet(quiet=false){
+async function refreshDataFromSheet(quiet=false){
   if(syncing)return;
   if(!quiet&&!isAdmin)return;
   const url=sheetUrl();
@@ -734,23 +773,44 @@ async function syncSheet(quiet=false){
     return;
   }
   syncing=true;
-  if(!quiet)toast("syncToast","Syncing...",false,0,"t1");
+  if(!quiet)toast("syncToast","Refreshing...",false,0,"t1");
   try{
-    if(pending){
-      const r=await netFetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({records})},7000);
-      const d=await r.json();if(!d||!d.ok)throw 0;
-      setPending(false);
-    }
     const sep=url.includes("?")?"&":"?";
     const r=await netFetch(url+sep+"t="+Date.now(),{cache:"no-store"},7000);
     const d=await r.json();if(!d||!d.ok||!Array.isArray(d.records))throw 0;
-    records=d.records.map(norm);saveLocal();render();
-    if(!quiet)toast("syncToast","Loaded ✓",true,2000,"t1");
+    records=d.records.map(norm);
+    undoStack=[];redoStack=[];updateHistoryButtons();
+    setPending(false);saveLocal();render();
+    if(!quiet)toast("syncToast","Refreshed ✓",true,2000,"t1");
   }catch{
     if(!quiet){
       if(records.length)toast("syncToast","Offline Data ✓",true,2000,"t1");
       else hideToasts();
     }
+  }finally{
+    syncing=false;
+  }
+}
+
+async function saveDataToSheet(){
+  if(syncing||!isAdmin)return;
+  saveLocal();
+  const url=sheetUrl();
+  if(!url||(typeof navigator!=="undefined"&&navigator.onLine===false)){
+    setPending(true);
+    toast("syncToast","Saved Offline ✓",true,2000,"t1");
+    return;
+  }
+  syncing=true;
+  toast("syncToast","Saving...",false,0,"t1");
+  try{
+    const r=await netFetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({records})},7000);
+    const d=await r.json();if(!d||!d.ok)throw 0;
+    setPending(false);
+    toast("syncToast","Saved to Sheet ✓",true,2000,"t1");
+  }catch{
+    setPending(true);
+    toast("syncToast","Saved Locally ✓",true,2200,"t1");
   }finally{
     syncing=false;
   }
@@ -768,6 +828,7 @@ function setAdmin(v){
   $("app").classList.toggle("is-admin",v);
   $("loginBtn").classList.toggle("hidden",v);
   $("logoutBtn").classList.toggle("hidden",!v);
+  updateHistoryButtons();
   syncUi();render();
 }
 
@@ -956,6 +1017,7 @@ function addRec(){
   const r=formVal();
   if(!r.id||!r.name)return alert("Please enter both P.No. and Name.");
   if(hasDup(r,-1))return alert("This P.No. already exists.");
+  pushHistory();
   records.push(r);clearForm();filter=r.category;setTabs();syncUi();render();markSaved("Added ✓");
 }
 function startEdit(i){
@@ -971,6 +1033,7 @@ function saveEdit(){
   const r=formVal();
   if(!r.id||!r.name)return alert("Please enter both P.No. and Name.");
   if(hasDup(r,editIdx))return alert("This P.No. already exists.");
+  pushHistory();
   records[editIdx]=r;clearForm();filter=r.category;setTabs();syncUi();render();markSaved("Updated ✓");
 }
 function setTabs(){
@@ -1135,15 +1198,19 @@ $("saveSheetUrl").onclick=async()=>{
   if(!isAdmin)return;
   const u=clean($("sheetUrlInput").value);
   if(!u||!u.startsWith("https://"))return $("sheetError").textContent="Enter a valid https:// Web App URL.";
-  localStorage.setItem(SHEET_KEY,u);$("sheetModal").classList.remove("open");await syncSheet(false);
+  localStorage.setItem(SHEET_KEY,u);$("sheetModal").classList.remove("open");await refreshDataFromSheet(false);
 };
-$("syncNowBtn").onclick=()=>syncSheet(false);
+$("refreshDataBtn").onclick=()=>refreshDataFromSheet(false);
+$("saveDataBtn").onclick=saveDataToSheet;
+$("undoBtn").onclick=undoAction;
+$("redoBtn").onclick=redoAction;
 
 $("saveBtn").onclick=addRec;$("updateBtn").onclick=saveEdit;$("cancelBtn").onclick=clearForm;
 $("deleteAllBtn").onclick=()=>{
   if(!isAdmin||!isCatTab())return;
   const n=records.filter(r=>r.category===filter).length;
   if(!n||!confirm(`Delete ${n} ${filter} record(s)?`)||!confirm(`Confirm permanent delete of ${n} ${filter} record(s)?`))return;
+  pushHistory();
   records=records.filter(r=>r.category!==filter);clearForm();syncUi();render();markSaved("Deleted ✓");
 };
 
@@ -1154,6 +1221,7 @@ $("staffRows").addEventListener("click",e=>{
   if(del){
     const i=+del.dataset.del;
     if(isAdmin&&records[i]&&confirm(`Delete ${records[i].name} (${records[i].id})?`)){
+      pushHistory();
       records.splice(i,1);render();markSaved("Deleted ✓");
     }
   }
@@ -1186,6 +1254,7 @@ $("jsonFile").addEventListener("change",e=>{
         const p=JSON.parse(String(fr.result||""));
         const arr=Array.isArray(p)?p:p&&p.records;
         if(!Array.isArray(arr))throw 0;
+        pushHistory();
         records=arr.map(norm).filter(r=>r.id||r.name);
         syncUi();render();markSaved("Imported ✓");
       }catch{}
@@ -1195,13 +1264,13 @@ $("jsonFile").addEventListener("change",e=>{
   e.target.value="";
 });
 
-window.addEventListener("online",()=>{if(pending)syncSheet(true)});
+window.addEventListener("online",()=>{if(pending)saveDataToSheet()});
 
 setAdmin(false);
 syncUi();
 render();
-if(!records.length&&navigator.onLine)syncSheet(true);
-else if(navigator.onLine&&pending)syncSheet(true);
+if(!records.length&&navigator.onLine)refreshDataFromSheet(true);
+else if(navigator.onLine&&pending)saveDataToSheet();
 })();
 </script>
 </body>
