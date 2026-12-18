@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#18181b">
-<link rel="icon" type="image/webp" href="./caduceus.webp">
-<link rel="apple-touch-icon" href="./caduceus.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%2322d3ee'/%3E%3Crect x='12' y='27' width='40' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318181b'/%3E%3Crect x='27' y='12' width='10' height='40' rx='3' fill='%2322d3ee'/%3E%3Crect x='12' y='27' width='40' height='10' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
 <title>Staff Directory</title>
 <style>
 :root{
@@ -42,20 +42,13 @@ header{
 }
 .brand{display:flex;align-items:center;gap:14px}
 .logo{
-  width:56px;
-  height:56px;
-  overflow:hidden;
-  background:#09090b;
-  border:2px solid rgba(250,204,21,0.55);
+  width:52px;height:52px;
+  border:2px solid rgba(255,255,255,0.25);
   border-radius:14px;
-  display:grid;
-  place-items:center;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#22d3ee,#34d399);
+  color:#09090b;
   box-shadow:0 4px 12px rgba(0,0,0,0.25);
-}
-.logo img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
 }
 .brand h1{font-size:27px;margin:0;font-weight:800;letter-spacing:-0.2px}
 
@@ -494,7 +487,6 @@ td:nth-child(7){color:#09090b;font-weight:700}
   header{padding:12px 12px;gap:10px;border-radius:0}
   main{padding:8px 0 24px}
   .brand h1{font-size:24px}
-  .logo{width:52px;height:52px}
   .net-signal{width:34px;height:34px}
   .topline{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0 8px}
   .topline > button,
@@ -548,8 +540,11 @@ td:nth-child(7){color:#09090b;font-weight:700}
 <body id="app">
 <header>
   <div class="brand">
-    <div class="logo" aria-label="Caduceus Monogram">
-      <img src="./caduceus.webp" alt="Staff Directory Monogram">
+    <div class="logo" aria-label="Plus Monogram">
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#09090b"/>
+        <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#09090b"/>
+      </svg>
     </div>
     <div><h1>Staff Directory</h1></div>
   </div>
