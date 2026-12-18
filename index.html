@@ -18,10 +18,12 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:linear-gradient(180deg,#e4e4e7 0%,#f4f4f5 52%,#ededf0 100%);
+  background:#f4f4f5;
   color:var(--ink);
   font:15px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;
   min-height:100vh;
+  opacity:1;
+  filter:none;
 }
 
 header{
@@ -35,6 +37,8 @@ header{
   flex-wrap:wrap;
   border-bottom:1px solid #3f3f46;
   box-shadow:0 8px 24px rgba(9,9,11,0.16);
+  opacity:1;
+  filter:none;
 }
 .brand{display:flex;align-items:center;gap:14px}
 .logo{
@@ -47,6 +51,36 @@ header{
   box-shadow:0 4px 12px rgba(0,0,0,0.25);
 }
 .brand h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-0.2px}
+
+.net-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.02em;
+  background:#dcfce7;
+  color:#166534;
+  border:1px solid #86efac;
+  white-space:nowrap;
+}
+.net-badge::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#16a34a;
+}
+.net-badge.offline{
+  background:#fef3c7;
+  color:#78350f;
+  border:1px solid #f59e0b;
+}
+.net-badge.offline::before{
+  background:#d97706;
+}
 
 main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 
@@ -104,7 +138,7 @@ main{width:100%;max-width:none;margin:0;padding:16px 28px 34px}
 }
 
 .card{
-  background:rgba(255,255,255,0.94);
+  background:#ffffff;
   border:1px solid #d4d4d8;
   border-radius:16px;
   margin-bottom:20px;
@@ -141,6 +175,8 @@ button{
   font-family:inherit;
   white-space:nowrap;
   box-shadow:0 3px 8px rgba(9,9,11,0.1);
+  opacity:1;
+  filter:none;
   transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease,filter .15s ease;
 }
 button:hover:not(:disabled){
@@ -158,18 +194,18 @@ button:disabled{
   box-shadow:none;
 }
 
-.primary{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:#1e40af}
-.indigo{background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;border-color:#3730a3}
-.cyan{background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;border-color:#0e7490}
-.teal{background:linear-gradient(135deg,#14b8a6,#0f766e);color:#fff;border-color:#115e59}
-.green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:#047857}
-.violet{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:#5b21b6}
-.amber{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:#b45309}
-.slate{background:linear-gradient(135deg,#3f3f46,#18181b);color:#fff;border-color:#09090b}
-.gray{background:linear-gradient(135deg,#e4e4e7,#d4d4d8);color:#18181b;border-color:#a1a1aa}
-.red{background:linear-gradient(135deg,#ffe4e6,#fecdd3);color:#be123c;border-color:#fda4af}
-.danger{background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;border-color:#9f1239}
-.gold{background:linear-gradient(135deg,#fde047,#eab308);color:#713f12;border-color:#ca8a04}
+.primary{background:#1d4ed8;color:#fff;border-color:#1e40af}
+.indigo{background:#4338ca;color:#fff;border-color:#3730a3}
+.cyan{background:#0891b2;color:#fff;border-color:#0e7490}
+.teal{background:#0f766e;color:#fff;border-color:#115e59}
+.green{background:#059669;color:#fff;border-color:#047857}
+.violet{background:#6d28d9;color:#fff;border-color:#5b21b6}
+.amber{background:#d97706;color:#fff;border-color:#b45309}
+.slate{background:#18181b;color:#fff;border-color:#09090b}
+.gray{background:#d4d4d8;color:#18181b;border-color:#a1a1aa}
+.red{background:#ffe4e6;color:#be123c;border-color:#fda4af}
+.danger{background:#be123c;color:#fff;border-color:#9f1239}
+.gold{background:#eab308;color:#713f12;border-color:#ca8a04}
 .small{height:35px;padding:0 12px;font-size:13px}
 #saveBtn,#updateBtn,#cancelBtn{height:44px;padding:0 17px;font-size:14px}
 #clearSearch{height:56px;padding:0 18px;font-size:15px}
@@ -182,7 +218,7 @@ button:disabled{
   flex-shrink:0;
 }
 #micBtn.listening{
-  background:linear-gradient(135deg,#e11d48,#be123c);
+  background:#be123c;
   color:#fff;
   border-color:#be123c;
   animation:pulseMic 1.1s infinite;
@@ -206,6 +242,8 @@ button:disabled{
   border-radius:12px;
   font-size:14px;
   font-weight:800;
+  opacity:1;
+  filter:none;
 }
 .tab strong{
   font-weight:900;
@@ -217,22 +255,22 @@ button:disabled{
 
 .tab[data-list="ALL"]{background:#eef2ff;color:#1e1b4b;border-color:#c7d2fe}
 .tab[data-list="ALL"] strong{background:#1e3a8a;color:#ffffff}
-.tab[data-list="ALL"].active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-color:#1e40af;box-shadow:0 4px 12px rgba(37,99,235,0.28)}
+.tab[data-list="ALL"].active{background:#1d4ed8;color:#fff;border-color:#1e40af;box-shadow:0 4px 12px rgba(37,99,235,0.28)}
 .tab[data-list="ALL"].active strong{background:#ffffff;color:#1e3a8a}
 
 .tab[data-list="Tech"]{background:#ecfdf5;color:#064e3b;border-color:#6ee7b7}
 .tab[data-list="Tech"] strong{background:#065f46;color:#ffffff}
-.tab[data-list="Tech"].active{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:#047857;box-shadow:0 4px 12px rgba(16,185,129,0.28)}
+.tab[data-list="Tech"].active{background:#059669;color:#fff;border-color:#047857;box-shadow:0 4px 12px rgba(16,185,129,0.28)}
 .tab[data-list="Tech"].active strong{background:#ffffff;color:#065f46}
 
 .tab[data-list="GA"]{background:#fffbeb;color:#78350f;border-color:#fcd34d}
 .tab[data-list="GA"] strong{background:#92400e;color:#ffffff}
-.tab[data-list="GA"].active{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-color:#b45309;box-shadow:0 4px 12px rgba(245,158,11,0.28)}
+.tab[data-list="GA"].active{background:#d97706;color:#fff;border-color:#b45309;box-shadow:0 4px 12px rgba(245,158,11,0.28)}
 .tab[data-list="GA"].active strong{background:#ffffff;color:#92400e}
 
 .tab[data-list="Others"]{background:#f5f3ff;color:#4c1d95;border-color:#c4b5fd}
 .tab[data-list="Others"] strong{background:#5b21b6;color:#ffffff}
-.tab[data-list="Others"].active{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border-color:#5b21b6;box-shadow:0 4px 12px rgba(139,92,246,0.28)}
+.tab[data-list="Others"].active{background:#6d28d9;color:#fff;border-color:#5b21b6;box-shadow:0 4px 12px rgba(139,92,246,0.28)}
 .tab[data-list="Others"].active strong{background:#ffffff;color:#5b21b6}
 
 .searchrow{
@@ -241,7 +279,7 @@ button:disabled{
   gap:6px;
   margin-bottom:12px;
   padding:12px;
-  background:linear-gradient(90deg,#f4f4f5 0%,#e4e4e7 100%);
+  background:#f4f4f5;
   border:1px solid #d4d4d8;
   border-radius:14px;
   align-items:center;
@@ -486,7 +524,7 @@ td:nth-child(7){color:#09090b;font-weight:700}
   @page{margin:10mm}
   html,body{background:#fff!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important}
   header{background:#fff!important;color:#000!important;padding:0 0 8px 0!important;margin:0!important;box-shadow:none!important;border-bottom:2px solid #222;break-after:avoid}
-  .topline,.sync-toast,.form-toast,.admin-panel,.tabs,.searchrow,.sort-inline,.admin-only,.file-hidden,.modal{display:none!important}
+  .net-badge,.topline,.sync-toast,.form-toast,.admin-panel,.tabs,.searchrow,.sort-inline,.admin-only,.file-hidden,.modal{display:none!important}
   main{padding:8px 0 0 0!important;margin:0!important;height:auto!important}
   .card{border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;overflow:visible!important;height:auto!important}
   .card-head{background:#fff!important;padding:4px 0!important;border:0!important}
@@ -512,6 +550,7 @@ td:nth-child(7){color:#09090b;font-weight:700}
     </div>
     <div><h1>Staff Directory</h1></div>
   </div>
+  <span id="netBadge" class="net-badge" aria-live="polite">Online</span>
 </header>
 
 <main>
@@ -704,6 +743,14 @@ const cloneRecs=arr=>arr.map(norm);
 let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null, syncing=false, typingSearch=true;
 let undoStack=[], redoStack=[];
 
+function updateNetBadge(){
+  const el=$("netBadge");
+  if(!el)return;
+  const online=typeof navigator==="undefined"||navigator.onLine!==false;
+  el.classList.toggle("offline",!online);
+  el.textContent=online?"Online":`Offline • ${records.length} records`;
+}
+
 function loadPin(){try{return clean(localStorage.getItem(PIN_KEY))||DEFAULT_PIN}catch{return DEFAULT_PIN}}
 function savePin(p){adminPin=clean(p)||DEFAULT_PIN;try{localStorage.setItem(PIN_KEY,adminPin)}catch{}}
 function sheetUrl(){return clean(localStorage.getItem(SHEET_KEY))||DEFAULT_SHEET}
@@ -769,6 +816,7 @@ async function refreshDataFromSheet(quiet=false){
   if(!quiet&&!isAdmin)return;
   const url=sheetUrl();
   if(!url||(typeof navigator!=="undefined"&&navigator.onLine===false)){
+    updateNetBadge();
     if(!quiet&&records.length)toast("syncToast","Offline ✓",true,1800,"t1");
     return;
   }
@@ -789,6 +837,7 @@ async function refreshDataFromSheet(quiet=false){
     }
   }finally{
     syncing=false;
+    updateNetBadge();
   }
 }
 
@@ -798,6 +847,7 @@ async function saveDataToSheet(){
   const url=sheetUrl();
   if(!url||(typeof navigator!=="undefined"&&navigator.onLine===false)){
     setPending(true);
+    updateNetBadge();
     toast("syncToast","Saved Offline ✓",true,2000,"t1");
     return;
   }
@@ -813,6 +863,7 @@ async function saveDataToSheet(){
     toast("syncToast","Saved Locally ✓",true,2200,"t1");
   }finally{
     syncing=false;
+    updateNetBadge();
   }
 }
 
@@ -973,6 +1024,7 @@ function render(){
   $("techCount").textContent=records.filter(r=>r.category==="Tech").length;
   $("gaCount").textContent=records.filter(r=>r.category==="GA").length;
   $("othersCount").textContent=records.filter(r=>r.category==="Others").length;
+  updateNetBadge();
 
   const q=clean($("search").value).toLowerCase();
   const sort=$("sort").value;
@@ -1264,7 +1316,8 @@ $("jsonFile").addEventListener("change",e=>{
   e.target.value="";
 });
 
-window.addEventListener("online",()=>{if(pending)saveDataToSheet()});
+window.addEventListener("online",()=>{updateNetBadge();if(pending)saveDataToSheet()});
+window.addEventListener("offline",updateNetBadge);
 
 setAdmin(false);
 syncUi();
