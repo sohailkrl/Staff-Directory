@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#18181b">
 <title>Staff Directory</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2309090b'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='%23facc15' stroke-width='6'/%3E%3Cpath d='M64 30v68M30 64h68' stroke='%23facc15' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2309090b'/%3E%3Crect x='6' y='6' width='116' height='116' rx='24' fill='none' stroke='%23facc15' stroke-width='6'/%3E%3Cpath d='M64 30v68M30 64h68' stroke='%23facc15' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root {
   --zinc-950: #09090b;
@@ -25,20 +27,20 @@ html, body {
   overflow-x: hidden;
   background: #e4e4e7;
   color: var(--ink);
-  font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   min-height: 100vh;
 }
 
 header {
   background: linear-gradient(120deg, #09090b 0%, #18181b 55%, #27272a 100%);
   color: #fff;
-  padding: 16px 22px;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   border-bottom: 2px solid #3f3f46;
-  box-shadow: 0 8px 24px rgba(9, 9, 11, 0.24);
+  box-shadow: 0 8px 22px rgba(9, 9, 11, 0.22);
 }
 
 .brand {
@@ -49,22 +51,22 @@ header {
 }
 
 .logo {
-  width: 50px;
-  height: 50px;
+  width: 48px;
+  height: 48px;
   border-radius: 14px;
   background: #09090b;
   border: 2px solid rgba(250, 204, 21, 0.8);
   display: grid;
   place-items: center;
   color: #facc15;
-  font-size: 33px;
+  font-size: 32px;
   font-weight: 900;
   line-height: 1;
   flex-shrink: 0;
 }
 
 .brand h1 {
-  font-size: 24px;
+  font-size: 23px;
   margin: 0;
   font-weight: 800;
   letter-spacing: -0.2px;
@@ -104,15 +106,15 @@ main {
   width: 100%;
   max-width: 1380px;
   margin: 0 auto;
-  padding: 14px 16px 38px;
+  padding: 10px 12px 34px;
 }
 
 .topline {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 @media (min-width: 760px) {
@@ -125,8 +127,8 @@ main {
 .topline > span {
   width: 100%;
   min-width: 0;
-  height: 52px;
-  padding: 0 12px;
+  height: 50px;
+  padding: 0 10px;
   font-size: 16px;
   border-radius: 12px;
   overflow: hidden;
@@ -166,15 +168,15 @@ main {
 .card {
   background: #f4f4f5;
   border: 1.5px solid #cbd5e1;
-  border-radius: 18px;
-  margin-bottom: 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba(9, 9, 11, 0.09);
+  box-shadow: 0 8px 22px rgba(9, 9, 11, 0.08);
 }
 
 .card-head {
   background: linear-gradient(90deg, #e4e4e7 0%, #d4d4d8 100%);
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-bottom: 1px solid #cbd5e1;
   display: flex;
   justify-content: space-between;
@@ -191,7 +193,7 @@ main {
 }
 
 .card-body {
-  padding: 16px;
+  padding: 12px;
 }
 
 button {
@@ -202,7 +204,7 @@ button {
   height: 46px;
   border: 1px solid transparent;
   border-radius: 12px;
-  padding: 0 14px;
+  padding: 0 12px;
   font-weight: 800;
   font-size: 16px;
   cursor: pointer;
@@ -230,8 +232,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 7px;
+  margin-bottom: 10px;
 }
 
 @media (min-width: 760px) {
@@ -241,11 +243,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .tab {
   width: 100%;
   min-width: 0;
-  height: 54px;
-  padding: 0 12px;
+  height: 52px;
+  padding: 0 10px;
   justify-content: space-between;
-  border-radius: 13px;
-  font-size: 17px;
+  border-radius: 12px;
+  font-size: 16.5px;
   font-weight: 800;
   border: 2px solid transparent;
   overflow: hidden;
@@ -260,9 +262,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .tab strong {
   flex-shrink: 0;
   font-weight: 900;
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.2;
 }
 
@@ -288,9 +290,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
 .searchstack {
   display: grid;
-  gap: 8px;
-  margin-bottom: 14px;
-  padding: 12px;
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 9px;
   background: #fff;
   border: 1px solid #cbd5e1;
   border-radius: 14px;
@@ -299,10 +301,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .searchbox { position: relative; width: 100%; }
 .searchbox input {
   width: 100%;
-  padding-left: 46px;
-  padding-right: 14px;
-  height: 58px;
-  font-size: 19px;
+  padding-left: 44px;
+  padding-right: 12px;
+  height: 54px;
+  font-size: 18px;
   font-weight: 700;
   background: #f8fafc;
   border-color: #94a3b8;
@@ -311,10 +313,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .searchbox:before {
   content: "⌕";
   position: absolute;
-  left: 13px;
+  left: 12px;
   top: 50%;
   transform: translateY(-54%);
-  font-size: 28px;
+  font-size: 26px;
   color: #3f3f46;
   pointer-events: none;
 }
@@ -322,10 +324,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 .searchbtns {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 7px;
 }
 
-#micBtn, #clearSearch { height: 48px; width: 100%; font-size: 16px; }
+#micBtn, #clearSearch { height: 46px; width: 100%; font-size: 16px; }
 #micBtn.listening {
   background: #be123c;
   color: #fff;
@@ -338,16 +340,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
   50% { box-shadow: 0 0 0 7px rgba(190, 18, 60, 0); }
 }
 
-.voice-hint {
-  font-size: 13.5px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
 input, select {
   width: 100%;
   min-width: 0;
-  padding: 11px 13px;
+  padding: 10px 12px;
   border: 1px solid #a1a1aa;
   border-radius: 12px;
   background: #fff;
@@ -357,21 +353,20 @@ input, select {
 
 .pin-mask { -webkit-text-security: disc; text-security: disc; }
 
-/* Khula table border & frame */
 .tablewrap {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  border: 2px solid #64748b;
-  border-radius: 16px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 14px;
   background: #e2e8f0;
-  padding: 10px;
+  padding: 8px;
 }
 
 table {
   width: max-content;
   min-width: 100%;
   border-collapse: separate;
-  border-spacing: 0 4px;
+  border-spacing: 0 3px;
 }
 
 th {
@@ -385,7 +380,7 @@ th {
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 14px 16px;
+  padding: 13px 15px;
   white-space: nowrap;
 }
 
@@ -393,10 +388,10 @@ th:first-child { border-top-left-radius: 9px; border-bottom-left-radius: 9px; te
 th:last-child { border-top-right-radius: 9px; border-bottom-right-radius: 9px; }
 
 td {
-  padding: 13px 16px;
+  padding: 12px 15px;
   border-top: 1px solid #cbd5e1;
   border-bottom: 1px solid #cbd5e1;
-  font-size: 18px;
+  font-size: 17.5px;
   color: #09090b;
   white-space: nowrap;
 }
@@ -431,17 +426,23 @@ tbody tr:hover td { background: #dbeafe; }
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   color: #18181b;
   font-size: 15.5px;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-weight: 800;
 }
 
-#countText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sort-inline { width: 132px; flex: 0 0 132px; height: 38px; padding: 0 8px; font-size: 14.5px; font-weight: 700; }
+.sort-inline {
+  width: 118px;
+  flex: 0 0 118px;
+  height: 36px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
 
-.empty { text-align: center; padding: 34px; color: var(--muted); font-size: 18px; background: #fff !important; border-radius: 9px; }
+.empty { text-align: center; padding: 30px; color: var(--muted); font-size: 17.5px; background: #fff !important; border-radius: 9px; }
 
 .admin-panel, .admin-only { display: none !important; }
 .is-admin:not(.all-tab) .admin-panel { display: block !important; }
@@ -466,7 +467,6 @@ tbody tr:hover td { background: #dbeafe; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .error { color: #e11d48; min-height: 20px; font-size: 15px; margin-top: 6px; font-weight: 700; }
 
-/* Row click detail modal (#detailModal): ONLY Name in header, no category badge, no Copy button */
 #detailModal .modalbox { padding: 0; overflow: hidden; width: min(520px, 100%); border: 2px solid #27272a; border-radius: 20px; box-shadow: 0 26px 65px rgba(9, 9, 11, 0.48); }
 .detail-head { background: linear-gradient(135deg, #09090b, #18181b 55%, #1e3a5f); color: #fff; padding: 18px 20px; border-bottom: 3px solid #facc15; }
 .detail-head h3 { margin: 0; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.2; }
@@ -565,7 +565,6 @@ tbody tr:hover td { background: #dbeafe; }
           </button>
           <button type="button" class="slate" id="clearSearch">Clear</button>
         </div>
-        <div class="voice-hint">Voice commands: "clear", "all staff", "tech", "ga", "others", "refresh", "print", "admin", "logout", or say any name/P.No.</div>
       </form>
 
       <div class="countline">
@@ -882,7 +881,7 @@ tbody tr:hover td { background: #dbeafe; }
     if (sort !== "default") list.sort((a, b) => clean(a[sort]).localeCompare(clean(b[sort]), undefined, { numeric: true, sensitivity: "base" }));
 
     const base = records.filter((r) => filter === "ALL" || r.category === filter).length;
-    $("countText").textContent = `Showing ${list.length} of ${base} records`;
+    $("countText").textContent = `Showing ${list.length} of ${base}`;
 
     const tb = $("staffRows");
     if (!list.length) { tb.innerHTML = `<tr><td colspan="${isAdmin && filter !== "ALL" ? 8 : 7}" class="empty">No staff records found.</td></tr>`; return; }
@@ -940,7 +939,6 @@ tbody tr:hover td { background: #dbeafe; }
   $("restoreBtn").onclick = () => $("jsonFile").click();
   $("jsonFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { try { const p = JSON.parse(fr.result), arr = Array.isArray(p) ? p : p.records; if (!Array.isArray(arr)) return; pushHistory(); records = arr.map(norm).filter((r) => r.id || r.name); syncUi(); render(); markSaved("Imported ✓"); } catch {} }; fr.readAsText(f); e.target.value = ""; });
 
-  /* Voice Commands + Search */
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recObj = null;
   let listening = false;
