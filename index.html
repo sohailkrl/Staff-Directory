@@ -14,20 +14,21 @@ button,select,input{font:inherit;border-radius:10px;border:1px solid #a1a1aa}but
 .admin-panel,.admin-only{display:none!important}.is-admin:not(.all-tab) .admin-panel{display:block!important}.is-admin .admin-only{display:inline-flex!important}.is-admin td.admin-only,.is-admin th.admin-only{display:table-cell!important}.is-admin.all-tab #delAll,.is-admin.all-tab #undo,.is-admin.all-tab #redo,.is-admin.all-tab .ra{display:none!important}.hidden,.ch{display:none!important}.fh{position:fixed;left:-9999px;opacity:0}
 .field label{display:block;font-size:14.5px;font-weight:700;margin-bottom:4px}.field input,.field select{width:100%;padding:10px 12px;background:#fff}.fa{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
 
-.modal{display:none;position:fixed;inset:0;background:rgba(9,9,11,.72);backdrop-filter:blur(3px);z-index:20;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}
-.mbox{background:#ffffff;border-radius:18px;width:min(490px,100%);border:2px solid #cbd5e1;box-shadow:0 24px 60px rgba(9,9,11,.4);overflow:hidden}
-.mhead{background:linear-gradient(120deg,#09090b,#1e3a5f 65%,#0f4c5c);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mhead h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.2px}
-.mbadge{background:#facc15;color:#713f12;padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:900;white-space:nowrap}
-.mbody{padding:16px 20px}
-.drow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f172a;border-radius:12px;margin-bottom:9px}
-.drow b{font-size:15px;color:#475569;text-transform:uppercase;letter-spacing:.04em}
-.drow span{font-size:19px;font-weight:800;color:#09090b;text-align:right;word-break:break-word}
-.mact{display:flex;justify-content:flex-end;gap:8px;padding:0 20px 18px;flex-wrap:wrap}
-.mact button,.mact a{height:48px;padding:0 18px;font-size:16.5px;border-radius:12px}
-.mbox input{height:52px;font-size:19px;font-weight:700;padding:0 14px;background:#f8fafc}
-.err{color:#be123c;font-weight:700;min-height:20px;font-size:15px;margin-top:6px}.mask{-webkit-text-security:disc}
-@media(max-width:760px){main{padding:8px 6px 24px}.formgrid{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}.drow span{font-size:18px}}@media print{.net,.topline,.admin-panel,.tabs,.searchrow,.admin-only,.modal,.toast{display:none!important}table{width:100%;min-width:0}td,th{font-size:10px;padding:4px;white-space:normal}}
+.modal{display:none;position:fixed;inset:0;background:rgba(9,9,11,.65);z-index:20;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.mbox{background:#fff;border-radius:14px;padding:20px;width:min(440px,100%);border:1px solid #d4d4d8}.mact{display:flex;justify-content:flex-end;gap:6px;margin-top:12px;flex-wrap:wrap}.err{color:#be123c;font-weight:700;min-height:18px;font-size:14px}.mask{-webkit-text-security:disc}
+
+/* Sirf Row Detail Window (#dMod) ka bara font aur behtar color combination */
+#dMod .mbox{padding:0;overflow:hidden;width:min(500px,100%);border:2px solid #94a3b8;box-shadow:0 24px 60px rgba(9,9,11,.38)}
+.dhead{background:linear-gradient(120deg,#09090b,#1e3a5f 65%,#0f4c5c);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dhead h3{margin:0;font-size:23px;font-weight:900;letter-spacing:-.2px}
+.dbadge{background:#facc15;color:#713f12;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:900;white-space:nowrap}
+.dbody{padding:16px 20px 6px}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 15px;background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0f172a;border-radius:12px;margin-bottom:9px}
+.drow b{font-size:15.5px;color:#475569;text-transform:uppercase;letter-spacing:.04em}
+.drow span{font-size:20px;font-weight:800;color:#09090b;text-align:right;word-break:break-word}
+#dMod .mact{padding:0 20px 18px;gap:8px}
+#dMod .mact button,#dMod .mact a{height:48px;padding:0 18px;font-size:17px;border-radius:12px}
+
+@media(max-width:760px){main{padding:8px 6px 24px}.formgrid{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}.drow span{font-size:18.5px}}@media print{.net,.topline,.admin-panel,.tabs,.searchrow,.admin-only,.modal,.toast{display:none!important}table{width:100%;min-width:0}td,th{font-size:10px;padding:4px;white-space:normal}}
 </style></head><body id="app">
 <header><div class="brand"><div class="logo" aria-label="Plus Monogram">+</div><h1>Staff Directory</h1></div><span id="net" class="net" title="Status"></span></header>
 <main>
@@ -63,9 +64,9 @@ button,select,input{font:inherit;border-radius:10px;border:1px solid #a1a1aa}but
   <div class="twrap"><table><thead><tr><th>#</th><th>P.No.</th><th>Name</th><th>Designation</th><th>Duty Place</th><th>Cell No.</th><th>Shift</th><th class="admin-only ra">Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></section>
 </main>
-<div class="modal" id="dMod"><div class="mbox"><div class="mhead"><h3 id="dName"></h3><span id="dCat" class="mbadge"></span></div><div id="dBody" class="mbody"></div><div class="mact"><a id="dCall" class="g" style="color:#fff;text-decoration:none;display:none;align-items:center;font-weight:800">Call Now</a><button type="button" id="dClose" class="s">Close</button></div></div></div>
-<div class="modal" id="lMod"><div class="mbox"><div class="mhead"><h3>Admin PIN</h3><span class="mbadge">LOCKED</span></div><div class="mbody"><input id="pin" class="mask" inputmode="numeric" placeholder="Enter PIN"><div id="pErr" class="err"></div></div><div class="mact"><button type="button" id="lCan" class="s">Cancel</button><button type="button" id="lOk" class="p">Unlock</button></div></div></div>
-<div class="modal" id="sMod"><div class="mbox"><div class="mhead"><h3>Google Sheet URL</h3><span class="mbadge">SYNC</span></div><div class="mbody"><input id="sUrl" type="url" placeholder="https://script.google.com/..."><div id="sErr" class="err"></div></div><div class="mact"><button type="button" id="sCan" class="s">Cancel</button><button type="button" id="sOk" class="g">Save &amp; Sync</button></div></div></div>
+<div class="modal" id="dMod"><div class="mbox"><div class="dhead"><h3 id="dName"></h3><span id="dCat" class="dbadge"></span></div><div id="dBody" class="dbody"></div><div class="mact"><a id="dCall" class="g" style="color:#fff;text-decoration:none;display:none;align-items:center;font-weight:800">Call Now</a><button type="button" id="dClose" class="s">Close</button></div></div></div>
+<div class="modal" id="lMod"><div class="mbox"><h3>Admin PIN</h3><input id="pin" class="mask" inputmode="numeric" placeholder="PIN"><div id="pErr" class="err"></div><div class="mact"><button type="button" id="lCan" class="s">Cancel</button><button type="button" id="lOk" class="p">Unlock</button></div></div></div>
+<div class="modal" id="sMod"><div class="mbox"><h3>Google Sheet URL</h3><input id="sUrl" type="url"><div id="sErr" class="err"></div><div class="mact"><button type="button" id="sCan" class="s">Cancel</button><button type="button" id="sOk" class="g">Save &amp; Sync</button></div></div></div>
 <script>(()=>{
 const PIN="1234",DK="staffDirectoryRecords_v3",PK="staffDirectoryPendingSync_v1",SK="staffDirectorySheetUrl_v1";
 const DEF_URL="https://script.google.com/macros/s/AKfycbwyVOu-aK_EtX18NHDhPSz19j1xyohEL_m6WIkcjL1q9kHc9IQwfs_guhSWA3F57jtoHw/exec";
