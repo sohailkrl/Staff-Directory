@@ -6,81 +6,102 @@
 <meta name="theme-color" content="#18181b">
 <title>Staff Directory</title>
 <style>
-:root{--ink:#18181b;--muted:#52525b}
+:root{--ink:#09090b;--muted:#52525b}
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:#f4f4f5;color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;background:#e4e4e7;color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 
 header{
   background:linear-gradient(120deg,#09090b,#18181b 55%,#27272a);
   color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border-bottom:1px solid #3f3f46;
+  border-bottom:1px solid #3f3f46;box-shadow:0 6px 18px rgba(9,9,11,.2);
 }
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .logo{
   width:48px;height:48px;border-radius:14px;background:#09090b;
-  border:2px solid rgba(250,204,21,.65);display:grid;place-items:center;
+  border:2px solid rgba(250,204,21,.75);display:grid;place-items:center;
   color:#facc15;font-size:32px;font-weight:900;line-height:1;flex-shrink:0;
 }
 .brand h1{margin:0;font-size:23px;font-weight:800;letter-spacing:-.2px}
-.net{width:32px;height:32px;border-radius:50%;background:#14532d;border:2px solid #4ade80;display:grid;place-items:center;flex-shrink:0}
-.net::before{content:"";width:12px;height:12px;border-radius:50%;background:#4ade80}
+.net{width:34px;height:34px;border-radius:50%;background:#14532d;border:2px solid #4ade80;display:grid;place-items:center;flex-shrink:0}
+.net::before{content:"";width:13px;height:13px;border-radius:50%;background:#4ade80}
 .net.off{background:#78350f;border-color:#fbbf24}.net.off::before{background:#fbbf24}
 
-main{width:100%;max-width:1360px;margin:0 auto;padding:12px 14px 32px}
-.topline{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-bottom:10px}
-.topline>button,.topline>span{width:100%;height:46px;padding:0 12px;font-size:15.5px;border-radius:10px}
-.role{display:inline-flex;align-items:center;justify-content:center;background:#facc15;color:#713f12;font-weight:900;border-radius:10px}
-.toast{display:none;align-items:center;justify-content:center;background:#dcfce7;color:#166534;font-weight:800;border-radius:10px}
+main{width:100%;max-width:1360px;margin:0 auto;padding:10px 12px 32px}
+
+/* Single-sequence top action bar */
+.topline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+@media(min-width:760px){.topline{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
+.topline>button,.topline>span{width:100%;height:46px;padding:0 12px;font-size:15.5px;border-radius:11px}
+.role{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fef08a,#facc15);color:#713f12;font-weight:900;border:1px solid #eab308}
+.toast{display:none;align-items:center;justify-content:center;background:#dcfce7;color:#166534;font-weight:800;border:1px solid #86efac}
 .toast.show{display:inline-flex}
 
-button,select,input{font:inherit;border-radius:10px;border:1px solid #a1a1aa;min-width:0}
+button,select,input{font:inherit;border-radius:11px;border:1px solid #a1a1aa;min-width:0}
 button{
   height:44px;padding:0 14px;font-weight:700;cursor:pointer;border-color:transparent;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(9,9,11,.12);
 }
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .p{background:#1d4ed8;color:#fff}.i{background:#4338ca;color:#fff}.c{background:#0891b2;color:#fff}
 .t{background:#0f766e;color:#fff}.g{background:#059669;color:#fff}.v{background:#6d28d9;color:#fff}
 .a{background:#d97706;color:#fff}.s{background:#18181b;color:#fff}.r{background:#ffe4e6;color:#be123c;border-color:#fda4af}
 .d{background:#be123c;color:#fff}.gd{background:#eab308;color:#713f12}.sm{height:38px;font-size:14px}
 
-.card{background:#fff;border:1px solid #d4d4d8;border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 6px 20px rgba(9,9,11,.06)}
-.card-h{background:#e4e4e7;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card-b{padding:14px}
+.card{background:#f4f4f5;border:1px solid #cbd5e1;border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 6px 20px rgba(9,9,11,.08)}
+.card-h{background:#e4e4e7;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #cbd5e1}
+.card-b{padding:12px}
 
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.tab{height:54px;padding:0 14px;justify-content:space-between;border-radius:12px;font-size:18px;font-weight:800}
-.tab strong{padding:3px 11px;border-radius:999px;background:rgba(0,0,0,.18);font-size:16px}
-.tab.active{outline:3px solid #09090b;outline-offset:-1px}
+/* Colorful Tabs */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+@media(min-width:760px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tab{height:52px;padding:0 14px;justify-content:space-between;border-radius:12px;font-size:17.5px;font-weight:800;border:2px solid transparent}
+.tab strong{padding:3px 11px;border-radius:999px;font-size:15.5px;font-weight:900}
+.tab[data-l="ALL"]{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.tab[data-l="ALL"] strong{background:#1d4ed8;color:#fff}
+.tab[data-l="ALL"].active{background:#1d4ed8;color:#fff;border-color:#0f172a}
+.tab[data-l="ALL"].active strong{background:#fff;color:#1d4ed8}
+.tab[data-l="Tech"]{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.tab[data-l="Tech"] strong{background:#059669;color:#fff}
+.tab[data-l="Tech"].active{background:#059669;color:#fff;border-color:#064e3b}
+.tab[data-l="Tech"].active strong{background:#fff;color:#059669}
+.tab[data-l="GA"]{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.tab[data-l="GA"] strong{background:#d97706;color:#fff}
+.tab[data-l="GA"].active{background:#d97706;color:#fff;border-color:#78350f}
+.tab[data-l="GA"].active strong{background:#fff;color:#d97706}
+.tab[data-l="Others"]{background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.tab[data-l="Others"] strong{background:#6d28d9;color:#fff}
+.tab[data-l="Others"].active{background:#6d28d9;color:#fff;border-color:#4c1d95}
+.tab[data-l="Others"].active strong{background:#fff;color:#6d28d9}
 
-/* Search Bar + Voice Mic + Clear (Always inside viewport) */
+/* Full-width Search Bar + Voice + Clear */
 .searchrow{
-  display:flex;align-items:center;gap:8px;margin-bottom:12px;
-  padding:8px;background:#f4f4f5;border:1px solid #d4d4d8;border-radius:14px;width:100%;
+  display:flex;align-items:center;gap:6px;margin-bottom:10px;
+  padding:7px;background:#ffffff;border:1px solid #cbd5e1;border-radius:14px;width:100%;
 }
-.searchwrap{position:relative;flex:1 1 auto;min-width:0}
+.searchwrap{position:relative;flex:1 1 0;min-width:0}
 .searchwrap:before{
-  content:"⌕";position:absolute;left:13px;top:50%;transform:translateY(-54%);
-  font-size:28px;color:#3f3f46;pointer-events:none;
+  content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-54%);
+  font-size:26px;color:#3f3f46;pointer-events:none;
 }
-#q{width:100%;height:56px;padding:0 14px 0 44px;font-size:18px;font-weight:700;background:#fff;border-color:#a1a1aa}
-#mic{width:56px;height:56px;padding:0;border-radius:50%;flex:0 0 56px}
+#q{width:100%;height:54px;padding:0 12px 0 40px;font-size:17.5px;font-weight:700;background:#f8fafc;border-color:#94a3b8;color:#09090b}
+#mic{width:52px;height:52px;padding:0;border-radius:50%;flex:0 0 52px}
 #mic.on{background:#be123c;color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(190,18,60,.45)}50%{box-shadow:0 0 0 7px rgba(190,18,60,0)}}
-#clr{height:56px;padding:0 16px;flex:0 0 auto;font-size:16px}
+#clr{height:52px;padding:0 14px;flex:0 0 auto;font-size:15.5px}
 
-.countline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-weight:700;color:#3f3f46;font-size:16px}
-#sort{height:42px;padding:0 12px;background:#fff;font-weight:700}
+.countline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-weight:800;color:#18181b;font-size:16px}
+#sort{height:42px;padding:0 12px;background:#fff;font-weight:700;color:#09090b}
 
-/* Crisp Scrollable Table with clear column contrast */
+/* Table */
 .twrap{
   width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  border:1px solid #94a3b8;border-radius:14px;background:#e2e8f0;padding:6px;
+  border:1px solid #94a3b8;border-radius:14px;background:#cbd5e1;padding:5px;
 }
 table{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0 3px}
 th{
   position:sticky;top:0;z-index:1;
-  background:linear-gradient(90deg,#0f172a,#1e3a5f 60%,#0f4c5c);
+  background:linear-gradient(90deg,#09090b,#1e3a5f 60%,#0f4c5c);
   color:#fff;padding:12px 14px;text-align:left;font-size:13.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
 }
 th:first-child{border-top-left-radius:8px;border-bottom-left-radius:8px;text-align:center}
@@ -89,7 +110,7 @@ td{
   padding:12px 14px;background:#fff;font-size:17.5px;color:#09090b;white-space:nowrap;
   border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;
 }
-td:first-child{border-left:1px solid #94a3b8;border-top-left-radius:8px;border-bottom-left-radius:8px;text-align:center;font-weight:800;color:#475569}
+td:first-child{border-left:1px solid #94a3b8;border-top-left-radius:8px;border-bottom-left-radius:8px;text-align:center;font-weight:800;color:#334155}
 td:last-child{border-right:1px solid #94a3b8;border-top-right-radius:8px;border-bottom-right-radius:8px}
 tbody tr:nth-child(even) td{background:#f8fafc}
 tbody tr[data-v]{cursor:pointer}
@@ -100,6 +121,7 @@ tbody tr[data-v]:hover td{background:#dbeafe}
 .phone{color:#0284c7;font-weight:800;text-decoration:none}
 
 .formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.formgrid{grid-template-columns:1fr}}
 .field label{display:block;font-size:14.5px;font-weight:700;margin-bottom:4px}
 .field input,.field select{width:100%;padding:10px 12px;background:#fff}
 .fa{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
@@ -112,39 +134,25 @@ tbody tr[data-v]:hover td{background:#dbeafe}
 .hidden,.ch{display:none!important}.fh{position:fixed;left:-9999px;opacity:0}
 
 /* Modals */
-.modal{display:none;position:fixed;inset:0;background:rgba(9,9,11,.68);backdrop-filter:blur(2px);z-index:30;align-items:center;justify-content:center;padding:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(9,9,11,.7);backdrop-filter:blur(2px);z-index:30;align-items:center;justify-content:center;padding:12px}
 .modal.open{display:flex}
-.mbox{background:#fff;border-radius:16px;padding:20px;width:min(430px,100%);border:1px solid #cbd5e1;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox{background:#fff;border-radius:16px;padding:20px;width:min(430px,100%);border:1px solid #cbd5e1;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .mact{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
 .err{color:#be123c;font-weight:700;min-height:18px;font-size:14px}.mask{-webkit-text-security:disc}
 
-/* Executive Staff Detail ID Window */
-#dMod .mbox{padding:0;overflow:hidden;width:min(520px,100%);border:2px solid #334155;border-radius:20px;box-shadow:0 26px 65px rgba(9,9,11,.45)}
+/* Detail Modal */
+#dMod .mbox{padding:0;overflow:hidden;width:min(520px,100%);border:2px solid #27272a;border-radius:20px;box-shadow:0 26px 65px rgba(9,9,11,.48)}
 .dtop{background:linear-gradient(135deg,#09090b,#18181b 55%,#1e3a5f);color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #facc15}
-.dtop h3{margin:0;font-size:24px;font-weight:900;line-height:1.2}
-.dsub{margin:4px 0 0;font-size:15px;color:#cbd5e1;font-weight:700}
+.dtop h3{margin:0;font-size:23px;font-weight:900;line-height:1.2}
+.dsub{margin:4px 0 0;font-size:14.5px;color:#e4e4e7;font-weight:700}
 .dbadge{background:#facc15;color:#713f12;padding:6px 13px;border-radius:999px;font-size:14px;font-weight:900;white-space:nowrap}
-.dbody{padding:16px 18px 6px;background:#f8fafc}
-.dgrid{display:grid;grid-template-columns:1fr;gap:9px}
-.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;background:#fff;border:1px solid #cbd5e1;border-left:5px solid #0f172a;border-radius:12px}
-.drow b{font-size:14.5px;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
-.drow span{font-size:20px;font-weight:800;color:#09090b;text-align:right;word-break:break-word}
-#dMod .mact{padding:14px 18px 18px;margin:0;background:#f8fafc;border-top:1px solid #e2e8f0}
-#dMod .mact button,#dMod .mact a{height:48px;padding:0 16px;font-size:16.5px;border-radius:12px;text-decoration:none}
+.dbody{padding:14px 16px 6px;background:#f4f4f5}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid #cbd5e1;border-left:5px solid #18181b;border-radius:12px;margin-bottom:8px}
+.drow b{font-size:14px;color:#52525b;text-transform:uppercase;letter-spacing:.04em}
+.drow span{font-size:19px;font-weight:800;color:#09090b;text-align:right;word-break:break-word}
+.dact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 16px;background:#f4f4f5;border-top:1px solid #d4d4d8}
+.dact button,.dact a{height:48px;padding:0 10px;font-size:15.5px;border-radius:12px;text-decoration:none;width:100%}
 
-@media(max-width:760px){
-  main{padding:10px 8px 24px}
-  .topline{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .tab{font-size:17px;height:52px}
-  .formgrid{grid-template-columns:1fr}
-  .searchrow{gap:6px;padding:6px}
-  #q{height:52px;font-size:16.5px;padding-left:40px}
-  #mic{width:52px;height:52px;flex:0 0 52px}
-  #clr{height:52px;padding:0 12px;font-size:15px}
-  .dtop h3{font-size:21px}
-  .drow span{font-size:18.5px}
-}
 @media print{.net,.topline,.admin-panel,.tabs,.searchrow,.admin-only,.modal,.toast{display:none!important}table{width:100%;min-width:0}td,th{font-size:10px;padding:4px;white-space:normal}}
 </style>
 </head>
@@ -154,9 +162,10 @@ tbody tr[data-v]:hover td{background:#dbeafe}
   <span id="net" class="net" title="Connection status"></span>
 </header>
 
-<main>
+<main id="topAnchor">
   <div class="topline">
     <button type="button" id="loginBtn" class="i">Admin Login</button>
+    <button type="button" id="prnBtn" class="a">Print Directory</button>
     <span class="role admin-only">ADMIN MODE</span>
     <button type="button" id="refBtn" class="c admin-only">Refresh</button>
     <button type="button" id="savBtn" class="g admin-only">Save</button>
@@ -165,7 +174,6 @@ tbody tr[data-v]:hover td{background:#dbeafe}
     <button type="button" id="sheetBtn" class="g admin-only">Sheet URL</button>
     <button type="button" id="expBtn" class="p admin-only">Export</button>
     <button type="button" id="impBtn" class="v admin-only">Import</button>
-    <button type="button" id="prnBtn" class="a">Print</button>
     <button type="button" id="delAll" class="d admin-only">Delete All</button>
     <button type="button" id="outBtn" class="s hidden">Logout</button>
     <span id="toast" class="toast"></span>
@@ -195,13 +203,13 @@ tbody tr[data-v]:hover td{background:#dbeafe}
   <section class="card">
     <div class="card-b">
       <div class="tabs">
-        <button type="button" class="tab p active" data-l="ALL">All <strong id="cAll">0</strong></button>
-        <button type="button" class="tab g" data-l="Tech">Tech <strong id="cTech">0</strong></button>
-        <button type="button" class="tab a" data-l="GA">GA <strong id="cGA">0</strong></button>
-        <button type="button" class="tab v" data-l="Others">Others <strong id="cOth">0</strong></button>
+        <button type="button" class="tab active" data-l="ALL">All <strong id="cAll">0</strong></button>
+        <button type="button" class="tab" data-l="Tech">Tech <strong id="cTech">0</strong></button>
+        <button type="button" class="tab" data-l="GA">GA <strong id="cGA">0</strong></button>
+        <button type="button" class="tab" data-l="Others">Others <strong id="cOth">0</strong></button>
       </div>
 
-      <div class="searchrow">
+      <form class="searchrow" id="searchForm" role="search">
         <div class="searchwrap">
           <input id="q" type="search" enterkeyhint="search" placeholder="Search P.No., name, duty, shift...">
         </div>
@@ -211,7 +219,7 @@ tbody tr[data-v]:hover td{background:#dbeafe}
           </svg>
         </button>
         <button type="button" id="clr" class="s">Clear</button>
-      </div>
+      </form>
 
       <div class="countline">
         <span id="cnt">0 records</span>
@@ -225,7 +233,7 @@ tbody tr[data-v]:hover td{background:#dbeafe}
         </select>
       </div>
 
-      <div class="twrap">
+      <div class="twrap" id="tableWrap">
         <table>
           <thead>
             <tr>
@@ -245,13 +253,13 @@ tbody tr[data-v]:hover td{background:#dbeafe}
     <div class="dtop">
       <div>
         <h3 id="dName">Staff Name</h3>
-        <div class="dsub" id="dSub">P.No. -</div>
+        <div class="dsub" id="dSub">Staff Profile</div>
       </div>
       <span id="dCat" class="dbadge">Tech</span>
     </div>
-    <div class="dbody"><div id="dBody" class="dgrid"></div></div>
-    <div class="mact">
-      <button type="button" id="dCopy" class="c">Copy No.</button>
+    <div class="dbody"><div id="dBody"></div></div>
+    <div class="dact">
+      <button type="button" id="dCopy" class="c">Copy Info</button>
       <a id="dCall" class="g" style="display:none;align-items:center;color:#fff;font-weight:800">Call Now</a>
       <button type="button" id="dClose" class="s">Close</button>
     </div>
@@ -282,7 +290,7 @@ const DEF_URL="https://script.google.com/macros/s/AKfycbwyVOu-aK_EtX18NHDhPSz19j
 const $=id=>document.getElementById(id), cl=v=>v==null?"":String(v).trim(), esc=s=>cl(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cat=v=>{const u=cl(v).toUpperCase();return u==="GA"?"GA":(u==="OTHERS"||u==="OTHER")?"Others":"Tech"};
 const norm=r=>({category:cat(r.category),id:cl(r.id),name:cl(r.name),designation:cl(r.designation),dutyPlace:cl(r.dutyPlace),phone:cl(r.phone),shift:cl(r.shift)});
-let rec=[], pend=localStorage.getItem(PK)==="1", admin=false, flt="ALL", edit=null, undo=[], redo=[], busy=false, tt=null, activePhone="";
+let rec=[], pend=localStorage.getItem(PK)==="1", admin=false, flt="ALL", edit=null, undo=[], redo=[], busy=false, tt=null, activeRec=null;
 try{rec=JSON.parse(localStorage.getItem(DK)||"[]").map(norm)}catch{}
 
 function openIDB(){return new Promise(ok=>{if(!("indexedDB"in window))return ok(null);const q=indexedDB.open("StaffDirDB",1);q.onupgradeneeded=()=>q.result.createObjectStore("store");q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}
@@ -329,26 +337,30 @@ function render(){
   if(s!=="default")list.sort((a,b)=>cl(a[s]).localeCompare(cl(b[s]),undefined,{numeric:true}));
   $("cnt").textContent=`Showing ${list.length} of ${rec.filter(r=>flt==="ALL"||r.category===flt).length}`;
   $("rows").innerHTML=list.length?list.map((r,n)=>{
-    const tel=cl(r.phone).replace(/[^\d+]/g,""),act=admin&&flt!=="ALL"?`<button class="gd sm" data-e="${r._i}">Edit</button> <button class="r sm" data-d="${r._i}">Del</button>`:"";
+    const tel=cl(r.phone).replace(/[^\d+]/g,""),act=admin&&flt!=="ALL"?`<button type="button" class="gd sm" data-e="${r._i}">Edit</button> <button type="button" class="r sm" data-d="${r._i}">Del</button>`:"";
     return `<tr data-v="${r._i}"><td>${n+1}</td><td>${esc(r.id)}</td><td class="name">${esc(r.name)}</td><td>${esc(r.designation)}</td><td class="duty">${esc(r.dutyPlace)}</td><td>${tel?`<a class="phone" href="tel:${esc(tel)}">${esc(r.phone)}</a>`:esc(r.phone)}</td><td class="shift">${esc(r.shift)}</td><td class="admin-only ra">${act}</td></tr>`;
   }).join(""):`<tr><td colspan="${admin&&flt!=="ALL"?8:7}" style="text-align:center;padding:24px">No staff records found.</td></tr>`;
 }
 
 function openD(i){
   const r=rec[i];if(!r)return;
+  activeRec=r;
   $("dName").textContent=r.name||"Staff";
-  $("dSub").textContent="P.No. "+(r.id||"-");
+  $("dSub").textContent=r.designation||"Staff Profile";
   $("dCat").textContent=r.category||"Tech";
-  $("dBody").innerHTML=[["Designation",r.designation],["Duty Place",r.dutyPlace],["Cell No.",r.phone],["Shift",r.shift]].map(([k,v])=>`<div class="drow"><b>${k}</b><span>${esc(v||"-")}</span></div>`).join("");
-  activePhone=cl(r.phone);
-  const tel=activePhone.replace(/[^\d+]/g,"");
+  $("dBody").innerHTML=[["P.No.",r.id],["Designation",r.designation],["Duty Place",r.dutyPlace],["Cell No.",r.phone],["Shift",r.shift]].map(([k,v])=>`<div class="drow"><b>${k}</b><span>${esc(v||"-")}</span></div>`).join("");
+  const tel=cl(r.phone).replace(/[^\d+]/g,"");
   $("dCall").style.display=tel?"inline-flex":"none";
   if(tel)$("dCall").href="tel:"+tel;
-  $("dCopy").style.display=activePhone?"inline-flex":"none";
   $("dMod").classList.add("open");
 }
 
-$("dCopy").onclick=()=>{if(!activePhone)return;navigator.clipboard?.writeText(activePhone).catch(()=>{});toast("Number Copied ✓",1600)};
+$("dCopy").onclick=()=>{
+  if(!activeRec)return;
+  const parts=[activeRec.name,activeRec.id?"P.No. "+activeRec.id:"",activeRec.phone].filter(Boolean).join(" | ");
+  navigator.clipboard?.writeText(parts).catch(()=>{});
+  toast("Name & Number Copied ✓",1800);
+};
 $("dClose").onclick=()=>$("dMod").classList.remove("open");
 $("dMod").addEventListener("click",e=>{if(e.target===$("dMod"))$("dMod").classList.remove("open")});
 
@@ -374,7 +386,11 @@ $("rows").onclick=e=>{
   const v=e.target.closest("tr[data-v]");if(v)openD(+v.dataset.v);
 };
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{flt=b.dataset.l;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("q").oninput=$("sort").onchange=render;$("clr").onclick=()=>{$("q").value="";render()};$("prnBtn").onclick=()=>window.print();
+$("q").oninput=render;
+$("searchForm").onsubmit=e=>{e.preventDefault();render();$("q").blur();$("tableWrap").scrollIntoView({behavior:"smooth",block:"nearest"})};
+$("sort").onchange=render;
+$("clr").onclick=()=>{$("q").value="";render();$("q").blur()};
+$("prnBtn").onclick=()=>window.print();
 $("expBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({records:rec},null,2)],{type:"application/json"}));a.download="staff-backup.json";a.click()};
 $("impBtn").onclick=()=>$("fileIn").click();
 $("fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const p=JSON.parse(fr.result),a=Array.isArray(p)?p:p.records;if(!Array.isArray(a))return;hist();rec=a.map(norm).filter(r=>r.id||r.name);mark("Imported ✓");render()}catch{}};fr.readAsText(f);e.target.value=""};
