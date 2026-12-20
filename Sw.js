@@ -1,4 +1,4 @@
-const CACHE_NAME = "staff-directory-v11";
+const CACHE_NAME = "staff-directory-v12";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", (e) => {
