@@ -1,5 +1,5 @@
-const CACHE_NAME = "staff-directory-v5";
-const ASSETS = ["./", "./index.html"];
+const CACHE_NAME = "staff-directory-v8";
+const ASSETS = ["./", "./index.html", "./caduceus.webp"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
