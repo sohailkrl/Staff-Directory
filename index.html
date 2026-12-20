@@ -32,13 +32,13 @@ html, body {
 header {
   background: linear-gradient(120deg, #09090b 0%, #18181b 55%, #27272a 100%);
   color: #fff;
-  padding: 15px 20px;
+  padding: 16px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  border-bottom: 1px solid #3f3f46;
-  box-shadow: 0 8px 24px rgba(9, 9, 11, 0.22);
+  border-bottom: 2px solid #3f3f46;
+  box-shadow: 0 8px 24px rgba(9, 9, 11, 0.24);
 }
 
 .brand {
@@ -53,7 +53,7 @@ header {
   height: 50px;
   border-radius: 14px;
   background: #09090b;
-  border: 2px solid rgba(250, 204, 21, 0.75);
+  border: 2px solid rgba(250, 204, 21, 0.8);
   display: grid;
   place-items: center;
   color: #facc15;
@@ -102,17 +102,17 @@ header {
 
 main {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 12px 14px 34px;
+  padding: 14px 16px 38px;
 }
 
 .topline {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 7px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 @media (min-width: 760px) {
@@ -124,10 +124,13 @@ main {
 .topline > button,
 .topline > span {
   width: 100%;
+  min-width: 0;
   height: 52px;
-  padding: 0 14px;
-  font-size: 16.5px;
+  padding: 0 12px;
+  font-size: 16px;
   border-radius: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .role {
@@ -149,7 +152,7 @@ main {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 800;
   background: #fef3c7;
   color: #78350f;
@@ -157,28 +160,21 @@ main {
   white-space: nowrap;
 }
 
-.sync-toast.show {
-  display: inline-flex;
-}
-
-.sync-toast.done {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #86efac;
-}
+.sync-toast.show { display: inline-flex; }
+.sync-toast.done { background: #dcfce7; color: #166534; border-color: #86efac; }
 
 .card {
   background: #f4f4f5;
-  border: 1px solid #cbd5e1;
-  border-radius: 16px;
-  margin-bottom: 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 18px;
+  margin-bottom: 16px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(9, 9, 11, 0.08);
+  box-shadow: 0 10px 26px rgba(9, 9, 11, 0.09);
 }
 
 .card-head {
-  background: linear-gradient(90deg, #f4f4f5 0%, #e4e4e7 100%);
-  padding: 13px 18px;
+  background: linear-gradient(90deg, #e4e4e7 0%, #d4d4d8 100%);
+  padding: 14px 18px;
   border-bottom: 1px solid #cbd5e1;
   display: flex;
   justify-content: space-between;
@@ -195,7 +191,7 @@ main {
 }
 
 .card-body {
-  padding: 14px;
+  padding: 16px;
 }
 
 button {
@@ -206,7 +202,7 @@ button {
   height: 46px;
   border: 1px solid transparent;
   border-radius: 12px;
-  padding: 0 15px;
+  padding: 0 14px;
   font-weight: 800;
   font-size: 16px;
   cursor: pointer;
@@ -215,11 +211,7 @@ button {
   box-shadow: 0 3px 8px rgba(9, 9, 11, 0.12);
 }
 
-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
 .primary { background: #1d4ed8; color: #fff; border-color: #1e40af; }
 .indigo { background: #4338ca; color: #fff; border-color: #3730a3; }
@@ -238,32 +230,40 @@ button:disabled {
 .tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 @media (min-width: 760px) {
-  .tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .tab {
   width: 100%;
-  height: 52px;
-  padding: 0 14px;
+  min-width: 0;
+  height: 54px;
+  padding: 0 12px;
   justify-content: space-between;
-  border-radius: 12px;
-  font-size: 17.5px;
+  border-radius: 13px;
+  font-size: 17px;
   font-weight: 800;
   border: 2px solid transparent;
+  overflow: hidden;
+}
+
+.tab > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tab strong {
+  flex-shrink: 0;
   font-weight: 900;
-  padding: 3px 11px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 15.5px;
+  font-size: 15px;
+  line-height: 1.2;
 }
 
 .tab[data-list="ALL"] { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
@@ -289,18 +289,14 @@ button:disabled {
 .searchstack {
   display: grid;
   gap: 8px;
-  margin-bottom: 12px;
-  padding: 10px;
+  margin-bottom: 14px;
+  padding: 12px;
   background: #fff;
   border: 1px solid #cbd5e1;
   border-radius: 14px;
 }
 
-.searchbox {
-  position: relative;
-  width: 100%;
-}
-
+.searchbox { position: relative; width: 100%; }
 .searchbox input {
   width: 100%;
   padding-left: 46px;
@@ -312,7 +308,6 @@ button:disabled {
   border-color: #94a3b8;
   color: #09090b;
 }
-
 .searchbox:before {
   content: "⌕";
   position: absolute;
@@ -330,13 +325,7 @@ button:disabled {
   gap: 8px;
 }
 
-#micBtn,
-#clearSearch {
-  height: 48px;
-  width: 100%;
-  font-size: 16px;
-}
-
+#micBtn, #clearSearch { height: 48px; width: 100%; font-size: 16px; }
 #micBtn.listening {
   background: #be123c;
   color: #fff;
@@ -349,8 +338,13 @@ button:disabled {
   50% { box-shadow: 0 0 0 7px rgba(190, 18, 60, 0); }
 }
 
-input,
-select {
+.voice-hint {
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+input, select {
   width: 100%;
   min-width: 0;
   padding: 11px 13px;
@@ -361,25 +355,23 @@ select {
   font: 17px "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
 
-.pin-mask {
-  -webkit-text-security: disc;
-  text-security: disc;
-}
+.pin-mask { -webkit-text-security: disc; text-security: disc; }
 
+/* Khula table border & frame */
 .tablewrap {
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid #94a3b8;
-  border-radius: 14px;
-  background: #cbd5e1;
-  padding: 6px;
+  border: 2px solid #64748b;
+  border-radius: 16px;
+  background: #e2e8f0;
+  padding: 10px;
 }
 
 table {
   width: max-content;
   min-width: 100%;
   border-collapse: separate;
-  border-spacing: 0 3px;
+  border-spacing: 0 4px;
 }
 
 th {
@@ -393,15 +385,15 @@ th {
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 13px 15px;
+  padding: 14px 16px;
   white-space: nowrap;
 }
 
-th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; text-align: center; }
-th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+th:first-child { border-top-left-radius: 9px; border-bottom-left-radius: 9px; text-align: center; }
+th:last-child { border-top-right-radius: 9px; border-bottom-right-radius: 9px; }
 
 td {
-  padding: 12px 15px;
+  padding: 13px 16px;
   border-top: 1px solid #cbd5e1;
   border-bottom: 1px solid #cbd5e1;
   font-size: 18px;
@@ -411,8 +403,8 @@ td {
 
 td:first-child {
   border-left: 1px solid #94a3b8;
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
+  border-top-left-radius: 9px;
+  border-bottom-left-radius: 9px;
   text-align: center;
   font-weight: 800;
   color: #334155;
@@ -420,8 +412,8 @@ td:first-child {
 
 td:last-child {
   border-right: 1px solid #94a3b8;
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
+  border-top-right-radius: 9px;
+  border-bottom-right-radius: 9px;
 }
 
 tbody tr[data-view] { cursor: pointer; }
@@ -442,273 +434,53 @@ tbody tr:hover td { background: #dbeafe; }
   flex-wrap: nowrap;
   color: #18181b;
   font-size: 15.5px;
-  margin: 0 0 10px;
-  font-weight: 800;
-}
-
-#countText {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.sort-inline {
-  width: 128px;
-  flex: 0 0 128px;
-  height: 38px;
-  padding: 0 8px;
-  font-size: 14.5px;
-  font-weight: 700;
-}
-
-.empty {
-  text-align: center;
-  padding: 34px;
-  color: var(--muted);
-  font-size: 18px;
-  background: #fff !important;
-  border-radius: 8px;
-}
-
-.admin-panel,
-.admin-only {
-  display: none !important;
-}
-
-.is-admin:not(.all-tab) .admin-panel {
-  display: block !important;
-}
-
-.is-admin .admin-only {
-  display: inline-flex !important;
-}
-
-.is-admin td.admin-only,
-.is-admin th.admin-only {
-  display: table-cell !important;
-}
-
-.is-admin.all-tab #deleteAllBtn,
-.is-admin.all-tab #undoBtn,
-.is-admin.all-tab #redoBtn,
-.is-admin.all-tab .row-actions,
-.is-admin.all-tab th.row-actions {
-  display: none !important;
-}
-
-.formgrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 760px) {
-  .formgrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.field label {
-  display: block;
-  font-size: 15px;
-  font-weight: 700;
-  color: #27272a;
-  margin: 0 0 5px;
-}
-
-.form-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 4px;
-}
-
-.form-toast {
-  display: none;
-  align-items: center;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 999px;
-  font-size: 14.5px;
-  font-weight: 800;
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
-}
-
-.form-toast.show {
-  display: inline-flex;
-}
-
-.hidden,
-.cat-hidden {
-  display: none !important;
-}
-
-.file-hidden {
-  position: fixed;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(9, 9, 11, 0.7);
-  backdrop-filter: blur(2px);
-  z-index: 30;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.modal.open {
-  display: flex;
-}
-
-.modalbox {
-  background: #fff;
-  border-radius: 16px;
-  padding: 22px;
-  width: min(460px, 100%);
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.35);
-}
-
-.modalbox h3 {
-  margin: 0 0 8px;
-  color: var(--zinc-900);
-  font-size: 21px;
-}
-
-.modalbox p {
-  font-size: 16px;
-  color: var(--muted);
   margin: 0 0 12px;
+  font-weight: 800;
 }
 
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 14px;
-  flex-wrap: wrap;
-}
+#countText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sort-inline { width: 132px; flex: 0 0 132px; height: 38px; padding: 0 8px; font-size: 14.5px; font-weight: 700; }
 
-.error {
-  color: #e11d48;
-  min-height: 20px;
-  font-size: 15px;
-  margin-top: 6px;
-  font-weight: 700;
-}
+.empty { text-align: center; padding: 34px; color: var(--muted); font-size: 18px; background: #fff !important; border-radius: 9px; }
+
+.admin-panel, .admin-only { display: none !important; }
+.is-admin:not(.all-tab) .admin-panel { display: block !important; }
+.is-admin .admin-only { display: inline-flex !important; }
+.is-admin td.admin-only, .is-admin th.admin-only { display: table-cell !important; }
+.is-admin.all-tab #deleteAllBtn, .is-admin.all-tab #undoBtn, .is-admin.all-tab #redoBtn, .is-admin.all-tab .row-actions, .is-admin.all-tab th.row-actions { display: none !important; }
+
+.formgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 760px) { .formgrid { grid-template-columns: 1fr; } }
+.field label { display: block; font-size: 15px; font-weight: 700; color: #27272a; margin: 0 0 5px; }
+.form-actions { grid-column: 1 / -1; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.form-toast { display: none; align-items: center; height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14.5px; font-weight: 800; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.form-toast.show { display: inline-flex; }
+.hidden, .cat-hidden { display: none !important; }
+.file-hidden { position: fixed; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.modal { display: none; position: fixed; inset: 0; background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(2px); z-index: 30; align-items: center; justify-content: center; padding: 14px; }
+.modal.open { display: flex; }
+.modalbox { background: #fff; border-radius: 16px; padding: 22px; width: min(460px, 100%); border: 1px solid #cbd5e1; box-shadow: 0 22px 55px rgba(0, 0, 0, 0.35); }
+.modalbox h3 { margin: 0 0 8px; color: var(--zinc-900); font-size: 21px; }
+.modalbox p { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.error { color: #e11d48; min-height: 20px; font-size: 15px; margin-top: 6px; font-weight: 700; }
 
 /* Row click detail modal (#detailModal): ONLY Name in header, no category badge, no Copy button */
-#detailModal .modalbox {
-  padding: 0;
-  overflow: hidden;
-  width: min(520px, 100%);
-  border: 2px solid #27272a;
-  border-radius: 20px;
-  box-shadow: 0 26px 65px rgba(9, 9, 11, 0.48);
-}
-
-.detail-head {
-  background: linear-gradient(135deg, #09090b, #18181b 55%, #1e3a5f);
-  color: #fff;
-  padding: 18px 20px;
-  border-bottom: 3px solid #facc15;
-}
-
-.detail-head h3 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 900;
-  color: #fff;
-  line-height: 1.2;
-}
-
-.detail-card {
-  display: grid;
-  gap: 8px;
-  padding: 14px 16px 8px;
-  background: #f4f4f5;
-}
-
-.detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  background: #fff;
-  border: 1px solid #cbd5e1;
-  border-left: 5px solid #18181b;
-  border-radius: 12px;
-}
-
-.detail-label {
-  font-size: 14px;
-  font-weight: 800;
-  color: #52525b;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.detail-val {
-  font-size: 19.5px;
-  font-weight: 800;
-  color: #09090b;
-  text-align: right;
-  word-break: break-word;
-}
-
-.detail-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 12px 16px 16px;
-  background: #f4f4f5;
-  border-top: 1px solid #d4d4d8;
-}
-
-.detail-actions button,
-.detail-actions a {
-  height: 50px;
-  width: 100%;
-  font-size: 16.5px;
-  border-radius: 12px;
-  text-decoration: none;
-}
+#detailModal .modalbox { padding: 0; overflow: hidden; width: min(520px, 100%); border: 2px solid #27272a; border-radius: 20px; box-shadow: 0 26px 65px rgba(9, 9, 11, 0.48); }
+.detail-head { background: linear-gradient(135deg, #09090b, #18181b 55%, #1e3a5f); color: #fff; padding: 18px 20px; border-bottom: 3px solid #facc15; }
+.detail-head h3 { margin: 0; font-size: 24px; font-weight: 900; color: #fff; line-height: 1.2; }
+.detail-card { display: grid; gap: 8px; padding: 14px 16px 8px; background: #f4f4f5; }
+.detail-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #fff; border: 1px solid #cbd5e1; border-left: 5px solid #18181b; border-radius: 12px; }
+.detail-label { font-size: 14px; font-weight: 800; color: #52525b; text-transform: uppercase; letter-spacing: 0.04em; }
+.detail-val { font-size: 19.5px; font-weight: 800; color: #09090b; text-align: right; word-break: break-word; }
+.detail-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px 16px 16px; background: #f4f4f5; border-top: 1px solid #d4d4d8; }
+.detail-actions button, .detail-actions a { height: 50px; width: 100%; font-size: 16.5px; border-radius: 12px; text-decoration: none; }
 
 @media print {
-  .net-signal,
-  .topline,
-  .sync-toast,
-  .form-toast,
-  .admin-panel,
-  .tabs,
-  .searchstack,
-  .sort-inline,
-  .admin-only,
-  .file-hidden,
-  .modal {
-    display: none !important;
-  }
-  table {
-    min-width: 0;
-    width: 100%;
-  }
-  td, th {
-    font-size: 10px;
-    padding: 5px;
-    white-space: normal;
-  }
+  .net-signal, .topline, .sync-toast, .form-toast, .admin-panel, .tabs, .searchstack, .sort-inline, .admin-only, .file-hidden, .modal { display: none !important; }
+  table { min-width: 0; width: 100%; }
+  td, th { font-size: 10px; padding: 5px; white-space: normal; }
 }
 </style>
 </head>
@@ -716,9 +488,7 @@ tbody tr:hover td { background: #dbeafe; }
 <header>
   <div class="brand">
     <div class="logo" aria-label="Plus Monogram">+</div>
-    <div>
-      <h1>Staff Directory</h1>
-    </div>
+    <div><h1>Staff Directory</h1></div>
   </div>
   <span id="netSignal" class="net-signal" aria-label="Connection status" title="Connection status"></span>
 </header>
@@ -776,10 +546,10 @@ tbody tr:hover td { background: #dbeafe; }
   <section class="card">
     <div class="card-body">
       <div class="tabs">
-        <button type="button" class="tab active" data-list="ALL">All Staff <strong id="allCount">0</strong></button>
-        <button type="button" class="tab" data-list="Tech">Tech <strong id="techCount">0</strong></button>
-        <button type="button" class="tab" data-list="GA">GA <strong id="gaCount">0</strong></button>
-        <button type="button" class="tab" data-list="Others">Others <strong id="othersCount">0</strong></button>
+        <button type="button" class="tab active" data-list="ALL"><span>All Staff</span> <strong id="allCount">0</strong></button>
+        <button type="button" class="tab" data-list="Tech"><span>Tech</span> <strong id="techCount">0</strong></button>
+        <button type="button" class="tab" data-list="GA"><span>GA</span> <strong id="gaCount">0</strong></button>
+        <button type="button" class="tab" data-list="Others"><span>Others</span> <strong id="othersCount">0</strong></button>
       </div>
 
       <form class="searchstack" id="searchForm" role="search">
@@ -795,6 +565,7 @@ tbody tr:hover td { background: #dbeafe; }
           </button>
           <button type="button" class="slate" id="clearSearch">Clear</button>
         </div>
+        <div class="voice-hint">Voice commands: "clear", "all staff", "tech", "ga", "others", "refresh", "print", "admin", "logout", or say any name/P.No.</div>
       </form>
 
       <div class="countline">
@@ -930,22 +701,11 @@ tbody tr:hover td { background: #dbeafe; }
   let undoStack = [];
   let redoStack = [];
 
-  try {
-    records = JSON.parse(localStorage.getItem(DATA_KEY) || "[]").map(norm);
-  } catch {}
+  try { records = JSON.parse(localStorage.getItem(DATA_KEY) || "[]").map(norm); } catch {}
 
-  function loadPin() {
-    try { return clean(localStorage.getItem(PIN_KEY)) || DEFAULT_PIN; } catch { return DEFAULT_PIN; }
-  }
-
-  function savePin(pin) {
-    adminPin = clean(pin) || DEFAULT_PIN;
-    try { localStorage.setItem(PIN_KEY, adminPin); } catch {}
-  }
-
-  function sheetUrl() {
-    return clean(localStorage.getItem(SHEET_KEY)) || DEFAULT_SHEET;
-  }
+  function loadPin() { try { return clean(localStorage.getItem(PIN_KEY)) || DEFAULT_PIN; } catch { return DEFAULT_PIN; } }
+  function savePin(pin) { adminPin = clean(pin) || DEFAULT_PIN; try { localStorage.setItem(PIN_KEY, adminPin); } catch {} }
+  function sheetUrl() { return clean(localStorage.getItem(SHEET_KEY)) || DEFAULT_SHEET; }
 
   function openIDB() {
     return new Promise((resolve) => {
@@ -977,27 +737,13 @@ tbody tr:hover td { background: #dbeafe; }
     });
     const rows = await getVal("records");
     const pend = await getVal("pending");
-    if (!records.length && Array.isArray(rows)) {
-      records = rows.map(norm);
-      render();
-    }
+    if (!records.length && Array.isArray(rows)) { records = rows.map(norm); render(); }
     if (typeof pend === "boolean" && pend) setPending(true);
   }
 
-  function saveLocal() {
-    try { localStorage.setItem(DATA_KEY, JSON.stringify(records)); } catch {}
-    saveIDB();
-  }
-
-  function setPending(flag) {
-    pending = !!flag;
-    try { localStorage.setItem(PENDING_KEY, pending ? "1" : "0"); } catch {}
-    saveIDB();
-  }
-
-  function updateNetSignal() {
-    $("netSignal").classList.toggle("offline", navigator.onLine === false);
-  }
+  function saveLocal() { try { localStorage.setItem(DATA_KEY, JSON.stringify(records)); } catch {} saveIDB(); }
+  function setPending(flag) { pending = !!flag; try { localStorage.setItem(PENDING_KEY, pending ? "1" : "0"); } catch {} saveIDB(); }
+  function updateNetSignal() { $("netSignal").classList.toggle("offline", navigator.onLine === false); }
 
   function showToast(id, msg, done = false, ms = 2000, slot = "t1") {
     const el = $(id);
@@ -1008,10 +754,7 @@ tbody tr:hover td { background: #dbeafe; }
     el.classList.add("show");
     el.classList.toggle("done", !!done);
     if (ms > 0) {
-      const timer = setTimeout(() => {
-        el.classList.remove("show", "done");
-        el.textContent = "";
-      }, ms);
+      const timer = setTimeout(() => { el.classList.remove("show", "done"); el.textContent = ""; }, ms);
       if (slot === "t1") toastTimer1 = timer;
       else toastTimer2 = timer;
     }
@@ -1019,53 +762,24 @@ tbody tr:hover td { background: #dbeafe; }
 
   function hideToasts() {
     [toastTimer1, toastTimer2].forEach((t) => t && clearTimeout(t));
-    ["syncToast", "formToast"].forEach((id) => {
-      const el = $(id);
-      if (el) {
-        el.classList.remove("show", "done");
-        el.textContent = "";
-      }
-    });
+    ["syncToast", "formToast"].forEach((id) => { const el = $(id); if (el) { el.classList.remove("show", "done"); el.textContent = ""; } });
   }
 
-  function markSaved(msg) {
-    saveLocal();
-    setPending(true);
-    showToast("formToast", msg, false, 2000, "t2");
-  }
-
-  function updateHistory() {
-    $("undoBtn").disabled = !undoStack.length;
-    $("redoBtn").disabled = !redoStack.length;
-  }
-
-  function pushHistory() {
-    undoStack.push(records.map(norm));
-    if (undoStack.length > 40) undoStack.shift();
-    redoStack = [];
-    updateHistory();
-  }
+  function markSaved(msg) { saveLocal(); setPending(true); showToast("formToast", msg, false, 2000, "t2"); }
+  function updateHistory() { $("undoBtn").disabled = !undoStack.length; $("redoBtn").disabled = !redoStack.length; }
+  function pushHistory() { undoStack.push(records.map(norm)); if (undoStack.length > 40) undoStack.shift(); redoStack = []; updateHistory(); }
 
   function fetchWithTimeout(url, opts = {}, ms = 6500) {
-    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) {
-      return fetch(url, { ...opts, signal: AbortSignal.timeout(ms) });
-    }
+    if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) return fetch(url, { ...opts, signal: AbortSignal.timeout(ms) });
     return new Promise((res, rej) => {
       const id = setTimeout(() => rej(new Error("timeout")), ms);
-      fetch(url, opts).then(
-        (r) => { clearTimeout(id); res(r); },
-        (e) => { clearTimeout(id); rej(e); }
-      );
+      fetch(url, opts).then((r) => { clearTimeout(id); res(r); }, (e) => { clearTimeout(id); rej(e); });
     });
   }
 
   async function refreshDataFromSheet(quiet = false) {
     if (syncing || (!quiet && !isAdmin)) return;
-    if (navigator.onLine === false) {
-      updateNetSignal();
-      if (!quiet && records.length) showToast("syncToast", "Offline ✓", true, 1800, "t1");
-      return;
-    }
+    if (navigator.onLine === false) { updateNetSignal(); if (!quiet && records.length) showToast("syncToast", "Offline ✓", true, 1800, "t1"); return; }
     syncing = true;
     if (!quiet) showToast("syncToast", "Refreshing...", false, 0, "t1");
     try {
@@ -1074,38 +788,21 @@ tbody tr:hover td { background: #dbeafe; }
       const data = await res.json();
       if (!data || !data.ok || !Array.isArray(data.records)) throw new Error("bad data");
       records = data.records.map(norm);
-      undoStack = [];
-      redoStack = [];
-      updateHistory();
-      setPending(false);
-      saveLocal();
-      render();
+      undoStack = []; redoStack = []; updateHistory(); setPending(false); saveLocal(); render();
       if (!quiet) showToast("syncToast", "Refreshed ✓", true, 2000, "t1");
     } catch {
       if (!quiet) showToast("syncToast", records.length ? "Offline Data ✓" : "Error", true, 2000, "t1");
-    } finally {
-      syncing = false;
-      updateNetSignal();
-    }
+    } finally { syncing = false; updateNetSignal(); }
   }
 
   async function saveDataToSheet() {
     if (syncing || !isAdmin) return;
     saveLocal();
-    if (navigator.onLine === false) {
-      setPending(true);
-      updateNetSignal();
-      showToast("syncToast", "Saved Offline ✓", true, 2000, "t1");
-      return;
-    }
+    if (navigator.onLine === false) { setPending(true); updateNetSignal(); showToast("syncToast", "Saved Offline ✓", true, 2000, "t1"); return; }
     syncing = true;
     showToast("syncToast", "Saving...", false, 0, "t1");
     try {
-      const res = await fetchWithTimeout(sheetUrl(), {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ records })
-      }, 6500);
+      const res = await fetchWithTimeout(sheetUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ records }) }, 6500);
       const data = await res.json();
       if (!data || !data.ok) throw new Error("save failed");
       setPending(false);
@@ -1113,13 +810,17 @@ tbody tr:hover td { background: #dbeafe; }
     } catch {
       setPending(true);
       showToast("syncToast", "Saved Locally ✓", true, 2200, "t1");
-    } finally {
-      syncing = false;
-      updateNetSignal();
-    }
+    } finally { syncing = false; updateNetSignal(); }
   }
 
   const isCatTab = () => filter === "Tech" || filter === "GA" || filter === "Others";
+
+  function setFilter(nextFilter) {
+    filter = nextFilter;
+    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.list === filter));
+    syncUi();
+    render();
+  }
 
   function syncUi() {
     $("app").classList.toggle("all-tab", filter === "ALL");
@@ -1133,29 +834,21 @@ tbody tr:hover td { background: #dbeafe; }
     $("app").classList.toggle("is-admin", v);
     $("loginBtn").classList.toggle("hidden", v);
     $("logoutBtn").classList.toggle("hidden", !v);
-    updateHistory();
-    syncUi();
-    render();
+    updateHistory(); syncUi(); render();
   }
 
   function clearForm() {
     ["empId", "empName", "designation", "dutyPlace", "phone", "shift"].forEach((id) => { $(id).value = ""; });
     editIdx = null;
-    $("saveBtn").classList.remove("hidden");
-    $("updateBtn").classList.add("hidden");
-    $("cancelBtn").classList.add("hidden");
+    $("saveBtn").classList.remove("hidden"); $("updateBtn").classList.add("hidden"); $("cancelBtn").classList.add("hidden");
     $("formTitle").textContent = "Add Staff Record";
   }
 
   function formVal() {
     return norm({
       category: editIdx !== null ? $("category").value : (isCatTab() ? filter : "Tech"),
-      id: $("empId").value,
-      name: $("empName").value,
-      designation: $("designation").value,
-      dutyPlace: $("dutyPlace").value,
-      phone: $("phone").value,
-      shift: $("shift").value
+      id: $("empId").value, name: $("empName").value, designation: $("designation").value,
+      dutyPlace: $("dutyPlace").value, phone: $("phone").value, shift: $("shift").value
     });
   }
 
@@ -1166,27 +859,12 @@ tbody tr:hover td { background: #dbeafe; }
     if (!r) return;
     $("detailName").textContent = r.name || "Staff";
     $("detailBody").innerHTML = [
-      ["P.No.", r.id],
-      ["Designation", r.designation],
-      ["Duty Place", r.dutyPlace],
-      ["Cell No.", r.phone],
-      ["Shift", r.shift]
-    ].map(([label, val]) =>
-      `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-val">${esc(val || "-")}</span></div>`
-    ).join("");
-
+      ["P.No.", r.id], ["Designation", r.designation], ["Duty Place", r.dutyPlace], ["Cell No.", r.phone], ["Shift", r.shift]
+    ].map(([label, val]) => `<div class="detail-row"><span class="detail-label">${label}</span><span class="detail-val">${esc(val || "-")}</span></div>`).join("");
     const tel = clean(r.phone).replace(/[^\d+]/g, "");
-    const callBtn = $("detailCallBtn");
-    const closeBtn = $("closeDetail");
-    if (tel) {
-      callBtn.href = "tel:" + tel;
-      callBtn.style.display = "inline-flex";
-      closeBtn.style.gridColumn = "auto";
-    } else {
-      callBtn.removeAttribute("href");
-      callBtn.style.display = "none";
-      closeBtn.style.gridColumn = "1 / -1";
-    }
+    const callBtn = $("detailCallBtn"), closeBtn = $("closeDetail");
+    if (tel) { callBtn.href = "tel:" + tel; callBtn.style.display = "inline-flex"; closeBtn.style.gridColumn = "auto"; }
+    else { callBtn.removeAttribute("href"); callBtn.style.display = "none"; closeBtn.style.gridColumn = "1 / -1"; }
     $("detailModal").classList.add("open");
   }
 
@@ -1200,281 +878,103 @@ tbody tr:hover td { background: #dbeafe; }
     const q = clean($("search").value).toLowerCase();
     const sort = $("sort").value;
     let list = records.map((r, i) => ({ ...r, _i: i })).filter((r) => filter === "ALL" || r.category === filter);
-    if (q) {
-      list = list.filter((r) => [r.id, r.name, r.designation, r.dutyPlace, r.phone, r.shift].some((v) => clean(v).toLowerCase().includes(q)));
-    }
-    if (sort !== "default") {
-      list.sort((a, b) => clean(a[sort]).localeCompare(clean(b[sort]), undefined, { numeric: true, sensitivity: "base" }));
-    }
+    if (q) list = list.filter((r) => [r.id, r.name, r.designation, r.dutyPlace, r.phone, r.shift].some((v) => clean(v).toLowerCase().includes(q)));
+    if (sort !== "default") list.sort((a, b) => clean(a[sort]).localeCompare(clean(b[sort]), undefined, { numeric: true, sensitivity: "base" }));
 
     const base = records.filter((r) => filter === "ALL" || r.category === filter).length;
     $("countText").textContent = `Showing ${list.length} of ${base} records`;
 
     const tb = $("staffRows");
-    if (!list.length) {
-      tb.innerHTML = `<tr><td colspan="${isAdmin && filter !== "ALL" ? 8 : 7}" class="empty">No staff records found.</td></tr>`;
-      return;
-    }
-
+    if (!list.length) { tb.innerHTML = `<tr><td colspan="${isAdmin && filter !== "ALL" ? 8 : 7}" class="empty">No staff records found.</td></tr>`; return; }
     tb.innerHTML = list.map((r, n) => {
       const tel = clean(r.phone).replace(/[^\d+]/g, "");
-      const act = isAdmin && filter !== "ALL"
-        ? `<button type="button" class="gold small" data-edit="${r._i}">Edit</button> <button type="button" class="red small" data-del="${r._i}">Delete</button>`
-        : "";
-      return `<tr data-view="${r._i}">
-        <td>${n + 1}</td>
-        <td>${esc(r.id)}</td>
-        <td class="name">${esc(r.name)}</td>
-        <td>${esc(r.designation)}</td>
-        <td class="duty">${esc(r.dutyPlace)}</td>
-        <td>${tel ? `<a class="phone" href="tel:${esc(tel)}">${esc(r.phone)}</a>` : esc(r.phone)}</td>
-        <td class="shift">${esc(r.shift)}</td>
-        <td class="admin-only row-actions">${act}</td>
-      </tr>`;
+      const act = isAdmin && filter !== "ALL" ? `<button type="button" class="gold small" data-edit="${r._i}">Edit</button> <button type="button" class="red small" data-del="${r._i}">Delete</button>` : "";
+      return `<tr data-view="${r._i}"><td>${n + 1}</td><td>${esc(r.id)}</td><td class="name">${esc(r.name)}</td><td>${esc(r.designation)}</td><td class="duty">${esc(r.dutyPlace)}</td><td>${tel ? `<a class="phone" href="tel:${esc(tel)}">${esc(r.phone)}</a>` : esc(r.phone)}</td><td class="shift">${esc(r.shift)}</td><td class="admin-only row-actions">${act}</td></tr>`;
     }).join("");
   }
 
   $("closeDetail").onclick = () => $("detailModal").classList.remove("open");
-  $("detailModal").addEventListener("click", (e) => {
-    if (e.target === $("detailModal")) $("detailModal").classList.remove("open");
-  });
+  $("detailModal").addEventListener("click", (e) => { if (e.target === $("detailModal")) $("detailModal").classList.remove("open"); });
 
-  $("loginBtn").onclick = () => {
-    $("loginModal").classList.add("open");
-    $("pin").value = "";
-    $("pinError").textContent = "";
-    $("pin").focus();
-  };
+  $("loginBtn").onclick = () => { $("loginModal").classList.add("open"); $("pin").value = ""; $("pinError").textContent = ""; $("pin").focus(); };
   $("closeLogin").onclick = () => $("loginModal").classList.remove("open");
-  $("unlock").onclick = () => {
-    if ($("pin").value === adminPin) {
-      $("loginModal").classList.remove("open");
-      setAdmin(true);
-    } else {
-      $("pinError").textContent = "Incorrect PIN.";
-    }
-  };
+  $("unlock").onclick = () => { if ($("pin").value === adminPin) { $("loginModal").classList.remove("open"); setAdmin(true); } else { $("pinError").textContent = "Incorrect PIN."; } };
   $("logoutBtn").onclick = () => { clearForm(); setAdmin(false); };
 
-  $("changePinBtn").onclick = () => {
-    if (!isAdmin) return;
-    $("newPinInput").value = "";
-    $("confirmPinInput").value = "";
-    $("changePinError").textContent = "";
-    $("pinModal").classList.add("open");
-  };
+  $("changePinBtn").onclick = () => { if (!isAdmin) return; $("newPinInput").value = ""; $("confirmPinInput").value = ""; $("changePinError").textContent = ""; $("pinModal").classList.add("open"); };
   $("closePinModal").onclick = () => $("pinModal").classList.remove("open");
-  $("resetDefaultPinBtn").onclick = () => {
-    if (!isAdmin) return;
-    savePin(DEFAULT_PIN);
-    $("pinModal").classList.remove("open");
-    showToast("syncToast", "PIN Reset: 1234 ✓", true, 2000, "t1");
-  };
-  $("saveNewPinBtn").onclick = () => {
-    if (!isAdmin) return;
-    const p1 = clean($("newPinInput").value);
-    const p2 = clean($("confirmPinInput").value);
-    if (p1.length < 4) return ($("changePinError").textContent = "Min 4 digits.");
-    if (p1 !== p2) return ($("changePinError").textContent = "PINs do not match.");
-    savePin(p1);
-    $("pinModal").classList.remove("open");
-    showToast("syncToast", "PIN Updated ✓", true, 2000, "t1");
-  };
+  $("resetDefaultPinBtn").onclick = () => { if (!isAdmin) return; savePin(DEFAULT_PIN); $("pinModal").classList.remove("open"); showToast("syncToast", "PIN Reset: 1234 ✓", true, 2000, "t1"); };
+  $("saveNewPinBtn").onclick = () => { if (!isAdmin) return; const p1 = clean($("newPinInput").value), p2 = clean($("confirmPinInput").value); if (p1.length < 4) return ($("changePinError").textContent = "Min 4 digits."); if (p1 !== p2) return ($("changePinError").textContent = "PINs do not match."); savePin(p1); $("pinModal").classList.remove("open"); showToast("syncToast", "PIN Updated ✓", true, 2000, "t1"); };
 
-  $("sheetSetupBtn").onclick = () => {
-    if (!isAdmin) return;
-    $("sheetUrlInput").value = sheetUrl();
-    $("sheetError").textContent = "";
-    $("sheetModal").classList.add("open");
-  };
+  $("sheetSetupBtn").onclick = () => { if (!isAdmin) return; $("sheetUrlInput").value = sheetUrl(); $("sheetError").textContent = ""; $("sheetModal").classList.add("open"); };
   $("closeSheet").onclick = () => $("sheetModal").classList.remove("open");
-  $("saveSheetUrl").onclick = async () => {
-    if (!isAdmin) return;
-    const u = clean($("sheetUrlInput").value);
-    if (!u.startsWith("https://")) return ($("sheetError").textContent = "Enter valid https:// URL.");
-    localStorage.setItem(SHEET_KEY, u);
-    $("sheetModal").classList.remove("open");
-    await refreshDataFromSheet(false);
-  };
+  $("saveSheetUrl").onclick = async () => { if (!isAdmin) return; const u = clean($("sheetUrlInput").value); if (!u.startsWith("https://")) return ($("sheetError").textContent = "Enter valid https:// URL."); localStorage.setItem(SHEET_KEY, u); $("sheetModal").classList.remove("open"); await refreshDataFromSheet(false); };
 
   $("refreshDataBtn").onclick = () => refreshDataFromSheet(false);
   $("saveDataBtn").onclick = saveDataToSheet;
+  $("undoBtn").onclick = () => { if (!isAdmin || !undoStack.length) return; redoStack.push(records.map(norm)); records = undoStack.pop(); clearForm(); saveLocal(); setPending(true); updateHistory(); render(); showToast("formToast", "Undone ✓", false, 1800, "t2"); };
+  $("redoBtn").onclick = () => { if (!isAdmin || !redoStack.length) return; undoStack.push(records.map(norm)); records = redoStack.pop(); clearForm(); saveLocal(); setPending(true); updateHistory(); render(); showToast("formToast", "Redone ✓", false, 1800, "t2"); };
 
-  $("undoBtn").onclick = () => {
-    if (!isAdmin || !undoStack.length) return;
-    redoStack.push(records.map(norm));
-    records = undoStack.pop();
-    clearForm();
-    saveLocal();
-    setPending(true);
-    updateHistory();
-    render();
-    showToast("formToast", "Undone ✓", false, 1800, "t2");
-  };
-
-  $("redoBtn").onclick = () => {
-    if (!isAdmin || !redoStack.length) return;
-    undoStack.push(records.map(norm));
-    records = redoStack.pop();
-    clearForm();
-    saveLocal();
-    setPending(true);
-    updateHistory();
-    render();
-    showToast("formToast", "Redone ✓", false, 1800, "t2");
-  };
-
-  $("saveBtn").onclick = () => {
-    if (!isAdmin || filter === "ALL") return;
-    const r = formVal();
-    if (!r.id || !r.name) return alert("P.No. and Name required.");
-    if (hasDup(r, -1)) return alert("Duplicate P.No.");
-    pushHistory();
-    records.push(r);
-    clearForm();
-    filter = r.category;
-    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.list === filter));
-    syncUi();
-    render();
-    markSaved("Added ✓");
-  };
-
-  $("updateBtn").onclick = () => {
-    if (!isAdmin || editIdx === null) return;
-    const r = formVal();
-    if (!r.id || !r.name) return alert("P.No. and Name required.");
-    if (hasDup(r, editIdx)) return alert("Duplicate P.No.");
-    pushHistory();
-    records[editIdx] = r;
-    clearForm();
-    filter = r.category;
-    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.list === filter));
-    syncUi();
-    render();
-    markSaved("Updated ✓");
-  };
-
+  $("saveBtn").onclick = () => { if (!isAdmin || filter === "ALL") return; const r = formVal(); if (!r.id || !r.name) return alert("P.No. and Name required."); if (hasDup(r, -1)) return alert("Duplicate P.No."); pushHistory(); records.push(r); clearForm(); setFilter(r.category); markSaved("Added ✓"); };
+  $("updateBtn").onclick = () => { if (!isAdmin || editIdx === null) return; const r = formVal(); if (!r.id || !r.name) return alert("P.No. and Name required."); if (hasDup(r, editIdx)) return alert("Duplicate P.No."); pushHistory(); records[editIdx] = r; clearForm(); setFilter(r.category); markSaved("Updated ✓"); };
   $("cancelBtn").onclick = clearForm;
-
-  $("deleteAllBtn").onclick = () => {
-    if (!isAdmin || !isCatTab()) return;
-    const n = records.filter((r) => r.category === filter).length;
-    if (n && confirm(`Delete ${n} ${filter}?`)) {
-      pushHistory();
-      records = records.filter((r) => r.category !== filter);
-      clearForm();
-      syncUi();
-      render();
-      markSaved("Deleted ✓");
-    }
-  };
+  $("deleteAllBtn").onclick = () => { if (!isAdmin || !isCatTab()) return; const n = records.filter((r) => r.category === filter).length; if (n && confirm(`Delete ${n} ${filter}?`)) { pushHistory(); records = records.filter((r) => r.category !== filter); clearForm(); syncUi(); render(); markSaved("Deleted ✓"); } };
 
   $("staffRows").addEventListener("click", (e) => {
-    const ed = e.target.closest("[data-edit]");
-    const del = e.target.closest("[data-del]");
-    if (ed) {
-      const i = +ed.dataset.edit;
-      const r = records[i];
-      if (!r) return;
-      editIdx = i;
-      $("app").classList.remove("all-tab");
-      $("category").value = r.category;
-      $("empId").value = r.id;
-      $("empName").value = r.name;
-      $("designation").value = r.designation;
-      $("dutyPlace").value = r.dutyPlace;
-      $("phone").value = r.phone;
-      $("shift").value = r.shift;
-      $("saveBtn").classList.add("hidden");
-      $("updateBtn").classList.remove("hidden");
-      $("cancelBtn").classList.remove("hidden");
-      $("formTitle").textContent = "Edit Staff Record";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
-    }
-    if (del) {
-      const i = +del.dataset.del;
-      if (isAdmin && records[i] && confirm(`Delete ${records[i].name}?`)) {
-        pushHistory();
-        records.splice(i, 1);
-        render();
-        markSaved("Deleted ✓");
-      }
-      return;
-    }
+    const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+    if (ed) { const i = +ed.dataset.edit, r = records[i]; if (!r) return; editIdx = i; $("app").classList.remove("all-tab"); $("category").value = r.category; $("empId").value = r.id; $("empName").value = r.name; $("designation").value = r.designation; $("dutyPlace").value = r.dutyPlace; $("phone").value = r.phone; $("shift").value = r.shift; $("saveBtn").classList.add("hidden"); $("updateBtn").classList.remove("hidden"); $("cancelBtn").classList.remove("hidden"); $("formTitle").textContent = "Edit Staff Record"; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (del) { const i = +del.dataset.del; if (isAdmin && records[i] && confirm(`Delete ${records[i].name}?`)) { pushHistory(); records.splice(i, 1); render(); markSaved("Deleted ✓"); } return; }
     if (e.target.closest("a.phone")) return;
     const row = e.target.closest("tr[data-view]");
     if (row) openDetail(+row.dataset.view);
   });
 
-  document.querySelectorAll(".tab").forEach((b) => {
-    b.onclick = () => {
-      filter = b.dataset.list;
-      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
-      syncUi();
-      render();
-    };
-  });
-
+  document.querySelectorAll(".tab").forEach((b) => { b.onclick = () => setFilter(b.dataset.list); });
   $("search").oninput = render;
-  $("searchForm").onsubmit = (e) => {
-    e.preventDefault();
-    render();
-    $("search").blur();
-    $("tableWrap").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
+  $("searchForm").onsubmit = (e) => { e.preventDefault(); render(); $("search").blur(); $("tableWrap").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
   $("sort").onchange = render;
-  $("clearSearch").onclick = () => {
-    $("search").value = "";
-    render();
-    $("search").blur();
-  };
+  $("clearSearch").onclick = () => { $("search").value = ""; render(); $("search").blur(); };
   $("printBtn").onclick = () => window.print();
 
-  $("backupBtn").onclick = () => {
-    const d = new Date().toISOString().slice(0, 10);
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ records }, null, 2)], { type: "application/json" }));
-    a.download = `staff-directory-backup-${d}.json`;
-    a.click();
-  };
-
+  $("backupBtn").onclick = () => { const d = new Date().toISOString().slice(0, 10); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ records }, null, 2)], { type: "application/json" })); a.download = `staff-directory-backup-${d}.json`; a.click(); };
   $("restoreBtn").onclick = () => $("jsonFile").click();
-  $("jsonFile").addEventListener("change", (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
-    const fr = new FileReader();
-    fr.onload = () => {
-      try {
-        const p = JSON.parse(fr.result);
-        const arr = Array.isArray(p) ? p : p.records;
-        if (!Array.isArray(arr)) return;
-        pushHistory();
-        records = arr.map(norm).filter((r) => r.id || r.name);
-        syncUi();
-        render();
-        markSaved("Imported ✓");
-      } catch {}
-    };
-    fr.readAsText(f);
-    e.target.value = "";
-  });
+  $("jsonFile").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { try { const p = JSON.parse(fr.result), arr = Array.isArray(p) ? p : p.records; if (!Array.isArray(arr)) return; pushHistory(); records = arr.map(norm).filter((r) => r.id || r.name); syncUi(); render(); markSaved("Imported ✓"); } catch {} }; fr.readAsText(f); e.target.value = ""; });
 
+  /* Voice Commands + Search */
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let recObj = null;
   let listening = false;
+
+  function handleVoiceCommand(rawText) {
+    const spoken = clean(rawText);
+    const cmd = spoken.toLowerCase();
+    if (!cmd) return;
+    if (cmd === "clear" || cmd === "reset search" || cmd === "clear search") { $("search").value = ""; render(); showToast("syncToast", "Cleared ✓", true, 1600, "t1"); return; }
+    if (cmd === "all" || cmd === "all staff") { setFilter("ALL"); showToast("syncToast", "All Staff ✓", true, 1600, "t1"); return; }
+    if (cmd === "tech" || cmd === "technician" || cmd === "technicians") { setFilter("Tech"); showToast("syncToast", "Tech ✓", true, 1600, "t1"); return; }
+    if (cmd === "ga" || cmd === "general assistant") { setFilter("GA"); showToast("syncToast", "GA ✓", true, 1600, "t1"); return; }
+    if (cmd === "others" || cmd === "other") { setFilter("Others"); showToast("syncToast", "Others ✓", true, 1600, "t1"); return; }
+    if (cmd === "refresh" || cmd === "sync") { refreshDataFromSheet(true); return; }
+    if (cmd === "print") { window.print(); return; }
+    if (cmd === "admin" || cmd === "admin login") { $("loginBtn").click(); return; }
+    if (cmd === "logout") { if (isAdmin) $("logoutBtn").click(); return; }
+    $("search").value = spoken;
+    render();
+  }
+
   $("micBtn").onclick = () => {
     if (!SR) return showToast("syncToast", "Use keyboard mic", true, 2200, "t1");
-    if (listening) {
-      listening = false;
-      $("micBtn").classList.remove("listening");
-      try { recObj.stop(); } catch {}
-      return;
-    }
+    if (listening) { listening = false; $("micBtn").classList.remove("listening"); try { recObj.stop(); } catch {} return; }
     recObj = new SR();
     recObj.lang = navigator.language || "en-US";
-    recObj.onstart = () => { listening = true; $("micBtn").classList.add("listening"); };
-    recObj.onresult = (e) => { $("search").value = e.results[0][0].transcript; render(); };
+    recObj.interimResults = true;
+    recObj.onstart = () => { listening = true; $("micBtn").classList.add("listening"); showToast("syncToast", "Listening...", false, 0, "t1"); };
+    recObj.onresult = (e) => {
+      const res = e.results[e.results.length - 1];
+      const txt = clean(res[0].transcript);
+      if (res.isFinal) handleVoiceCommand(txt);
+      else { $("search").value = txt; render(); }
+    };
     recObj.onend = recObj.onerror = () => { listening = false; $("micBtn").classList.remove("listening"); };
     recObj.start();
   };
