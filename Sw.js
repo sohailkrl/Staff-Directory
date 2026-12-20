@@ -1,8 +1,7 @@
-const CACHE_NAME = "staff-directory-offline-v18";
+const CACHE_NAME = "staff-directory-offline-v19";
 const CORE_ASSETS = [
   "./",
-  "./index.html",
-  "./caduceus.webp"
+  "./index.html"
 ];
 
 self.addEventListener("install", (event) => {
@@ -33,7 +32,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Page navigation: cache-first with background refresh + offline fallback
   if (req.mode === "navigate") {
     event.respondWith(
       caches.match("./index.html").then((cachedIndex) => {
@@ -52,7 +50,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets (index.html, caduceus.webp, etc.): stale-while-revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
