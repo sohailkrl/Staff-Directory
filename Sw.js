@@ -1,4 +1,4 @@
-const CACHE_NAME = "staff-directory-offline-v19";
+const CACHE_NAME = "staff-directory-offline-v21";
 const CORE_ASSETS = [
   "./",
   "./index.html"
