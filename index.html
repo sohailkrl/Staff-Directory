@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#18181b">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2309090b'/%3E%3Crect x='5' y='5' width='118' height='118' rx='24' fill='none' stroke='%23facc15' stroke-width='6'/%3E%3Crect x='52' y='24' width='24' height='80' rx='8' fill='%2310b981'/%3E%3Crect x='24' y='52' width='80' height='24' rx='8' fill='%233b82f6'/%3E%3Crect x='52' y='52' width='24' height='24' rx='5' fill='%23facc15'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2309090b'/%3E%3Crect x='5' y='5' width='118' height='118' rx='24' fill='none' stroke='%23facc15' stroke-width='6'/%3E%3Crect x='52' y='24' width='24' height='80' rx='8' fill='%2310b981'/%3E%3Crect x='24' y='52' width='80' height='24' rx='8' fill='%233b82f6'/%3E%3Crect x='52' y='52' width='24' height='24' rx='5' fill='%23facc15'/%3E%3C/svg%3E">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Staff%20Directory%22%2C%22short_name%22%3A%22Staff%20Dir%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2318181b%22%2C%22theme_color%22%3A%22%2318181b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20192%20192%27%253E%253Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27%252309090b%27%2F%253E%253Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%27176%27%20height%3D%27176%27%20rx%3D%2736%27%20fill%3D%27none%27%20stroke%3D%27%2523facc15%27%20stroke-width%3D%278%27%2F%253E%253Crect%20x%3D%2778%27%20y%3D%2736%27%20width%3D%2736%27%20height%3D%27120%27%20rx%3D%2712%27%20fill%3D%27%252310b981%27%2F%253E%253Crect%20x%3D%2736%27%20y%3D%2778%27%20width%3D%27120%27%20height%3D%2736%27%20rx%3D%2712%27%20fill%3D%27%25233b82f6%27%2F%253E%253Crect%20x%3D%2778%27%20y%3D%2778%27%20width%3D%2736%27%20height%3D%2736%27%20rx%3D%278%27%20fill%3D%27%2523facc15%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%32%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<link id="favIcon" rel="icon" type="image/png" href="">
+<link id="appleIcon" rel="apple-touch-icon" href="">
+<link id="appManifest" rel="manifest" href="">
 <title>Staff Directory</title>
 <style>
 :root{
@@ -407,7 +407,6 @@ td:nth-child(5){color:#09090b;font-weight:700}
 .phone:hover{color:#0369a1;text-decoration:underline}
 td:nth-child(7){color:#09090b;font-weight:700}
 
-/* Always single line: Showing ... + Sort dropdown */
 .countline{
   display:flex;
   justify-content:space-between;
@@ -500,7 +499,6 @@ td:nth-child(7){color:#09090b;font-weight:700}
 .modal-actions button{height:44px;padding:0 16px;font-size:16px}
 .error{color:#e11d48;min-height:20px;font-size:15px;margin-top:6px;font-weight:600}
 
-/* High-contrast clear detail popup */
 #detailModal{
   background:rgba(9,9,11,0.72);
   backdrop-filter:blur(2px);
@@ -871,6 +869,66 @@ const catOf=v=>{const u=clean(v).toUpperCase();return u==="GA"?"GA":(u==="OTHERS
 const norm=r=>({category:catOf(r.category),id:clean(r.id),name:clean(r.name),designation:clean(r.designation),dutyPlace:clean(r.dutyPlace),phone:clean(r.phone),shift:clean(r.shift)});
 const keyOf=r=>catOf(r.category)+"::"+clean(r.id).toLowerCase();
 const cloneRecs=arr=>arr.map(norm);
+
+function buildPlusPngDataUrl(size){
+  const c=document.createElement("canvas");
+  c.width=c.height=size;
+  const ctx=c.getContext("2d");
+  if(!ctx)return "";
+  const r=size*0.22;
+  ctx.fillStyle="#09090b";
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(0,0,size,size,r);else ctx.rect(0,0,size,size);
+  ctx.fill();
+  ctx.strokeStyle="#facc15";
+  ctx.lineWidth=size*0.045;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(size*0.04,size*0.04,size*0.92,size*0.92,r*0.85);
+  else ctx.rect(size*0.04,size*0.04,size*0.92,size*0.92);
+  ctx.stroke();
+  ctx.fillStyle="#10b981";
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(size*0.405,size*0.19,size*0.19,size*0.62,size*0.06);
+  else ctx.rect(size*0.405,size*0.19,size*0.19,size*0.62);
+  ctx.fill();
+  ctx.fillStyle="#3b82f6";
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(size*0.19,size*0.405,size*0.62,size*0.19,size*0.06);
+  else ctx.rect(size*0.19,size*0.405,size*0.62,size*0.19);
+  ctx.fill();
+  ctx.fillStyle="#facc15";
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(size*0.405,size*0.405,size*0.19,size*0.19,size*0.04);
+  else ctx.rect(size*0.405,size*0.405,size*0.19,size*0.19);
+  ctx.fill();
+  return c.toDataURL("image/png");
+}
+
+function setupRuntimeIcons(){
+  const png192=buildPlusPngDataUrl(192);
+  const png512=buildPlusPngDataUrl(512);
+  if(png192){
+    if($("favIcon"))$("favIcon").href=png192;
+    if($("appleIcon"))$("appleIcon").href=png192;
+  }
+  if($("appManifest")&&(png192||png512)){
+    const icons=[];
+    if(png192)icons.push({src:png192,sizes:"192x192",type:"image/png",purpose:"any maskable"});
+    if(png512)icons.push({src:png512,sizes:"512x512",type:"image/png",purpose:"any maskable"});
+    const manifestBlob=new Blob([JSON.stringify({
+      name:"Staff Directory",
+      short_name:"Staff Dir",
+      start_url:"./",
+      scope:"./",
+      display:"standalone",
+      background_color:"#18181b",
+      theme_color:"#18181b",
+      icons
+    })],{type:"application/manifest+json"});
+    $("appManifest").href=URL.createObjectURL(manifestBlob);
+  }
+}
+setupRuntimeIcons();
 
 let records=loadData(), pending=loadPending(), adminPin=loadPin(), isAdmin=false, filter="ALL", editIdx=null, t1=null, t2=null, syncing=false, typingSearch=true;
 let undoStack=[], redoStack=[];
